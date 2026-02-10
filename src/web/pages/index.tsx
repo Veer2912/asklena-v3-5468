@@ -3,7 +3,7 @@ import { Footer } from "../components/Footer";
 import { FAQ } from "../components/FAQ";
 import { AnimatedCounter } from "../components/AnimatedCounter";
 import { ScrollReveal, PageTransition, StaggerContainer } from "../components/ScrollReveal";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Globe,
   Brain,
@@ -14,129 +14,562 @@ import {
   Check,
   Play,
   ArrowRight,
+  Mic,
+  Clock,
 } from "lucide-react";
 
-// Hero Section with animated orbs and waveform
+// Neural Network Node Component
+const NeuralNode = ({ 
+  x, 
+  y, 
+  size = 6, 
+  delay = 0, 
+  color = "cyan" 
+}: { 
+  x: number; 
+  y: number; 
+  size?: number; 
+  delay?: number; 
+  color?: string;
+}) => {
+  const colorMap: Record<string, string> = {
+    cyan: "bg-cyan shadow-[0_0_20px_rgba(0,240,255,0.8)]",
+    purple: "bg-purple shadow-[0_0_20px_rgba(139,92,246,0.8)]",
+    pink: "bg-pink shadow-[0_0_20px_rgba(236,72,153,0.8)]",
+  };
+  
+  return (
+    <div
+      className={`absolute rounded-full ${colorMap[color]} neural-node-pulse`}
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        width: size,
+        height: size,
+        animationDelay: `${delay}s`,
+        transform: 'translate(-50%, -50%)',
+      }}
+    />
+  );
+};
+
+// Synapse Connection Component
+const SynapseConnection = ({ 
+  x1, 
+  y1, 
+  x2, 
+  y2, 
+  delay = 0 
+}: { 
+  x1: number; 
+  y1: number; 
+  x2: number; 
+  y2: number; 
+  delay?: number;
+}) => (
+  <svg
+    className="absolute inset-0 w-full h-full pointer-events-none"
+    style={{ overflow: 'visible' }}
+  >
+    <defs>
+      <linearGradient id={`synapse-grad-${x1}-${y1}`} x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="rgba(0, 240, 255, 0.1)" />
+        <stop offset="50%" stopColor="rgba(139, 92, 246, 0.4)" />
+        <stop offset="100%" stopColor="rgba(0, 240, 255, 0.1)" />
+      </linearGradient>
+    </defs>
+    <line
+      x1={`${x1}%`}
+      y1={`${y1}%`}
+      x2={`${x2}%`}
+      y2={`${y2}%`}
+      stroke={`url(#synapse-grad-${x1}-${y1})`}
+      strokeWidth="1"
+      className="synapse-line"
+      style={{ animationDelay: `${delay}s` }}
+    />
+    {/* Data particle traveling along synapse */}
+    <circle r="2" fill="#00f0ff" className="synapse-particle" style={{ animationDelay: `${delay}s` }}>
+      <animateMotion
+        dur="3s"
+        repeatCount="indefinite"
+        begin={`${delay}s`}
+        path={`M${x1 * 3.2},${y1 * 3.2} L${x2 * 3.2},${y2 * 3.2}`}
+      />
+    </circle>
+  </svg>
+);
+
+// Floating Data Card Component
+const FloatingDataCard = ({ 
+  text, 
+  x, 
+  y, 
+  delay = 0 
+}: { 
+  text: string; 
+  x: number; 
+  y: number; 
+  delay?: number;
+}) => (
+  <div
+    className="absolute glass-card rounded-lg px-3 py-2 text-xs floating-data-card hidden lg:block"
+    style={{
+      left: `${x}%`,
+      top: `${y}%`,
+      animationDelay: `${delay}s`,
+    }}
+  >
+    <div className="flex items-center gap-2">
+      <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse" />
+      <span className="text-foreground/70 typing-effect" style={{ animationDelay: `${delay + 0.5}s` }}>
+        {text}
+      </span>
+    </div>
+  </div>
+);
+
+// Orbital Icon Component
+const OrbitalIcon = ({ 
+  Icon, 
+  orbitRadius, 
+  orbitDuration, 
+  startAngle = 0, 
+  reverse = false 
+}: { 
+  Icon: React.ComponentType<{ className?: string }>; 
+  orbitRadius: number; 
+  orbitDuration: number; 
+  startAngle?: number; 
+  reverse?: boolean;
+}) => (
+  <div
+    className="absolute left-1/2 top-1/2 orbital-container"
+    style={{
+      width: orbitRadius * 2,
+      height: orbitRadius * 2,
+      marginLeft: -orbitRadius,
+      marginTop: -orbitRadius,
+      animation: `orbit ${orbitDuration}s linear infinite ${reverse ? 'reverse' : ''}`,
+      animationDelay: `${-startAngle / 360 * orbitDuration}s`,
+    }}
+  >
+    <div
+      className="absolute glass-card p-2 rounded-lg orbital-icon"
+      style={{
+        left: '100%',
+        top: '50%',
+        transform: 'translate(-50%, -50%)',
+        animation: `orbit-counter ${orbitDuration}s linear infinite ${reverse ? '' : 'reverse'}`,
+        animationDelay: `${-startAngle / 360 * orbitDuration}s`,
+      }}
+    >
+      <Icon className="w-4 h-4 text-cyan" />
+    </div>
+  </div>
+);
+
+// HUD Stat Display Component
+const HUDStat = ({ 
+  value, 
+  label, 
+  delay = 0 
+}: { 
+  value: string; 
+  label: string; 
+  delay?: number;
+}) => (
+  <div 
+    className="hud-stat relative px-4 py-3 animate-fade-in"
+    style={{ animationDelay: `${delay}s` }}
+  >
+    {/* Corner brackets */}
+    <div className="absolute top-0 left-0 w-3 h-3 border-l-2 border-t-2 border-cyan/60" />
+    <div className="absolute top-0 right-0 w-3 h-3 border-r-2 border-t-2 border-cyan/60" />
+    <div className="absolute bottom-0 left-0 w-3 h-3 border-l-2 border-b-2 border-cyan/60" />
+    <div className="absolute bottom-0 right-0 w-3 h-3 border-r-2 border-b-2 border-cyan/60" />
+    
+    {/* Scanning line */}
+    <div className="absolute inset-0 overflow-hidden rounded">
+      <div className="hud-scanline" />
+    </div>
+    
+    <div className="relative">
+      <div className="text-xl font-bold text-cyan digital-flicker">{value}</div>
+      <div className="text-xs text-foreground/50 uppercase tracking-wider">{label}</div>
+    </div>
+  </div>
+);
+
+// Magnetic Button Component
+const MagneticButton = ({ 
+  children, 
+  primary = false, 
+  className = "" 
+}: { 
+  children: React.ReactNode; 
+  primary?: boolean; 
+  className?: string;
+}) => {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!buttonRef.current) return;
+    const rect = buttonRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const deltaX = (e.clientX - centerX) * 0.15;
+    const deltaY = (e.clientY - centerY) * 0.15;
+    setPosition({ x: deltaX, y: deltaY });
+  };
+  
+  const handleMouseLeave = () => {
+    setPosition({ x: 0, y: 0 });
+  };
+  
+  return (
+    <button
+      ref={buttonRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`magnetic-button ${primary ? 'magnetic-button-primary' : 'magnetic-button-secondary'} ${className}`}
+      style={{
+        transform: `translate(${position.x}px, ${position.y}px)`,
+      }}
+    >
+      <span className="magnetic-button-content">{children}</span>
+      {primary && <div className="liquid-border" />}
+    </button>
+  );
+};
+
+// Morphing Waveform SVG Component
+const MorphingWaveform = () => {
+  const pathRef = useRef<SVGPathElement>(null);
+  
+  return (
+    <div className="morphing-waveform-container">
+      <svg 
+        viewBox="0 0 400 100" 
+        className="w-full h-20 morphing-waveform"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <defs>
+          <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.8" />
+            <stop offset="25%" stopColor="#8b5cf6" stopOpacity="1" />
+            <stop offset="50%" stopColor="#ec4899" stopOpacity="1" />
+            <stop offset="75%" stopColor="#8b5cf6" stopOpacity="1" />
+            <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.8" />
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          {/* Iridescent shimmer filter */}
+          <filter id="iridescent">
+            <feTurbulence type="turbulence" baseFrequency="0.01" numOctaves="2" result="turbulence" seed="5">
+              <animate attributeName="baseFrequency" values="0.01;0.02;0.01" dur="10s" repeatCount="indefinite"/>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        
+        {/* Background wave glow */}
+        <path
+          ref={pathRef}
+          d="M0,50 Q50,20 100,50 T200,50 T300,50 T400,50"
+          fill="none"
+          stroke="url(#waveGradient)"
+          strokeWidth="8"
+          strokeLinecap="round"
+          filter="url(#glow)"
+          opacity="0.3"
+          className="wave-morph-bg"
+        />
+        
+        {/* Main morphing wave */}
+        <path
+          d="M0,50 Q50,20 100,50 T200,50 T300,50 T400,50"
+          fill="none"
+          stroke="url(#waveGradient)"
+          strokeWidth="4"
+          strokeLinecap="round"
+          filter="url(#glow)"
+          className="wave-morph"
+        />
+        
+        {/* Secondary shimmer layer */}
+        <path
+          d="M0,50 Q50,30 100,50 T200,50 T300,50 T400,50"
+          fill="none"
+          stroke="rgba(255,255,255,0.2)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="wave-morph-shimmer"
+        />
+      </svg>
+    </div>
+  );
+};
+
+// Particle Constellation Background
+const ParticleConstellation = () => {
+  const particles = Array.from({ length: 50 }).map((_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: 1 + Math.random() * 2,
+    delay: Math.random() * 5,
+    duration: 15 + Math.random() * 20,
+  }));
+  
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      {particles.map((p) => (
+        <div
+          key={p.id}
+          className="constellation-particle"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: p.size,
+            height: p.size,
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.duration}s`,
+          }}
+        />
+      ))}
+      {/* Connection lines rendered via CSS */}
+      <svg className="absolute inset-0 w-full h-full constellation-lines">
+        <defs>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(0, 240, 255, 0)" />
+            <stop offset="50%" stopColor="rgba(0, 240, 255, 0.15)" />
+            <stop offset="100%" stopColor="rgba(0, 240, 255, 0)" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  );
+};
+
+// Neural Brain Visualization
+const NeuralBrainVisualization = () => {
+  // Define neural network nodes
+  const nodes = [
+    // Core nodes
+    { x: 50, y: 50, size: 10, color: "cyan" },
+    // Inner ring
+    { x: 35, y: 35, size: 6, color: "purple" },
+    { x: 65, y: 35, size: 6, color: "purple" },
+    { x: 35, y: 65, size: 6, color: "pink" },
+    { x: 65, y: 65, size: 6, color: "pink" },
+    // Outer ring
+    { x: 25, y: 50, size: 5, color: "cyan" },
+    { x: 75, y: 50, size: 5, color: "cyan" },
+    { x: 50, y: 25, size: 5, color: "purple" },
+    { x: 50, y: 75, size: 5, color: "purple" },
+    // Peripheral nodes
+    { x: 20, y: 30, size: 4, color: "pink" },
+    { x: 80, y: 30, size: 4, color: "pink" },
+    { x: 20, y: 70, size: 4, color: "cyan" },
+    { x: 80, y: 70, size: 4, color: "cyan" },
+  ];
+  
+  // Define connections
+  const connections = [
+    { x1: 50, y1: 50, x2: 35, y2: 35 },
+    { x1: 50, y1: 50, x2: 65, y2: 35 },
+    { x1: 50, y1: 50, x2: 35, y2: 65 },
+    { x1: 50, y1: 50, x2: 65, y2: 65 },
+    { x1: 50, y1: 50, x2: 25, y2: 50 },
+    { x1: 50, y1: 50, x2: 75, y2: 50 },
+    { x1: 50, y1: 50, x2: 50, y2: 25 },
+    { x1: 50, y1: 50, x2: 50, y2: 75 },
+    { x1: 35, y1: 35, x2: 20, y2: 30 },
+    { x1: 65, y1: 35, x2: 80, y2: 30 },
+    { x1: 35, y1: 65, x2: 20, y2: 70 },
+    { x1: 65, y1: 65, x2: 80, y2: 70 },
+    { x1: 35, y1: 35, x2: 25, y2: 50 },
+    { x1: 65, y1: 35, x2: 75, y2: 50 },
+    { x1: 35, y1: 35, x2: 50, y2: 25 },
+    { x1: 65, y1: 35, x2: 50, y2: 25 },
+  ];
+  
+  return (
+    <div className="neural-brain-container">
+      {/* 3D rotating brain effect - multiple layers */}
+      <div className="brain-rotation-wrapper">
+        {/* Outermost glow */}
+        <div className="brain-outer-glow" />
+        
+        {/* Orbital rings */}
+        <div className="brain-ring brain-ring-1" />
+        <div className="brain-ring brain-ring-2" />
+        <div className="brain-ring brain-ring-3" />
+        
+        {/* Neural connections */}
+        <div className="neural-connections">
+          {connections.map((conn, i) => (
+            <SynapseConnection key={i} {...conn} delay={i * 0.2} />
+          ))}
+        </div>
+        
+        {/* Neural nodes */}
+        <div className="neural-nodes">
+          {nodes.map((node, i) => (
+            <NeuralNode key={i} {...node} delay={i * 0.15} />
+          ))}
+        </div>
+        
+        {/* Central core pulse */}
+        <div className="brain-core">
+          <div className="brain-core-inner" />
+          <div className="brain-core-pulse" />
+          <div className="brain-core-pulse-2" />
+        </div>
+      </div>
+      
+      {/* Orbital icons */}
+      <div className="orbital-system">
+        <OrbitalIcon Icon={Mic} orbitRadius={140} orbitDuration={20} startAngle={0} />
+        <OrbitalIcon Icon={Globe} orbitRadius={140} orbitDuration={20} startAngle={90} />
+        <OrbitalIcon Icon={Clock} orbitRadius={140} orbitDuration={20} startAngle={180} />
+        <OrbitalIcon Icon={Shield} orbitRadius={140} orbitDuration={20} startAngle={270} />
+        
+        <OrbitalIcon Icon={Brain} orbitRadius={180} orbitDuration={30} startAngle={45} reverse />
+        <OrbitalIcon Icon={Zap} orbitRadius={180} orbitDuration={30} startAngle={135} reverse />
+        <OrbitalIcon Icon={MessageSquare} orbitRadius={180} orbitDuration={30} startAngle={225} reverse />
+        <OrbitalIcon Icon={Languages} orbitRadius={180} orbitDuration={30} startAngle={315} reverse />
+      </div>
+    </div>
+  );
+};
+
+// Holographic Text Component
+const HolographicText = ({ children }: { children: string }) => {
+  const words = children.split(' ');
+  
+  return (
+    <span className="holographic-text-container">
+      {words.map((word, i) => (
+        <span 
+          key={i} 
+          className="holographic-word"
+          style={{ animationDelay: `${i * 0.15}s` }}
+        >
+          {word}
+          {i < words.length - 1 && ' '}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+// Hero Section with Neural Network Voice Visualization
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20" aria-label="Hero">
       {/* Background layers */}
       <div className="absolute inset-0 bg-gradient-to-b from-void via-deep to-void" />
       
-      {/* Animated grid pattern */}
+      {/* Animated deep space grid */}
       <div 
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-30"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px)
+            linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+            linear-gradient(rgba(139, 92, 246, 0.015) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(139, 92, 246, 0.015) 1px, transparent 1px)
           `,
-          backgroundSize: '60px 60px',
+          backgroundSize: '100px 100px, 100px 100px, 20px 20px, 20px 20px',
         }}
         aria-hidden="true"
       />
+      
+      {/* Particle constellation background */}
+      <ParticleConstellation />
+      
+      {/* Ambient glow orbs */}
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full bg-gradient-radial from-cyan/10 via-transparent to-transparent blur-3xl animate-pulse-slow" aria-hidden="true" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-gradient-radial from-purple/10 via-transparent to-transparent blur-3xl animate-pulse-slow" style={{ animationDelay: '-3s' }} aria-hidden="true" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-radial from-pink/5 via-transparent to-transparent blur-3xl animate-pulse-slow" style={{ animationDelay: '-6s' }} aria-hidden="true" />
 
-      {/* Floating orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-cyan/20 to-transparent blur-3xl animate-float-slow will-change-transform" aria-hidden="true" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-gradient-to-br from-purple/20 to-transparent blur-3xl animate-float-medium will-change-transform" style={{ animationDelay: '-2s' }} aria-hidden="true" />
-      <div className="absolute top-1/3 right-1/3 w-64 h-64 rounded-full bg-gradient-to-br from-pink/15 to-transparent blur-3xl animate-float-fast will-change-transform" style={{ animationDelay: '-4s' }} aria-hidden="true" />
-
-      {/* 3D-like orbs */}
-      <div className="absolute top-20 left-[15%] w-20 h-20 animate-float-slow will-change-transform" style={{ animationDelay: '-1s' }} aria-hidden="true">
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-cyan/40 via-cyan/10 to-transparent shadow-[0_0_40px_rgba(0,240,255,0.3)]" />
-      </div>
-      <div className="absolute top-40 right-[20%] w-16 h-16 animate-float-medium will-change-transform" style={{ animationDelay: '-3s' }} aria-hidden="true">
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-purple/40 via-purple/10 to-transparent shadow-[0_0_30px_rgba(139,92,246,0.3)]" />
-      </div>
-      <div className="absolute bottom-32 left-[25%] w-12 h-12 animate-float-fast will-change-transform" style={{ animationDelay: '-2s' }} aria-hidden="true">
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-pink/40 via-pink/10 to-transparent shadow-[0_0_25px_rgba(236,72,153,0.3)]" />
-      </div>
-      <div className="absolute bottom-48 right-[15%] w-24 h-24 animate-float-slow will-change-transform" style={{ animationDelay: '-5s' }} aria-hidden="true">
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-cyan/30 via-purple/20 to-transparent shadow-[0_0_50px_rgba(0,240,255,0.2)]" />
-      </div>
-
-      {/* Floating particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
-        <div
-          key={i}
-          className="absolute w-1 h-1 rounded-full bg-cyan/60 particle will-change-transform"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 4}s`,
-            animationDuration: `${3 + Math.random() * 3}s`,
-          }}
-          aria-hidden="true"
-        />
-      ))}
+      {/* Floating data cards */}
+      <FloatingDataCard text="Processing call..." x={8} y={25} delay={0.5} />
+      <FloatingDataCard text="Language: Japanese" x={85} y={30} delay={1.2} />
+      <FloatingDataCard text="Sentiment: Positive" x={10} y={70} delay={1.8} />
+      <FloatingDataCard text="Response: 187ms" x={82} y={65} delay={2.4} />
 
       {/* Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-cyan/20 mb-8 animate-fade-in">
-          <span className="w-2 h-2 rounded-full bg-cyan animate-pulse" aria-hidden="true" />
-          <span className="text-sm text-foreground/80">Enterprise Voice AI Platform</span>
-        </div>
-
-        {/* Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-          Voice AI That
-          <br />
-          <span className="gradient-text">Sounds Human</span>
-        </h1>
-
-        {/* Subheadline */}
-        <p className="text-lg md:text-xl text-foreground/60 max-w-2xl mx-auto mb-10 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-          Deploy intelligent voice agents that handle thousands of conversations simultaneously. 
-          Natural, contextual, and available 24/7 in 40+ languages.
-        </p>
-
-        {/* Voice Waveform Visualization */}
-        <div className="flex items-center justify-center gap-1 mb-10 animate-fade-in" style={{ animationDelay: '0.3s' }} aria-label="Voice waveform visualization" role="img">
-          {Array.from({ length: 40 }).map((_, i) => {
-            const height = Math.sin(i * 0.3) * 20 + 25;
-            const delay = i * 0.05;
-            return (
-              <div
-                key={i}
-                className="waveform-bar w-1 rounded-full bg-gradient-to-t from-cyan via-purple to-pink origin-center will-change-transform"
-                style={{
-                  height: `${height}px`,
-                  animationDelay: `${delay}s`,
-                  opacity: 0.4 + Math.sin(i * 0.2) * 0.6,
-                }}
-              />
-            );
-          })}
-        </div>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-          <button className="glow-button px-8 py-4 rounded-full text-base font-semibold text-void flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
-            <span>Start Free Trial</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </button>
-          <button className="px-8 py-4 rounded-full glass border border-white/10 text-base font-semibold hover:border-cyan/30 hover:bg-white/5 transition-all flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
-            <Play className="w-4 h-4 text-cyan" aria-hidden="true" />
-            <span>Watch Demo</span>
-          </button>
-        </div>
-
-        {/* Stats Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '0.5s' }}>
-          {[
-            { value: "99.9%", label: "Uptime" },
-            { value: "10K+", label: "Concurrent Calls" },
-            { value: "<200ms", label: "Response Time" },
-          ].map((stat, i) => (
-            <div
-              key={i}
-              className="px-5 py-3 rounded-full glass border border-white/10 flex items-center gap-3"
-            >
-              <span className="text-lg font-bold gradient-text-cyan">{stat.value}</span>
-              <span className="text-sm text-foreground/50">{stat.label}</span>
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          
+          {/* Left column - Text content */}
+          <div className="text-center lg:text-left order-2 lg:order-1">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-cyan/20 mb-8 animate-fade-in">
+              <span className="w-2 h-2 rounded-full bg-cyan animate-pulse" aria-hidden="true" />
+              <span className="text-sm text-foreground/80">Enterprise Voice AI Platform</span>
             </div>
-          ))}
+
+            {/* Holographic Headline */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+              <span className="holographic-headline">
+                <HolographicText>Voice AI That</HolographicText>
+              </span>
+              <br />
+              <span className="gradient-text holographic-shimmer-text">
+                <HolographicText>Sounds Human</HolographicText>
+              </span>
+            </h1>
+
+            {/* Scanline overlay on headline */}
+            <div className="scanline-overlay" aria-hidden="true" />
+
+            {/* Subheadline */}
+            <p className="text-lg md:text-xl text-foreground/60 max-w-xl mx-auto lg:mx-0 mb-8 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              Deploy intelligent voice agents that handle thousands of conversations simultaneously. 
+              Natural, contextual, and available 24/7 in 40+ languages.
+            </p>
+
+            {/* Morphing Voice Waveform */}
+            <div className="mb-8 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+              <MorphingWaveform />
+            </div>
+
+            {/* Magnetic CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+              <MagneticButton primary className="flex items-center gap-2">
+                <span>Start Free Trial</span>
+                <ArrowRight className="w-4 h-4" />
+              </MagneticButton>
+              <MagneticButton className="flex items-center gap-2">
+                <Play className="w-4 h-4 text-cyan" />
+                <span>Watch Demo</span>
+              </MagneticButton>
+            </div>
+
+            {/* HUD-style Stats */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 animate-fade-in" style={{ animationDelay: '0.7s' }}>
+              <HUDStat value="99.9%" label="Uptime" delay={0.8} />
+              <HUDStat value="10K+" label="Concurrent" delay={0.9} />
+              <HUDStat value="<200ms" label="Response" delay={1.0} />
+            </div>
+          </div>
+          
+          {/* Right column - Neural Brain Visualization */}
+          <div className="relative order-1 lg:order-2 flex items-center justify-center">
+            <div className="hero-brain-wrapper animate-fade-in" style={{ animationDelay: '0.3s' }}>
+              <NeuralBrainVisualization />
+            </div>
+          </div>
         </div>
       </div>
 
