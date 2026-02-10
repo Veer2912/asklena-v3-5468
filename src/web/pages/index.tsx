@@ -1206,124 +1206,436 @@ const IntegrationsSection = () => {
   );
 };
 
-// Live Demo Section
+// Live Demo Section - AI Command Center
 const INDUSTRIES = [
-  "Healthcare",
-  "Logistics",
-  "Financial",
-  "Education",
-  "HR",
-  "Ecommerce",
+  { name: "Healthcare", icon: "🏥", description: "Patient scheduling & support" },
+  { name: "Logistics", icon: "🚚", description: "Delivery tracking & dispatch" },
+  { name: "Financial", icon: "💰", description: "Banking & investment services" },
+  { name: "Education", icon: "📚", description: "Student enrollment & support" },
+  { name: "HR", icon: "👥", description: "Recruitment & onboarding" },
+  { name: "Ecommerce", icon: "🛒", description: "Order support & returns" },
 ];
 
+// AI Avatar Particle Component
+const AvatarParticle = ({ index }: { index: number }) => {
+  const angle = (index / 30) * Math.PI * 2;
+  const radius = 45 + Math.random() * 15;
+  const x = 50 + Math.cos(angle) * radius;
+  const y = 50 + Math.sin(angle) * radius;
+  
+  return (
+    <div
+      className="avatar-particle"
+      style={{
+        left: `${x}%`,
+        top: `${y}%`,
+        animationDelay: `${index * 0.1}s`,
+        animationDuration: `${2 + Math.random() * 2}s`,
+      }}
+    />
+  );
+};
+
+// HUD Status Display Component
+const CommandCenterHUD = ({ 
+  label, 
+  value, 
+  color = "cyan" 
+}: { 
+  label: string; 
+  value: string; 
+  color?: string;
+}) => {
+  const colorClass = color === "cyan" ? "text-cyan border-cyan/30" : 
+                     color === "purple" ? "text-purple border-purple/30" : 
+                     "text-pink border-pink/30";
+  
+  return (
+    <div className={`command-hud-display ${colorClass}`}>
+      <div className="command-hud-corner command-hud-corner-tl" />
+      <div className="command-hud-corner command-hud-corner-tr" />
+      <div className="command-hud-corner command-hud-corner-bl" />
+      <div className="command-hud-corner command-hud-corner-br" />
+      <div className="command-hud-scanline" />
+      <span className="command-hud-label">{label}</span>
+      <span className="command-hud-value">{value}</span>
+    </div>
+  );
+};
+
+// Radar Sweep Component
+const RadarSweep = () => (
+  <div className="radar-sweep-container" aria-hidden="true">
+    <div className="radar-ring radar-ring-1" />
+    <div className="radar-ring radar-ring-2" />
+    <div className="radar-ring radar-ring-3" />
+    <div className="radar-sweep" />
+    <div className="radar-center" />
+  </div>
+);
+
+// Industry Carousel/Dial Component
+const IndustryDial = ({ 
+  industries, 
+  selectedIndex, 
+  onSelect 
+}: { 
+  industries: typeof INDUSTRIES; 
+  selectedIndex: number; 
+  onSelect: (index: number) => void;
+}) => {
+  const handlePrev = () => {
+    onSelect(selectedIndex === 0 ? industries.length - 1 : selectedIndex - 1);
+  };
+  
+  const handleNext = () => {
+    onSelect(selectedIndex === industries.length - 1 ? 0 : selectedIndex + 1);
+  };
+  
+  return (
+    <div className="industry-dial-container">
+      {/* Left Arrow */}
+      <button 
+        onClick={handlePrev}
+        className="dial-arrow dial-arrow-left"
+        aria-label="Previous industry"
+      >
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      
+      {/* Curved Track with Industries */}
+      <div className="dial-track">
+        <div 
+          className="dial-items"
+          style={{ transform: `translateX(${-selectedIndex * 100}%)` }}
+        >
+          {industries.map((industry, index) => (
+            <button
+              key={industry.name}
+              onClick={() => onSelect(index)}
+              className={`dial-item ${selectedIndex === index ? 'dial-item-active' : ''}`}
+              aria-pressed={selectedIndex === index}
+            >
+              <span className="dial-item-icon">{industry.icon}</span>
+              <span className="dial-item-name">{industry.name}</span>
+              <span className="dial-item-desc">{industry.description}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      
+      {/* Right Arrow */}
+      <button 
+        onClick={handleNext}
+        className="dial-arrow dial-arrow-right"
+        aria-label="Next industry"
+      >
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+      
+      {/* Indicator Dots */}
+      <div className="dial-indicators">
+        {industries.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => onSelect(index)}
+            className={`dial-indicator ${selectedIndex === index ? 'dial-indicator-active' : ''}`}
+            aria-label={`Select ${industries[index].name}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// Call Simulation Component
+const CallSimulation = ({ isActive, industry }: { isActive: boolean; industry: string }) => {
+  const [callState, setCallState] = useState<'idle' | 'ringing' | 'connecting' | 'active'>('idle');
+  const [callDuration, setCallDuration] = useState(0);
+  
+  useEffect(() => {
+    if (isActive) {
+      setCallState('ringing');
+      const timer1 = setTimeout(() => setCallState('connecting'), 1500);
+      const timer2 = setTimeout(() => setCallState('active'), 3000);
+      
+      return () => {
+        clearTimeout(timer1);
+        clearTimeout(timer2);
+      };
+    } else {
+      setCallState('idle');
+      setCallDuration(0);
+    }
+  }, [isActive]);
+  
+  useEffect(() => {
+    if (callState === 'active') {
+      const interval = setInterval(() => {
+        setCallDuration(prev => prev + 1);
+      }, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [callState]);
+  
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+  
+  return (
+    <div className="call-simulation">
+      {/* Ringing Animation */}
+      {callState === 'ringing' && (
+        <div className="call-ringing">
+          <div className="call-ring call-ring-1" />
+          <div className="call-ring call-ring-2" />
+          <div className="call-ring call-ring-3" />
+          <div className="call-phone-icon">
+            <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+        </div>
+      )}
+      
+      {/* Connecting Animation */}
+      {callState === 'connecting' && (
+        <div className="call-connecting">
+          <div className="connecting-particles">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <div key={i} className="connecting-particle" style={{ animationDelay: `${i * 0.1}s` }} />
+            ))}
+          </div>
+          <span className="connecting-text">Establishing Connection...</span>
+        </div>
+      )}
+      
+      {/* Active Call */}
+      {callState === 'active' && (
+        <div className="call-active">
+          <div className="call-timer">
+            <span className="timer-label">CALL DURATION</span>
+            <span className="timer-value">{formatTime(callDuration)}</span>
+          </div>
+          <div className="call-waveform">
+            {Array.from({ length: 32 }).map((_, i) => (
+              <div
+                key={i}
+                className="call-wave-bar"
+                style={{
+                  animationDelay: `${i * 0.03}s`,
+                  height: `${8 + Math.sin(i * 0.4) * 16}px`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      
+      {/* Idle State */}
+      {callState === 'idle' && (
+        <div className="call-idle">
+          <span className="idle-text">Ready to Connect</span>
+          <span className="idle-industry">{industry} Agent Standing By</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const LiveDemoSection = () => {
-  const [selectedIndustry, setSelectedIndustry] = useState("Healthcare");
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isDemoActive, setIsDemoActive] = useState(false);
+  const selectedIndustry = INDUSTRIES[selectedIndex];
 
   return (
-    <section className="py-24 relative" aria-labelledby="demo-heading">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left content */}
-          <ScrollReveal direction="left">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/20 text-cyan border border-cyan/30 mb-6">
-              LIVE DEMO
+    <section className="py-24 relative overflow-hidden" aria-labelledby="demo-heading">
+      {/* Background Effects */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-0 bg-gradient-to-b from-void via-transparent to-void" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px]">
+          <RadarSweep />
+        </div>
+      </div>
+      
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        {/* Section Header */}
+        <ScrollReveal>
+          <div className="text-center mb-16">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/10 text-cyan border border-cyan/20 mb-6">
+              <span className="w-2 h-2 rounded-full bg-cyan animate-pulse" />
+              AI COMMAND CENTER
             </span>
-            <h2 id="demo-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-              Experience <span className="gradient-text">Voice AI</span> in Action
+            <h2 id="demo-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              Experience the <span className="gradient-text">Future</span> of Voice AI
             </h2>
-            <p className="text-foreground/60 text-lg mb-8">
-              Try our AI agents across different industries. See how natural and intelligent 
-              the conversations can be with AskLena.
+            <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
+              Step into our AI Command Center. Select an industry and witness how Lena handles real-world conversations with human-like intelligence.
             </p>
-
-            {/* Industry Selector */}
-            <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Select industry">
-              {INDUSTRIES.map((industry) => (
-                <button
-                  key={industry}
-                  onClick={() => setSelectedIndustry(industry)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 ${
-                    selectedIndustry === industry
-                      ? "bg-cyan text-void"
-                      : "bg-white/5 text-foreground/60 hover:bg-white/10 hover:text-foreground"
-                  }`}
-                  aria-pressed={selectedIndustry === industry}
-                >
-                  {industry}
-                </button>
-              ))}
-            </div>
-
-            <button className="glow-button px-8 py-4 rounded-full text-base font-semibold text-void flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
-              <Play className="w-4 h-4" aria-hidden="true" />
-              <span>Start Demo Conversation</span>
-            </button>
-          </ScrollReveal>
-
-          {/* Right - Demo Card */}
-          <ScrollReveal direction="right">
-            <div className="glass-card rounded-3xl p-8 relative overflow-hidden">
-              {/* Animated background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan/5 via-purple/5 to-pink/5" aria-hidden="true" />
-              <div className="absolute top-0 right-0 w-64 h-64 bg-cyan/10 rounded-full blur-3xl" aria-hidden="true" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-purple/10 rounded-full blur-3xl" aria-hidden="true" />
-
-              {/* Demo content */}
-              <div className="relative">
-                {/* AI Agent Visual */}
-                <div className="flex items-center justify-center mb-8">
-                  <div className="relative" aria-hidden="true">
-                    {/* Outer ring */}
-                    <div className="absolute inset-0 w-32 h-32 rounded-full border-2 border-cyan/30 animate-spin-slow will-change-transform" />
-                    <div className="absolute inset-2 w-28 h-28 rounded-full border border-purple/30 animate-spin-slow will-change-transform" style={{ animationDirection: 'reverse' }} />
+          </div>
+        </ScrollReveal>
+        
+        {/* Main Command Center Interface */}
+        <ScrollReveal>
+          <div className="command-center-wrapper">
+            {/* Holographic Screen Container */}
+            <div className="holographic-screen">
+              {/* Corner Brackets */}
+              <div className="holo-bracket holo-bracket-tl" />
+              <div className="holo-bracket holo-bracket-tr" />
+              <div className="holo-bracket holo-bracket-bl" />
+              <div className="holo-bracket holo-bracket-br" />
+              
+              {/* Scan Lines Overlay */}
+              <div className="holo-scanlines" />
+              
+              {/* Flicker Effect */}
+              <div className="holo-flicker" />
+              
+              {/* Content Grid */}
+              <div className="command-center-grid">
+                {/* Left Panel - AI Avatar */}
+                <div className="command-panel command-panel-left">
+                  <div className="panel-header">
+                    <span className="panel-title">AI AGENT VISUALIZATION</span>
+                    <span className="panel-status panel-status-active">● ONLINE</span>
+                  </div>
+                  
+                  {/* Sophisticated AI Avatar */}
+                  <div className="ai-avatar-container">
+                    {/* Particle Field */}
+                    <div className="avatar-particle-field" aria-hidden="true">
+                      {Array.from({ length: 30 }).map((_, i) => (
+                        <AvatarParticle key={i} index={i} />
+                      ))}
+                    </div>
                     
-                    {/* Core */}
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-cyan/20 to-purple/20 flex items-center justify-center">
-                      <div className="w-20 h-20 rounded-full bg-gradient-to-br from-cyan to-purple flex items-center justify-center animate-pulse-glow">
-                        <svg className="w-10 h-10 text-void" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                          <line x1="12" y1="19" x2="12" y2="23" />
-                          <line x1="8" y1="23" x2="16" y2="23" />
-                        </svg>
-                      </div>
+                    {/* Neural Network Pattern in Head */}
+                    <div className="avatar-neural-head">
+                      <svg viewBox="0 0 100 100" className="w-full h-full">
+                        <defs>
+                          <radialGradient id="avatarGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stopColor="rgba(0, 240, 255, 0.4)" />
+                            <stop offset="100%" stopColor="transparent" />
+                          </radialGradient>
+                        </defs>
+                        
+                        {/* Neural connections */}
+                        <g className="neural-network-paths">
+                          <path d="M30 30 L50 50 L70 30" stroke="rgba(0, 240, 255, 0.3)" strokeWidth="0.5" fill="none" className="neural-path" />
+                          <path d="M30 70 L50 50 L70 70" stroke="rgba(139, 92, 246, 0.3)" strokeWidth="0.5" fill="none" className="neural-path" />
+                          <path d="M20 50 L50 50 L80 50" stroke="rgba(236, 72, 153, 0.3)" strokeWidth="0.5" fill="none" className="neural-path" />
+                          <path d="M50 20 L50 50 L50 80" stroke="rgba(0, 240, 255, 0.3)" strokeWidth="0.5" fill="none" className="neural-path" />
+                          <path d="M25 35 L50 50 L75 65" stroke="rgba(139, 92, 246, 0.3)" strokeWidth="0.5" fill="none" className="neural-path" />
+                          <path d="M25 65 L50 50 L75 35" stroke="rgba(236, 72, 153, 0.3)" strokeWidth="0.5" fill="none" className="neural-path" />
+                        </g>
+                        
+                        {/* Neural nodes */}
+                        <circle cx="50" cy="50" r="4" fill="rgba(0, 240, 255, 0.8)" className="neural-node-center" />
+                        <circle cx="30" cy="30" r="2" fill="rgba(0, 240, 255, 0.6)" className="neural-node" />
+                        <circle cx="70" cy="30" r="2" fill="rgba(139, 92, 246, 0.6)" className="neural-node" />
+                        <circle cx="30" cy="70" r="2" fill="rgba(236, 72, 153, 0.6)" className="neural-node" />
+                        <circle cx="70" cy="70" r="2" fill="rgba(0, 240, 255, 0.6)" className="neural-node" />
+                        <circle cx="20" cy="50" r="2" fill="rgba(139, 92, 246, 0.6)" className="neural-node" />
+                        <circle cx="80" cy="50" r="2" fill="rgba(236, 72, 153, 0.6)" className="neural-node" />
+                        <circle cx="50" cy="20" r="2" fill="rgba(0, 240, 255, 0.6)" className="neural-node" />
+                        <circle cx="50" cy="80" r="2" fill="rgba(139, 92, 246, 0.6)" className="neural-node" />
+                        
+                        {/* Outer glow */}
+                        <circle cx="50" cy="50" r="40" fill="url(#avatarGlow)" />
+                      </svg>
+                    </div>
+                    
+                    {/* Voice Waveform (Mouth Area) */}
+                    <div className="avatar-voice-waveform">
+                      {Array.from({ length: 16 }).map((_, i) => (
+                        <div
+                          key={i}
+                          className="avatar-wave-bar"
+                          style={{
+                            animationDelay: `${i * 0.05}s`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    
+                    {/* Humanoid Silhouette Glow */}
+                    <div className="avatar-silhouette" />
+                  </div>
+                  
+                  {/* Industry Badge */}
+                  <div className="industry-badge">
+                    <span className="industry-icon">{selectedIndustry.icon}</span>
+                    <div className="industry-info">
+                      <span className="industry-name">{selectedIndustry.name}</span>
+                      <span className="industry-desc">{selectedIndustry.description}</span>
                     </div>
                   </div>
                 </div>
-
-                {/* Industry Label */}
-                <div className="text-center mb-6">
-                  <span className="text-2xl font-bold">{selectedIndustry}</span>
-                  <p className="text-foreground/50 mt-1">AI Agent Ready</p>
-                </div>
-
-                {/* Sample conversation */}
-                <div className="space-y-4" role="log" aria-label="Sample conversation">
-                  <div className="glass rounded-xl p-4 max-w-[80%]">
-                    <p className="text-sm text-foreground/70">"Hello, I'd like to schedule an appointment for next week."</p>
+                
+                {/* Right Panel - Controls & Status */}
+                <div className="command-panel command-panel-right">
+                  <div className="panel-header">
+                    <span className="panel-title">SYSTEM CONTROLS</span>
+                    <span className="panel-status">◉ STANDBY</span>
                   </div>
-                  <div className="glass rounded-xl p-4 max-w-[80%] ml-auto bg-cyan/10 border-cyan/20">
-                    <p className="text-sm">"I'd be happy to help you schedule an appointment. Let me check our availability for next week. Do you have a preferred day or time?"</p>
-                  </div>
-                </div>
-
-                {/* Waveform indicator */}
-                <div className="flex items-center justify-center gap-0.5 mt-6" aria-hidden="true">
-                  {Array.from({ length: 20 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="waveform-bar w-1 rounded-full bg-cyan will-change-transform"
-                      style={{
-                        height: `${10 + Math.sin(i * 0.5) * 10}px`,
-                        animationDelay: `${i * 0.05}s`,
-                      }}
+                  
+                  {/* Industry Selector */}
+                  <div className="control-section">
+                    <span className="control-label">SELECT INDUSTRY</span>
+                    <IndustryDial 
+                      industries={INDUSTRIES} 
+                      selectedIndex={selectedIndex} 
+                      onSelect={setSelectedIndex}
                     />
-                  ))}
+                  </div>
+                  
+                  {/* HUD Status Displays */}
+                  <div className="hud-status-grid">
+                    <CommandCenterHUD label="AGENT STATUS" value="READY" color="cyan" />
+                    <CommandCenterHUD label="LATENCY" value="187ms" color="purple" />
+                    <CommandCenterHUD label="LANGUAGE" value="EN-US" color="pink" />
+                    <CommandCenterHUD label="CONFIDENCE" value="98.7%" color="cyan" />
+                  </div>
+                  
+                  {/* Call Simulation Area */}
+                  <div className="call-simulation-container">
+                    <CallSimulation isActive={isDemoActive} industry={selectedIndustry.name} />
+                  </div>
+                  
+                  {/* Action Button */}
+                  <button 
+                    onClick={() => setIsDemoActive(!isDemoActive)}
+                    className={`command-cta ${isDemoActive ? 'command-cta-active' : ''}`}
+                  >
+                    <span className="command-cta-glow" />
+                    <span className="command-cta-content">
+                      {isDemoActive ? (
+                        <>
+                          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12" rx="2" />
+                          </svg>
+                          <span>End Demo Call</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-5 h-5" />
+                          <span>Start Demo Call</span>
+                        </>
+                      )}
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
