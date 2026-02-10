@@ -2082,3 +2082,482 @@ html {
     transform: scale(1.02);
   }
 }
+
+/* =====================================================
+   FLOATING TECH ECOSYSTEM - INTEGRATIONS SECTION
+   ===================================================== */
+
+/* Circuit Board Background */
+.circuit-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.circuit-path-1 {
+  animation: circuit-flow 8s linear infinite;
+}
+
+.circuit-path-2 {
+  animation: circuit-flow 10s linear infinite reverse;
+}
+
+.circuit-path-3 {
+  animation: circuit-flow 12s linear infinite;
+}
+
+@keyframes circuit-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -60; }
+}
+
+/* Integration Orbital System */
+.integration-orbital-system {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.integration-orbit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Orbit wrapper for each integration */
+.integration-orbit-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: center;
+}
+
+.inner-orbit .integration-orbit-wrapper {
+  animation: integration-orbit-inner 35s linear infinite;
+}
+
+.outer-orbit .integration-orbit-wrapper {
+  animation: integration-orbit-outer 50s linear infinite reverse;
+}
+
+/* Create keyframes for different starting positions */
+@keyframes integration-orbit-inner {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes integration-orbit-outer {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Integration Pod Positioning */
+.integration-pod {
+  position: absolute;
+  transition: transform 0.3s ease;
+}
+
+.integration-pod.paused {
+  animation-play-state: paused;
+}
+
+.integration-orbit-wrapper:has(.paused) {
+  animation-play-state: paused;
+}
+
+/* Pod Inner Container */
+.integration-pod-inner {
+  position: relative;
+  width: 80px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.inner-orbit .integration-pod-inner {
+  animation: pod-counter-rotate-inner 35s linear infinite;
+}
+
+.outer-orbit .integration-pod-inner {
+  animation: pod-counter-rotate-outer 50s linear infinite;
+}
+
+/* Counter-rotation keyframes to keep pods upright */
+@keyframes pod-counter-rotate-inner {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pod-counter-rotate-outer {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.integration-pod:hover .integration-pod-inner {
+  transform: scale(1.15);
+}
+
+/* Hexagonal Shape SVG */
+.integration-hex-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.integration-pod:hover .integration-hex-shape {
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 20px var(--pod-color, rgba(0, 240, 255, 0.3)));
+}
+
+/* Pod hex background transition */
+.pod-hex-bg {
+  transition: fill 0.3s ease;
+}
+
+.integration-pod:hover .pod-hex-bg {
+  fill: rgba(18, 18, 26, 0.85);
+}
+
+/* Pod hex border glow on hover */
+.pod-hex-border {
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.integration-pod:hover .pod-hex-border {
+  stroke: var(--pod-color, rgba(0, 240, 255, 0.6));
+  stroke-width: 1.5;
+}
+
+/* Animated pulse border */
+.pod-hex-pulse {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: pod-pulse-dash 2s linear infinite;
+}
+
+.integration-pod:hover .pod-hex-pulse {
+  opacity: 1;
+}
+
+@keyframes pod-pulse-dash {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -24; }
+}
+
+/* Logo Container */
+.pod-logo {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.integration-pod:hover .pod-logo {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px var(--pod-color, rgba(0, 240, 255, 0.4));
+}
+
+/* Tooltip */
+.pod-tooltip {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 10px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.integration-pod:hover .pod-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Laser Beam */
+.integration-beam {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--orbit-radius, 200px);
+  height: 10px;
+  transform: translateX(-100%) translateY(-50%) rotate(180deg);
+  transform-origin: right center;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.beam-line {
+  opacity: 0.5;
+}
+
+.beam-particle {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* =====================================================
+   CENTRAL HUB
+   ===================================================== */
+
+.integration-hub {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Outer Glow */
+.hub-outer-glow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 240, 255, 0.2) 0%,
+    rgba(139, 92, 246, 0.15) 30%,
+    rgba(236, 72, 153, 0.1) 50%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  filter: blur(30px);
+  animation: hub-glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes hub-glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Hub Rings */
+.hub-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+}
+
+.hub-ring-1 {
+  width: 100px;
+  height: 100px;
+  border-color: rgba(0, 240, 255, 0.4);
+  border-style: dashed;
+  animation: hub-ring-spin 10s linear infinite;
+}
+
+.hub-ring-2 {
+  width: 120px;
+  height: 120px;
+  border-color: rgba(139, 92, 246, 0.3);
+  border-style: dotted;
+  animation: hub-ring-spin 15s linear infinite reverse;
+}
+
+.hub-ring-3 {
+  width: 140px;
+  height: 140px;
+  border-color: rgba(236, 72, 153, 0.2);
+  animation: hub-ring-spin 20s linear infinite;
+}
+
+@keyframes hub-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Hub Core */
+.hub-core {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-core-inner {
+  position: relative;
+  z-index: 2;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(10, 10, 15, 0.9) 0%, rgba(18, 18, 26, 0.8) 100%);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 240, 255, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 0 30px rgba(0, 240, 255, 0.3),
+    inset 0 0 20px rgba(0, 240, 255, 0.1);
+  animation: hub-core-breathe 4s ease-in-out infinite;
+}
+
+@keyframes hub-core-breathe {
+  0%, 100% { 
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3), inset 0 0 20px rgba(0, 240, 255, 0.1);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.5), inset 0 0 30px rgba(0, 240, 255, 0.2);
+    transform: scale(1.05);
+  }
+}
+
+.hub-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: rgba(240, 240, 245, 0.8);
+  line-height: 1;
+}
+
+.hub-text-accent {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #00f0ff 0%, #8b5cf6 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+/* Hub Pulse Rings */
+.hub-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 240, 255, 0.5);
+  transform: translate(-50%, -50%);
+  animation: hub-pulse-expand 3s ease-out infinite;
+}
+
+.hub-pulse-2 {
+  animation-delay: 1.5s;
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+@keyframes hub-pulse-expand {
+  0% { 
+    width: 70px; 
+    height: 70px; 
+    opacity: 0.8;
+  }
+  100% { 
+    width: 200px; 
+    height: 200px; 
+    opacity: 0;
+  }
+}
+
+/* Hub Status Indicator */
+.hub-status {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 20px;
+}
+
+.hub-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff;
+  animation: status-blink 2s ease-in-out infinite;
+}
+
+@keyframes status-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.hub-status-text {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #00f0ff;
+}
+
+/* =====================================================
+   RESPONSIVE ADJUSTMENTS FOR INTEGRATIONS
+   ===================================================== */
+
+@media (max-width: 1280px) {
+  .integration-pod-inner {
+    width: 70px;
+    height: 81px;
+  }
+  
+  .pod-logo {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .integration-hub {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .hub-core-inner {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .hub-ring-1 { width: 85px; height: 85px; }
+  .hub-ring-2 { width: 100px; height: 100px; }
+  .hub-ring-3 { width: 120px; height: 120px; }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .integration-orbit-wrapper,
+  .integration-pod-inner,
+  .hub-ring,
+  .hub-pulse,
+  .hub-outer-glow,
+  .circuit-path-1,
+  .circuit-path-2,
+  .circuit-path-3,
+  .pod-hex-pulse {
+    animation: none !important;
+  }
+}

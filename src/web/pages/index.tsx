@@ -881,29 +881,237 @@ const FeaturesSection = () => {
   );
 };
 
-// Integrations Section
+// Integrations Section - Floating Tech Ecosystem
 const INTEGRATIONS = [
-  { name: "Calendly", color: "#006BFF" },
-  { name: "Google Calendar", color: "#4285F4" },
-  { name: "Google Meet", color: "#00897B" },
-  { name: "Zoom", color: "#2D8CFF" },
-  { name: "Google Drive", color: "#FBBC04" },
-  { name: "Gmail", color: "#EA4335" },
-  { name: "HubSpot", color: "#FF7A59" },
-  { name: "Twilio", color: "#F22F46" },
-  { name: "Shopify", color: "#96BF48" },
-  { name: "Odoo", color: "#714B67" },
+  { name: "Calendly", color: "#006BFF", description: "Schedule meetings from calls" },
+  { name: "Google Calendar", color: "#4285F4", description: "Sync events automatically" },
+  { name: "Google Meet", color: "#00897B", description: "Launch video conferences" },
+  { name: "Zoom", color: "#2D8CFF", description: "Join meetings instantly" },
+  { name: "Google Drive", color: "#FBBC04", description: "Store call recordings" },
+  { name: "Gmail", color: "#EA4335", description: "Send follow-up emails" },
+  { name: "HubSpot", color: "#FF7A59", description: "Update CRM records" },
+  { name: "Twilio", color: "#F22F46", description: "Send SMS notifications" },
+  { name: "Shopify", color: "#96BF48", description: "Process voice orders" },
+  { name: "Odoo", color: "#714B67", description: "Manage inventory & ERP" },
 ];
 
-const IntegrationsSection = () => {
+// Integration Pod Component
+const IntegrationPod = ({ 
+  integration, 
+  index, 
+  orbitRadius, 
+  startAngle, 
+  orbitDuration,
+  isInner = false
+}: { 
+  integration: typeof INTEGRATIONS[0]; 
+  index: number; 
+  orbitRadius: number;
+  startAngle: number;
+  orbitDuration: number;
+  isInner?: boolean;
+}) => {
+  const [isHovered, setIsHovered] = useState(false);
+  
+  // Calculate the animation delay based on starting angle
+  const animationDelay = -(startAngle / 360) * orbitDuration;
+  
   return (
-    <section className="py-24 relative" id="integrations" aria-labelledby="integrations-heading">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple/5 to-transparent" aria-hidden="true" />
+    <div
+      className="integration-orbit-wrapper"
+      style={{
+        animationDelay: `${animationDelay}s`,
+      }}
+    >
+      <div 
+        className={`integration-pod group ${isHovered ? 'paused' : ''}`}
+        style={{
+          transform: `translateX(${orbitRadius}px) translateY(-50%)`,
+        }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        {/* Hexagonal Pod */}
+        <div 
+          className="integration-pod-inner" 
+          style={{ 
+            '--pod-color': integration.color,
+            animationDelay: `${animationDelay}s`,
+          } as React.CSSProperties}
+        >
+          <svg className="integration-hex-shape" viewBox="0 0 100 115" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id={`pod-grad-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="rgba(18, 18, 26, 0.7)" />
+                <stop offset="100%" stopColor="rgba(18, 18, 26, 0.4)" />
+              </linearGradient>
+              <filter id={`pod-glow-${index}`}>
+                <feGaussianBlur stdDeviation="2" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            {/* Hex background */}
+            <polygon 
+              points="50,0 100,28.75 100,86.25 50,115 0,86.25 0,28.75" 
+              fill={`url(#pod-grad-${index})`}
+              className="pod-hex-bg"
+            />
+            {/* Hex border with glow */}
+            <polygon 
+              points="50,0 100,28.75 100,86.25 50,115 0,86.25 0,28.75" 
+              fill="none"
+              stroke={`${integration.color}40`}
+              strokeWidth="1"
+              className="pod-hex-border"
+            />
+            {/* Animated pulse border */}
+            <polygon 
+              points="50,0 100,28.75 100,86.25 50,115 0,86.25 0,28.75" 
+              fill="none"
+              stroke={integration.color}
+              strokeWidth="2"
+              strokeDasharray="8 4"
+              className="pod-hex-pulse"
+              filter={`url(#pod-glow-${index})`}
+            />
+          </svg>
+          
+          {/* Logo/Icon */}
+          <div className="pod-logo" style={{ backgroundColor: `${integration.color}15`, borderColor: `${integration.color}30` }}>
+            <span className="text-xl font-bold" style={{ color: integration.color }}>
+              {integration.name[0]}
+            </span>
+          </div>
+          
+          {/* Tooltip */}
+          <div className="pod-tooltip glass-strong">
+            <div className="font-semibold text-sm text-foreground">{integration.name}</div>
+            <div className="text-xs text-foreground/60 mt-1">{integration.description}</div>
+          </div>
+        </div>
+        
+        {/* Laser beam to center - visible on desktop */}
+        <svg className="integration-beam hidden lg:block" viewBox="0 0 400 10" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id={`beam-grad-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={integration.color} stopOpacity="0" />
+              <stop offset="50%" stopColor={integration.color} stopOpacity="0.6" />
+              <stop offset="100%" stopColor={integration.color} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <line 
+            x1="0" y1="5" x2="400" y2="5" 
+            stroke={`url(#beam-grad-${index})`}
+            strokeWidth="2"
+            className="beam-line"
+          />
+          {/* Data particles */}
+          <circle r="3" fill={integration.color} className="beam-particle">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M0,5 L400,5" />
+          </circle>
+          <circle r="2" fill={integration.color} className="beam-particle" opacity="0.6">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M0,5 L400,5" begin="0.7s" />
+          </circle>
+        </svg>
+      </div>
+    </div>
+  );
+};
+
+// Central Hub Component
+const CentralHub = () => (
+  <div className="integration-hub">
+    {/* Outer glow */}
+    <div className="hub-outer-glow" />
+    
+    {/* Rotating rings */}
+    <div className="hub-ring hub-ring-1" />
+    <div className="hub-ring hub-ring-2" />
+    <div className="hub-ring hub-ring-3" />
+    
+    {/* Core */}
+    <div className="hub-core">
+      <div className="hub-core-inner">
+        <span className="hub-text">ASK</span>
+        <span className="hub-text-accent">LENA</span>
+      </div>
+      <div className="hub-pulse hub-pulse-1" />
+      <div className="hub-pulse hub-pulse-2" />
+    </div>
+    
+    {/* Status indicator */}
+    <div className="hub-status">
+      <span className="hub-status-dot" />
+      <span className="hub-status-text">CONNECTED</span>
+    </div>
+  </div>
+);
+
+// Circuit Background Component
+const CircuitBackground = () => (
+  <div className="circuit-bg" aria-hidden="true">
+    <svg className="w-full h-full" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="circuit-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+          {/* Horizontal lines */}
+          <line x1="0" y1="25" x2="40" y2="25" stroke="rgba(0,240,255,0.1)" strokeWidth="1" />
+          <line x1="60" y1="75" x2="100" y2="75" stroke="rgba(139,92,246,0.1)" strokeWidth="1" />
+          {/* Vertical lines */}
+          <line x1="25" y1="0" x2="25" y2="40" stroke="rgba(0,240,255,0.08)" strokeWidth="1" />
+          <line x1="75" y1="60" x2="75" y2="100" stroke="rgba(139,92,246,0.08)" strokeWidth="1" />
+          {/* Nodes */}
+          <circle cx="25" cy="25" r="2" fill="rgba(0,240,255,0.15)" />
+          <circle cx="75" cy="75" r="2" fill="rgba(139,92,246,0.15)" />
+          <circle cx="40" cy="25" r="1.5" fill="rgba(0,240,255,0.1)" />
+          <circle cx="60" cy="75" r="1.5" fill="rgba(139,92,246,0.1)" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#circuit-pattern)" />
+      {/* Animated highlight paths */}
+      <path 
+        d="M0,150 L200,150 L200,300 L400,300" 
+        stroke="rgba(0,240,255,0.2)" 
+        strokeWidth="2" 
+        fill="none"
+        strokeDasharray="10 5"
+        className="circuit-path-1"
+      />
+      <path 
+        d="M800,100 L600,100 L600,250 L400,250" 
+        stroke="rgba(139,92,246,0.2)" 
+        strokeWidth="2" 
+        fill="none"
+        strokeDasharray="10 5"
+        className="circuit-path-2"
+      />
+      <path 
+        d="M100,600 L100,400 L350,400 L350,300" 
+        stroke="rgba(236,72,153,0.15)" 
+        strokeWidth="2" 
+        fill="none"
+        strokeDasharray="10 5"
+        className="circuit-path-3"
+      />
+    </svg>
+  </div>
+);
+
+const IntegrationsSection = () => {
+  // Inner orbit (4 logos) and outer orbit (6 logos)
+  const innerOrbitIntegrations = INTEGRATIONS.slice(0, 4);
+  const outerOrbitIntegrations = INTEGRATIONS.slice(4, 10);
+  
+  return (
+    <section className="py-24 lg:py-32 relative overflow-hidden" id="integrations" aria-labelledby="integrations-heading">
+      {/* Circuit board background */}
+      <CircuitBackground />
+      
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple/5 to-transparent pointer-events-none" aria-hidden="true" />
       
       <div className="relative max-w-7xl mx-auto px-6">
         {/* Section Header */}
-        <ScrollReveal className="text-center mb-16">
+        <ScrollReveal className="text-center mb-16 lg:mb-8">
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-pink/20 text-pink border border-pink/30 mb-6">
             INTEGRATIONS
           </span>
@@ -915,29 +1123,80 @@ const IntegrationsSection = () => {
           </p>
         </ScrollReveal>
 
-        {/* Integrations Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {INTEGRATIONS.map((integration, index) => (
-            <ScrollReveal key={index} delay={index * 50} direction="scale">
-              <div className="glass-card rounded-xl p-6 flex flex-col items-center justify-center gap-3 group hover:scale-105 transition-transform duration-300">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold"
-                  style={{ backgroundColor: `${integration.color}20`, color: integration.color }}
-                  aria-hidden="true"
-                >
-                  {integration.name[0]}
-                </div>
-                <span className="text-sm text-foreground/60 group-hover:text-foreground transition-colors">
-                  {integration.name}
-                </span>
+        {/* Desktop: Orbital System */}
+        <div className="hidden lg:block relative h-[600px]">
+          <ScrollReveal className="absolute inset-0" direction="scale">
+            {/* Orbital container */}
+            <div className="integration-orbital-system">
+              {/* Inner orbit - 4 logos */}
+              <div className="integration-orbit inner-orbit">
+                {innerOrbitIntegrations.map((integration, i) => (
+                  <IntegrationPod
+                    key={integration.name}
+                    integration={integration}
+                    index={i}
+                    orbitRadius={180}
+                    startAngle={i * 90}
+                    orbitDuration={35}
+                    isInner
+                  />
+                ))}
               </div>
-            </ScrollReveal>
-          ))}
+              
+              {/* Outer orbit - 6 logos */}
+              <div className="integration-orbit outer-orbit">
+                {outerOrbitIntegrations.map((integration, i) => (
+                  <IntegrationPod
+                    key={integration.name}
+                    integration={integration}
+                    index={i + 4}
+                    orbitRadius={280}
+                    startAngle={i * 60}
+                    orbitDuration={50}
+                  />
+                ))}
+              </div>
+              
+              {/* Central hub */}
+              <CentralHub />
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* Mobile/Tablet: Grid Layout */}
+        <div className="lg:hidden">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {INTEGRATIONS.map((integration, index) => (
+              <ScrollReveal key={index} delay={index * 50} direction="scale">
+                <div className="glass-card rounded-xl p-5 flex flex-col items-center justify-center gap-3 group hover:scale-105 transition-transform duration-300">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold border"
+                    style={{ 
+                      backgroundColor: `${integration.color}15`, 
+                      color: integration.color,
+                      borderColor: `${integration.color}30`
+                    }}
+                    aria-hidden="true"
+                  >
+                    {integration.name[0]}
+                  </div>
+                  <div className="text-center">
+                    <span className="text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors block">
+                      {integration.name}
+                    </span>
+                    <span className="text-xs text-foreground/50 mt-1 block">
+                      {integration.description}
+                    </span>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
 
         {/* More integrations link */}
-        <ScrollReveal className="text-center mt-10">
-          <button className="inline-flex items-center gap-2 text-cyan hover:text-cyan/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 rounded-lg px-2 py-1">
+        <ScrollReveal className="text-center mt-12 lg:mt-8">
+          <button className="inline-flex items-center gap-2 text-cyan hover:text-cyan/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 rounded-lg px-3 py-2 glass-card">
             <span>View all 50+ integrations</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
