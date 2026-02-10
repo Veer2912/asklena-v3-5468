@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -4608,4 +4609,357 @@ html {
   .threat-container {
     display: none;
   }
+}
+
+
+/* ========================================
+   KNOWLEDGE TERMINAL FAQ STYLES
+   ======================================== */
+
+/* Terminal container */
+.terminal-container {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  position: relative;
+}
+
+/* Binary rain background */
+.binary-column {
+  position: absolute;
+  top: -100%;
+  width: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: rgba(0, 240, 255, 0.6);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  animation: binary-fall linear infinite;
+  letter-spacing: 4px;
+}
+
+.binary-char {
+  display: block;
+  animation: binary-flicker 0.5s ease infinite;
+  animation-delay: calc(var(--char-index, 0) * 0.1s);
+}
+
+@keyframes binary-fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes binary-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Scanlines overlay */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 240, 255, 0.03) 2px,
+    rgba(0, 240, 255, 0.03) 4px
+  );
+  pointer-events: none;
+  animation: scanline-move 8s linear infinite;
+}
+
+@keyframes scanline-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 100px;
+  }
+}
+
+/* Glitch line effect */
+.glitch-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.8) 20%,
+    rgba(139, 92, 246, 0.8) 50%,
+    rgba(0, 240, 255, 0.8) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  animation: glitch-sweep 12s ease-in-out infinite;
+}
+
+@keyframes glitch-sweep {
+  0%, 95%, 100% {
+    opacity: 0;
+    top: 0;
+  }
+  96% {
+    opacity: 1;
+    top: 0;
+  }
+  99% {
+    opacity: 1;
+    top: 100%;
+  }
+}
+
+/* Terminal cursor blink */
+.terminal-blink {
+  animation: terminal-blink 1s step-end infinite;
+}
+
+@keyframes terminal-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Terminal cursor */
+.terminal-cursor {
+  animation: cursor-blink 0.8s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Processing dots animation */
+.processing-dots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.processing-dots .dot-1,
+.processing-dots .dot-2,
+.processing-dots .dot-3 {
+  animation: dot-bounce 1.4s infinite ease-in-out;
+}
+
+.processing-dots .dot-1 {
+  animation-delay: 0s;
+}
+
+.processing-dots .dot-2 {
+  animation-delay: 0.2s;
+}
+
+.processing-dots .dot-3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot-bounce {
+  0%, 80%, 100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Terminal tab hover effect */
+.terminal-tab {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.terminal-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.terminal-tab:hover::before {
+  opacity: 1;
+}
+
+/* Terminal body scrollbar */
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.2);
+  border-radius: 3px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
+}
+
+/* Terminal item hover */
+.terminal-item {
+  transition: all 0.3s ease;
+}
+
+.terminal-item:hover {
+  background: rgba(0, 240, 255, 0.03);
+}
+
+/* Terminal answer typing effect */
+.terminal-answer {
+  position: relative;
+}
+
+/* Terminal container glow on interaction */
+.terminal-container:focus-within {
+  box-shadow: 0 0 80px rgba(0, 240, 255, 0.15), inset 0 0 30px rgba(0, 240, 255, 0.02);
+}
+
+/* Occasional glitch on header text */
+.terminal-header .text-cyan {
+  animation: text-glitch 10s ease-in-out infinite;
+}
+
+@keyframes text-glitch {
+  0%, 97%, 100% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
+  97.5% {
+    text-shadow: 2px 0 #ec4899, -2px 0 #00f0ff;
+    transform: translateX(-1px);
+  }
+  98% {
+    text-shadow: -2px 0 #ec4899, 2px 0 #00f0ff;
+    transform: translateX(1px);
+  }
+  98.5% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
+}
+
+/* Terminal footer keyboard hints */
+.terminal-footer kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+/* Search input glow animation */
+.terminal-search input:focus + .terminal-cursor {
+  animation: cursor-glow 0.8s step-end infinite;
+}
+
+@keyframes cursor-glow {
+  0%, 50% {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* CTA button terminal style */
+.terminal-container + .text-center button {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Responsive adjustments for terminal */
+@media (max-width: 640px) {
+  .terminal-container {
+    font-size: 12px;
+  }
+  
+  .terminal-header .text-cyan span {
+    display: none;
+  }
+  
+  .terminal-header .text-cyan span:first-child,
+  .terminal-header .text-cyan span:nth-child(2) {
+    display: inline;
+  }
+  
+  .terminal-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  
+  .terminal-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .terminal-tab {
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  
+  .terminal-search .text-cyan {
+    display: none;
+  }
+  
+  .terminal-item button {
+    font-size: 12px;
+    padding: 12px;
+  }
+  
+  .terminal-answer {
+    font-size: 12px;
+  }
+  
+  .binary-column {
+    display: none;
+  }
+}
+
+/* Enhance terminal active states */
+.terminal-item[data-open="true"] {
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.08) 0%, transparent 100%);
+}
+
+/* Terminal entry animation */
+@keyframes terminal-entry {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.terminal-item {
+  animation: terminal-entry 0.3s ease forwards;
+}
+
+.terminal-item:nth-child(1) { animation-delay: 0s; }
+.terminal-item:nth-child(2) { animation-delay: 0.05s; }
+.terminal-item:nth-child(3) { animation-delay: 0.1s; }
+.terminal-item:nth-child(4) { animation-delay: 0.15s; }
+.terminal-item:nth-child(5) { animation-delay: 0.2s; }
+.terminal-item:nth-child(6) { animation-delay: 0.25s; }
+.terminal-item:nth-child(7) { animation-delay: 0.3s; }
+
+/* No results error styling */
+.terminal-body .text-red-500\/80 {
+  text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
 }
