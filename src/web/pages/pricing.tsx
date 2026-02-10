@@ -1,45 +1,15 @@
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
-import { Check, ArrowRight, Zap, Building2, Crown, Calculator, TrendingUp, Shield, Settings, Users, ChevronDown, DollarSign, Phone, Cpu, Mic, Server, Headphones } from "lucide-react";
+import { Check, ArrowRight, Zap, Building2, Crown, Calculator, TrendingUp, Shield, Settings, Users, ChevronDown, DollarSign, Phone, Cpu, Mic, Server, Headphones, Target, Rocket, Star, Sparkles, Activity, Gauge } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
-// Value stream animation data
-const VALUE_STREAMS = Array.from({ length: 12 }, (_, i) => ({
-  left: `${5 + i * 8}%`,
-  delay: i * 0.3,
-  duration: 3 + Math.random() * 2,
+// Energy stream particles for hero
+const ENERGY_PARTICLES = Array.from({ length: 20 }, (_, i) => ({
+  left: `${Math.random() * 100}%`,
+  delay: Math.random() * 3,
+  duration: 2 + Math.random() * 2,
+  size: 2 + Math.random() * 4,
 }));
-
-// Animated cost breakdown bar
-const AnimatedBar = ({ value, maxValue, color, delay }: { value: number; maxValue: number; color: string; delay: number }) => {
-  const [width, setWidth] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            setWidth((value / maxValue) * 100);
-          }, delay);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [value, maxValue, delay]);
-
-  return (
-    <div ref={ref} className="h-3 rounded-full bg-white/5 overflow-hidden">
-      <div
-        className={`h-full rounded-full transition-all duration-1000 ease-out ${color}`}
-        style={{ width: `${width}%` }}
-      />
-    </div>
-  );
-};
 
 // Animated counter for ROI calculator
 const AnimatedValue = ({ value, prefix = "", suffix = "" }: { value: number; prefix?: string; suffix?: string }) => {
@@ -76,13 +46,69 @@ const AnimatedValue = ({ value, prefix = "", suffix = "" }: { value: number; pre
   );
 };
 
+// Animated donut segment
+const DonutSegment = ({ 
+  percentage, 
+  color, 
+  rotation, 
+  delay,
+  label,
+  value 
+}: { 
+  percentage: number; 
+  color: string; 
+  rotation: number; 
+  delay: number;
+  label: string;
+  value: number;
+}) => {
+  const [animated, setAnimated] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => setAnimated(true), delay);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [delay]);
+
+  const circumference = 2 * Math.PI * 80;
+  const strokeDasharray = `${(percentage / 100) * circumference} ${circumference}`;
+
+  return (
+    <g ref={ref as any} className="transition-all duration-1000" style={{ transform: `rotate(${rotation}deg)`, transformOrigin: '100px 100px' }}>
+      <circle
+        cx="100"
+        cy="100"
+        r="80"
+        fill="none"
+        stroke={color}
+        strokeWidth="24"
+        strokeDasharray={animated ? strokeDasharray : `0 ${circumference}`}
+        strokeLinecap="round"
+        className="transition-all duration-1000 ease-out"
+        style={{ filter: `drop-shadow(0 0 8px ${color})` }}
+      />
+    </g>
+  );
+};
+
 const PLANS = [
   {
     name: "Standard",
     icon: Zap,
-    description: "Pay-as-you-go pricing for businesses of all sizes",
+    subtitle: "ALLOCATION UNIT S-01",
+    description: "Entry-level power allocation for emerging operations",
     pricePerMin: 0.50,
     popular: false,
+    energyLevel: 60,
     features: [
       { text: "Pay only for what you use", included: true },
       { text: "All 40+ languages included", included: true },
@@ -94,17 +120,18 @@ const PLANS = [
       { text: "Dedicated infrastructure", included: false },
       { text: "Custom integrations", included: false },
     ],
-    accentColor: "cyan",
+    accentColor: "#00f0ff",
     glowColor: "rgba(0, 240, 255, 0.5)",
-    borderGradient: "from-cyan/60 via-cyan/20 to-cyan/60",
-    cta: "Start Free Trial",
+    cta: "Initialize Unit",
   },
   {
     name: "Volume",
     icon: Building2,
-    description: "Custom pricing for high-volume deployments",
+    subtitle: "ALLOCATION UNIT V-02",
+    description: "High-capacity reactor for scaled deployments",
     pricePerMin: null,
     popular: true,
+    energyLevel: 85,
     features: [
       { text: "Volume-based discounts", included: true },
       { text: "Priority API access", included: true },
@@ -116,17 +143,18 @@ const PLANS = [
       { text: "Dedicated infrastructure", included: false },
       { text: "Custom integrations", included: false },
     ],
-    accentColor: "purple",
+    accentColor: "#8b5cf6",
     glowColor: "rgba(139, 92, 246, 0.5)",
-    borderGradient: "from-purple/60 via-purple/20 to-purple/60",
-    cta: "Contact Sales",
+    cta: "Request Access",
   },
   {
     name: "Enterprise",
     icon: Crown,
-    description: "Tailored solutions for large-scale operations",
+    subtitle: "ALLOCATION UNIT E-03",
+    description: "Maximum output reactor for elite operations",
     pricePerMin: null,
     popular: false,
+    energyLevel: 100,
     features: [
       { text: "Bespoke pricing structure", included: true },
       { text: "Unlimited API calls", included: true },
@@ -138,20 +166,19 @@ const PLANS = [
       { text: "Dedicated infrastructure", included: true },
       { text: "Custom integrations", included: true },
     ],
-    accentColor: "pink",
+    accentColor: "#ec4899",
     glowColor: "rgba(236, 72, 153, 0.5)",
-    borderGradient: "from-pink/60 via-pink/20 to-pink/60",
-    cta: "Contact Sales",
+    cta: "Engage Command",
   },
 ];
 
 const COST_BREAKDOWN = [
-  { name: "Voice Transport", cost: 0.015, icon: Phone, color: "bg-cyan" },
-  { name: "Speech Recognition", cost: 0.015, icon: Mic, color: "bg-blue-500" },
-  { name: "AI Processing", cost: 0.03, icon: Cpu, color: "bg-purple" },
-  { name: "Platform", cost: 0.07, icon: Server, color: "bg-indigo-500" },
-  { name: "Voice Generation", cost: 0.12, icon: Mic, color: "bg-pink" },
-  { name: "Service & Support", cost: 0.25, icon: Headphones, color: "bg-orange-500" },
+  { name: "Voice Transport", cost: 0.015, icon: Phone, color: "#00f0ff", percentage: 3 },
+  { name: "Speech Recognition", cost: 0.015, icon: Mic, color: "#3b82f6", percentage: 3 },
+  { name: "AI Processing", cost: 0.03, icon: Cpu, color: "#8b5cf6", percentage: 6 },
+  { name: "Platform", cost: 0.07, icon: Server, color: "#6366f1", percentage: 14 },
+  { name: "Voice Generation", cost: 0.12, icon: Mic, color: "#ec4899", percentage: 24 },
+  { name: "Service & Support", cost: 0.25, icon: Headphones, color: "#f97316", percentage: 50 },
 ];
 
 const PRICING_FAQS = [
@@ -206,13 +233,16 @@ const ENTERPRISE_FEATURES = [
 
 // Pricing FAQ Accordion component
 const PricingAccordion = ({ question, answer, isOpen, onToggle }: { question: string; answer: string; isOpen: boolean; onToggle: () => void }) => (
-  <div className="glass-card rounded-xl overflow-hidden">
+  <div className="resource-monitor-panel rounded-xl overflow-hidden">
     <button
       onClick={onToggle}
       className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan/50"
       aria-expanded={isOpen}
     >
-      <span className="font-medium text-foreground pr-4">{question}</span>
+      <span className="font-medium text-foreground pr-4 font-mono text-sm">
+        <span className="text-cyan mr-2">&gt;</span>
+        {question}
+      </span>
       <ChevronDown
         className={`w-5 h-5 text-cyan flex-shrink-0 transition-transform duration-300 ${
           isOpen ? "rotate-180" : ""
@@ -225,12 +255,236 @@ const PricingAccordion = ({ question, answer, isOpen, onToggle }: { question: st
         isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
       }`}
     >
-      <div className="px-6 pb-5 text-foreground/60 leading-relaxed">
+      <div className="px-6 pb-5 text-foreground/60 leading-relaxed pl-10">
         {answer}
       </div>
     </div>
   </div>
 );
+
+// Energy Level Gauge Component
+const EnergyGauge = ({ level, color }: { level: number; color: string }) => {
+  const [animatedLevel, setAnimatedLevel] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => setAnimatedLevel(level), 200);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [level]);
+
+  return (
+    <div ref={ref} className="relative h-2 bg-white/10 rounded-full overflow-hidden">
+      <div 
+        className="absolute inset-y-0 left-0 rounded-full transition-all duration-1000 ease-out"
+        style={{ 
+          width: `${animatedLevel}%`,
+          background: `linear-gradient(90deg, ${color}80, ${color})`,
+          boxShadow: `0 0 20px ${color}60`
+        }}
+      />
+      {/* Scanning line effect */}
+      <div 
+        className="absolute inset-y-0 w-8 animate-scan-line"
+        style={{ background: `linear-gradient(90deg, transparent, ${color}40, transparent)` }}
+      />
+    </div>
+  );
+};
+
+// Power Cell Card Component
+const PowerCellCard = ({ plan, index, isAnnual }: { plan: typeof PLANS[0]; index: number; isAnnual: boolean }) => {
+  const [isHovered, setIsHovered] = useState(false);
+  
+  return (
+    <div
+      className={`relative group ${plan.popular ? "md:-mt-6 md:mb-6 z-10" : ""}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Outer glow ring for popular */}
+      {plan.popular && (
+        <div 
+          className="absolute -inset-4 rounded-[2rem] opacity-30 animate-pulse-slow"
+          style={{ 
+            background: `radial-gradient(ellipse at center, ${plan.accentColor}40 0%, transparent 70%)`,
+          }}
+        />
+      )}
+      
+      {/* Main container */}
+      <div 
+        className="relative rounded-2xl overflow-hidden transition-all duration-500"
+        style={{
+          background: 'linear-gradient(180deg, rgba(18, 18, 26, 0.9) 0%, rgba(10, 10, 15, 0.95) 100%)',
+          border: `1px solid ${isHovered ? plan.accentColor : 'rgba(255,255,255,0.1)'}`,
+          boxShadow: isHovered ? `0 0 40px ${plan.accentColor}30, inset 0 0 60px ${plan.accentColor}10` : 'none',
+        }}
+      >
+        {/* Top energy bar */}
+        <div className="h-1 w-full relative overflow-hidden">
+          <div 
+            className="absolute inset-0 animate-energy-flow"
+            style={{ background: `linear-gradient(90deg, transparent, ${plan.accentColor}, transparent)` }}
+          />
+        </div>
+        
+        {/* Popular badge */}
+        {plan.popular && (
+          <div className="absolute -top-0 left-1/2 -translate-x-1/2 z-20">
+            <div 
+              className="flex items-center gap-2 px-4 py-1.5 text-xs font-bold uppercase tracking-wider"
+              style={{ 
+                background: `linear-gradient(135deg, ${plan.accentColor}, ${plan.accentColor}80)`,
+                clipPath: 'polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%)',
+                color: '#0a0a0f'
+              }}
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Overclocked</span>
+              <Sparkles className="w-3 h-3" />
+            </div>
+          </div>
+        )}
+
+        <div className={`p-6 ${plan.popular ? 'pt-10' : 'pt-6'}`}>
+          {/* Header with reactor icon */}
+          <div className="flex items-start gap-4 mb-4">
+            <div 
+              className="relative w-16 h-16 rounded-xl flex items-center justify-center"
+              style={{ background: `${plan.accentColor}15` }}
+            >
+              {/* Rotating rings */}
+              <div 
+                className="absolute inset-2 rounded-lg border animate-spin-slow"
+                style={{ borderColor: `${plan.accentColor}40` }}
+              />
+              <div 
+                className="absolute inset-3 rounded-lg border animate-spin-reverse-slow"
+                style={{ borderColor: `${plan.accentColor}30` }}
+              />
+              {/* Core icon */}
+              <plan.icon 
+                className="w-7 h-7 relative z-10" 
+                style={{ color: plan.accentColor }}
+              />
+              {/* Pulsing core */}
+              <div 
+                className="absolute inset-4 rounded-full animate-pulse-glow"
+                style={{ background: `radial-gradient(circle, ${plan.accentColor}40 0%, transparent 70%)` }}
+              />
+            </div>
+            <div className="flex-1">
+              <p className="text-[10px] font-mono tracking-widest mb-1" style={{ color: plan.accentColor }}>
+                {plan.subtitle}
+              </p>
+              <h3 className="text-2xl font-bold">{plan.name}</h3>
+            </div>
+          </div>
+
+          <p className="text-foreground/50 text-sm mb-5 min-h-[40px]">
+            {plan.description}
+          </p>
+
+          {/* Energy Level Display */}
+          <div className="mb-5 p-3 rounded-lg bg-white/5">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-mono text-foreground/60 flex items-center gap-1">
+                <Activity className="w-3 h-3" style={{ color: plan.accentColor }} />
+                POWER OUTPUT
+              </span>
+              <span className="text-xs font-mono font-bold" style={{ color: plan.accentColor }}>
+                {plan.energyLevel}%
+              </span>
+            </div>
+            <EnergyGauge level={plan.energyLevel} color={plan.accentColor} />
+          </div>
+
+          {/* Price Display */}
+          <div className="mb-6 p-4 rounded-xl relative overflow-hidden" style={{ background: `${plan.accentColor}08` }}>
+            {/* Grid pattern */}
+            <div className="absolute inset-0 opacity-20" style={{
+              backgroundImage: `linear-gradient(${plan.accentColor}20 1px, transparent 1px), linear-gradient(90deg, ${plan.accentColor}20 1px, transparent 1px)`,
+              backgroundSize: '20px 20px'
+            }} />
+            
+            {plan.pricePerMin ? (
+              <div className="relative">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-4xl font-bold font-mono" style={{ color: plan.accentColor }}>
+                    ${plan.pricePerMin.toFixed(2)}
+                  </span>
+                  <span className="text-foreground/50 text-sm">/min</span>
+                </div>
+                <p className="text-xs text-foreground/40 mt-1 font-mono">
+                  {isAnnual ? "ANNUAL_COMMITMENT" : "PAY_AS_YOU_GO"}
+                </p>
+              </div>
+            ) : (
+              <div className="relative">
+                <div className="text-3xl font-bold font-mono" style={{ color: plan.accentColor }}>CUSTOM</div>
+                <p className="text-xs text-foreground/40 mt-1 font-mono">CONTACT_FOR_PRICING</p>
+              </div>
+            )}
+          </div>
+
+          {/* Features with animated checkmarks */}
+          <ul className="space-y-2.5 mb-6">
+            {plan.features.map((feature, i) => (
+              <li
+                key={i}
+                className={`flex items-start gap-3 text-sm ${
+                  feature.included ? "text-foreground/70" : "text-foreground/30"
+                }`}
+              >
+                <div
+                  className={`mt-0.5 w-5 h-5 rounded flex items-center justify-center flex-shrink-0 ${
+                    feature.included ? "" : "opacity-30"
+                  }`}
+                  style={{ 
+                    background: feature.included ? `${plan.accentColor}20` : 'rgba(255,255,255,0.05)',
+                    border: feature.included ? `1px solid ${plan.accentColor}40` : '1px solid transparent'
+                  }}
+                >
+                  <Check className={`w-3 h-3`} style={{ color: feature.included ? plan.accentColor : undefined }} />
+                </div>
+                <span className="font-mono text-xs">{feature.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* CTA Button */}
+          <button
+            className="w-full py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 relative overflow-hidden group/btn font-mono text-sm"
+            style={{
+              background: plan.popular 
+                ? `linear-gradient(135deg, ${plan.accentColor}, ${plan.accentColor}80)` 
+                : 'transparent',
+              border: plan.popular ? 'none' : `1px solid ${plan.accentColor}40`,
+              color: plan.popular ? '#0a0a0f' : plan.accentColor,
+              boxShadow: plan.popular ? `0 0 30px ${plan.accentColor}40` : 'none'
+            }}
+          >
+            <span className="relative z-10">{plan.cta}</span>
+            <ArrowRight className="w-4 h-4 relative z-10 group-hover/btn:translate-x-1 transition-transform" />
+          </button>
+        </div>
+
+        {/* Bottom corner brackets */}
+        <div className="absolute bottom-2 left-2 w-4 h-4 border-l border-b opacity-30" style={{ borderColor: plan.accentColor }} />
+        <div className="absolute bottom-2 right-2 w-4 h-4 border-r border-b opacity-30" style={{ borderColor: plan.accentColor }} />
+      </div>
+    </div>
+  );
+};
 
 const Pricing = () => {
   const [isAnnual, setIsAnnual] = useState(true);
@@ -240,64 +494,94 @@ const Pricing = () => {
   const [monthlyMinutes, setMonthlyMinutes] = useState(10000);
   const [currentAgents, setCurrentAgents] = useState(10);
   const [agentHourlyCost, setAgentHourlyCost] = useState(25);
+  const [missionProbability, setMissionProbability] = useState(0);
 
   // ROI calculations
-  const humanMonthlyCost = currentAgents * agentHourlyCost * 160; // 160 hours/month
+  const humanMonthlyCost = currentAgents * agentHourlyCost * 160;
   const aiMonthlyCost = monthlyMinutes * 0.50;
   const monthlySavings = humanMonthlyCost - aiMonthlyCost;
   const savingsPercentage = humanMonthlyCost > 0 ? Math.round((monthlySavings / humanMonthlyCost) * 100) : 0;
 
+  // Update mission probability based on savings
+  useEffect(() => {
+    const targetProbability = Math.min(Math.max(savingsPercentage, 0), 99);
+    const timer = setTimeout(() => setMissionProbability(targetProbability), 300);
+    return () => clearTimeout(timer);
+  }, [savingsPercentage]);
+
   // 3-year projection data
   const projectionYears = [1, 2, 3];
-  const humanCostProjection = projectionYears.map(year => humanMonthlyCost * 12 * year * (1 + 0.05 * (year - 1))); // 5% annual increase
+  const humanCostProjection = projectionYears.map(year => humanMonthlyCost * 12 * year * (1 + 0.05 * (year - 1)));
   const aiCostProjection = projectionYears.map(year => aiMonthlyCost * 12 * year);
+  const totalSavings = humanCostProjection.reduce((a, b) => a + b, 0) - aiCostProjection.reduce((a, b) => a + b, 0);
+
+  // Calculate cumulative rotation for donut chart
+  let cumulativeRotation = 0;
+  const donutSegments = COST_BREAKDOWN.map((item, i) => {
+    const rotation = cumulativeRotation;
+    cumulativeRotation += (item.percentage / 100) * 360;
+    return { ...item, rotation };
+  });
 
   return (
     <div className="min-h-screen bg-void page-transition-enter">
       <Navigation />
       
       <main id="main-content">
-        {/* Hero Section with Value Streams */}
+        {/* Hero Section - Value Calculator Visualization */}
         <section className="relative pt-32 pb-24 overflow-hidden" aria-label="Pricing hero">
-          {/* Animated value stream lines */}
+          {/* Animated background grid */}
+          <div className="absolute inset-0 opacity-20" style={{
+            backgroundImage: 'linear-gradient(rgba(0,240,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.1) 1px, transparent 1px)',
+            backgroundSize: '60px 60px'
+          }} />
+          
+          {/* Central processing unit visualization */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none">
+            {/* Outer ring */}
+            <div className="absolute inset-0 rounded-full border border-cyan/20 animate-spin-slow" />
+            {/* Middle ring */}
+            <div className="absolute inset-12 rounded-full border border-purple/20 animate-spin-reverse-slow" />
+            {/* Inner ring */}
+            <div className="absolute inset-24 rounded-full border border-pink/20 animate-spin-slow" style={{ animationDuration: '30s' }} />
+            {/* Core */}
+            <div className="absolute inset-32 rounded-full bg-gradient-to-br from-cyan/10 via-purple/10 to-pink/10 animate-pulse-glow" />
+          </div>
+
+          {/* Energy stream particles flowing into center */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-            {VALUE_STREAMS.map((stream, i) => (
+            {ENERGY_PARTICLES.map((particle, i) => (
               <div
                 key={i}
-                className="absolute top-0 w-px h-full"
-                style={{ left: stream.left }}
-              >
-                <div
-                  className="w-full h-32 bg-gradient-to-b from-cyan/0 via-cyan/40 to-cyan/0 animate-value-stream will-change-transform"
-                  style={{
-                    animationDelay: `${stream.delay}s`,
-                    animationDuration: `${stream.duration}s`,
-                  }}
-                />
-              </div>
+                className="absolute animate-energy-stream-down"
+                style={{
+                  left: particle.left,
+                  top: '-20px',
+                  width: particle.size,
+                  height: particle.size,
+                  borderRadius: '50%',
+                  background: i % 3 === 0 ? '#00f0ff' : i % 3 === 1 ? '#8b5cf6' : '#ec4899',
+                  boxShadow: `0 0 ${particle.size * 2}px currentColor`,
+                  animationDelay: `${particle.delay}s`,
+                  animationDuration: `${particle.duration}s`,
+                }}
+              />
             ))}
           </div>
 
           {/* Background orbs */}
-          <div className="absolute top-40 left-1/4 w-96 h-96 bg-cyan/10 rounded-full blur-3xl animate-float-slow will-change-transform" aria-hidden="true" />
-          <div className="absolute top-60 right-1/4 w-80 h-80 bg-purple/10 rounded-full blur-3xl animate-float-medium will-change-transform" aria-hidden="true" />
-          <div className="absolute bottom-20 left-1/2 w-64 h-64 bg-pink/10 rounded-full blur-3xl animate-float-fast will-change-transform" aria-hidden="true" />
+          <div className="absolute top-40 left-1/4 w-96 h-96 bg-cyan/5 rounded-full blur-3xl animate-float-slow will-change-transform" aria-hidden="true" />
+          <div className="absolute top-60 right-1/4 w-80 h-80 bg-purple/5 rounded-full blur-3xl animate-float-medium will-change-transform" aria-hidden="true" />
 
           <div className="relative max-w-7xl mx-auto px-6 text-center">
-            {/* Dollar sign floating animation */}
-            <div className="absolute top-10 left-[15%] text-cyan/20 animate-float-slow">
-              <DollarSign className="w-8 h-8" />
+            {/* Status badge */}
+            <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full mb-8" style={{
+              background: 'rgba(0, 240, 255, 0.1)',
+              border: '1px solid rgba(0, 240, 255, 0.3)'
+            }}>
+              <div className="w-2 h-2 rounded-full bg-cyan animate-pulse" />
+              <span className="text-xs font-mono text-cyan tracking-widest">RESOURCE ALLOCATION CONSOLE v2.0</span>
             </div>
-            <div className="absolute top-20 right-[20%] text-purple/20 animate-float-medium" style={{ animationDelay: "1s" }}>
-              <DollarSign className="w-6 h-6" />
-            </div>
-            <div className="absolute top-40 left-[25%] text-pink/20 animate-float-fast" style={{ animationDelay: "0.5s" }}>
-              <DollarSign className="w-5 h-5" />
-            </div>
-
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan/20 to-purple/20 text-cyan border border-cyan/30 mb-6 animate-pulse-glow">
-              TRANSPARENT PRICING
-            </span>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               <span className="gradient-text">Transparent</span>, Value-Based
@@ -305,536 +589,605 @@ const Pricing = () => {
               <span className="text-foreground">Pricing</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-foreground/60 max-w-3xl mx-auto mb-12">
-              Pay only for what you use. No setup fees, no hidden costs. 
+            <p className="text-lg md:text-xl text-foreground/60 max-w-3xl mx-auto mb-12 font-mono">
+              Pay only for what you use. No setup fees, no hidden costs.
               <br className="hidden md:block" />
-              Flexible solutions that scale with your business.
+              <span className="text-cyan">Flexible solutions that scale with your operations.</span>
             </p>
 
             {/* Futuristic Billing Toggle */}
-            <div className="inline-flex items-center gap-2 p-1.5 glass rounded-full relative">
-              {/* Sliding indicator */}
+            <div className="inline-flex items-center gap-4">
+              <div className="flex items-center gap-2 p-1.5 rounded-full relative" style={{
+                background: 'rgba(18, 18, 26, 0.8)',
+                border: '1px solid rgba(255, 255, 255, 0.1)'
+              }}>
+                {/* Sliding indicator */}
+                <div
+                  className="absolute top-1.5 bottom-1.5 rounded-full transition-all duration-500 ease-out"
+                  style={{
+                    width: 'calc(50% - 6px)',
+                    left: isAnnual ? 'calc(50% + 3px)' : '6px',
+                    background: 'linear-gradient(135deg, #00f0ff, #00f0ff80)',
+                    boxShadow: '0 0 20px rgba(0, 240, 255, 0.4)',
+                  }}
+                />
+                
+                <button
+                  onClick={() => setIsAnnual(false)}
+                  className={`relative z-10 px-8 py-3 rounded-full text-sm font-mono transition-all duration-300 ${
+                    !isAnnual ? "text-void font-bold" : "text-foreground/60 hover:text-foreground"
+                  }`}
+                >
+                  MONTHLY
+                </button>
+                
+                <button
+                  onClick={() => setIsAnnual(true)}
+                  className={`relative z-10 px-8 py-3 rounded-full text-sm font-mono transition-all duration-300 ${
+                    isAnnual ? "text-void font-bold" : "text-foreground/60 hover:text-foreground"
+                  }`}
+                >
+                  ANNUAL
+                </button>
+              </div>
+              
+              {/* Savings badge */}
               <div
-                className={`absolute top-1.5 bottom-1.5 w-[calc(50%-4px)] rounded-full bg-gradient-to-r from-cyan to-cyan/80 transition-all duration-500 ease-out ${
-                  isAnnual ? "left-[calc(50%+2px)]" : "left-1.5"
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-all duration-500 ${
+                  isAnnual ? "scale-100 opacity-100" : "scale-95 opacity-50"
                 }`}
                 style={{
-                  boxShadow: "0 0 20px rgba(0, 240, 255, 0.4)",
+                  background: isAnnual ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+                  border: `1px solid ${isAnnual ? 'rgba(16, 185, 129, 0.4)' : 'rgba(255, 255, 255, 0.1)'}`,
+                  boxShadow: isAnnual ? '0 0 20px rgba(16, 185, 129, 0.3)' : 'none',
                 }}
-              />
-              
-              <button
-                onClick={() => setIsAnnual(false)}
-                className={`relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 ${
-                  !isAnnual ? "text-void" : "text-foreground/60 hover:text-foreground"
-                }`}
               >
-                Monthly
-              </button>
-              
-              <button
-                onClick={() => setIsAnnual(true)}
-                className={`relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 flex items-center gap-2 ${
-                  isAnnual ? "text-void" : "text-foreground/60 hover:text-foreground"
-                }`}
-              >
-                Annual
-              </button>
-            </div>
-            
-            {/* Animated savings badge */}
-            <div
-              className={`inline-flex items-center gap-2 ml-4 px-4 py-2 rounded-full text-sm font-bold transition-all duration-500 ${
-                isAnnual 
-                  ? "bg-gradient-to-r from-green-500/20 to-emerald-500/20 text-emerald-400 border border-emerald-500/30 scale-100 opacity-100" 
-                  : "bg-white/5 text-foreground/40 scale-95 opacity-60"
-              }`}
-              style={{
-                boxShadow: isAnnual ? "0 0 30px rgba(16, 185, 129, 0.3)" : "none",
-              }}
-            >
-              <span className={`inline-block transition-transform duration-500 ${isAnnual ? "animate-bounce" : ""}`}>
-                💰
-              </span>
-              Save 20% Annually
+                <Rocket className={`w-4 h-4 ${isAnnual ? 'text-emerald-400 animate-bounce' : 'text-foreground/40'}`} />
+                <span className={isAnnual ? 'text-emerald-400' : 'text-foreground/40'}>SAVE 20%</span>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Pricing Cards with Holographic Effects */}
+        {/* Pricing Cards - Resource Allocation Units */}
         <section className="py-12 relative">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
               {PLANS.map((plan, index) => (
-                <div
-                  key={index}
-                  className={`relative group ${
-                    plan.popular ? "md:-mt-4 md:mb-4 z-10" : ""
-                  }`}
-                >
-                  {/* Holographic border effect */}
-                  <div
-                    className={`absolute -inset-[1px] rounded-3xl bg-gradient-to-b ${plan.borderGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm`}
-                  />
-                  <div
-                    className={`absolute -inset-[1px] rounded-3xl bg-gradient-to-b ${plan.borderGradient} opacity-0 group-hover:opacity-60 transition-opacity duration-500`}
-                  />
-
-                  {/* Popular badge with animated crown */}
-                  {plan.popular && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20">
-                      <div className="flex items-center gap-2 px-6 py-2 rounded-full bg-gradient-to-r from-purple via-purple/90 to-pink text-white text-sm font-bold shadow-lg">
-                        <Crown className="w-4 h-4 animate-pulse" />
-                        <span>MOST POPULAR</span>
-                        <Crown className="w-4 h-4 animate-pulse" />
-                      </div>
-                    </div>
-                  )}
-
-                  <div
-                    className={`relative glass-card h-full flex flex-col rounded-3xl overflow-hidden ${
-                      plan.popular ? "pt-12" : "pt-8"
-                    } pb-8 px-8`}
-                  >
-                    {/* Header */}
-                    <div className="flex items-center gap-4 mb-4">
-                      <div
-                        className={`w-14 h-14 rounded-2xl flex items-center justify-center relative overflow-hidden`}
-                        style={{
-                          background: `linear-gradient(135deg, ${plan.glowColor} 0%, transparent 100%)`,
-                        }}
-                      >
-                        <div className="absolute inset-0 holographic-shimmer" />
-                        <plan.icon className={`w-7 h-7 text-${plan.accentColor} relative z-10`} />
-                      </div>
-                      <div>
-                        <h3 className="text-2xl font-bold">{plan.name}</h3>
-                      </div>
-                    </div>
-
-                    <p className="text-foreground/50 text-sm mb-6 min-h-[40px]">
-                      {plan.description}
-                    </p>
-
-                    {/* Price */}
-                    <div className="mb-8">
-                      {plan.pricePerMin ? (
-                        <>
-                          <div className="flex items-baseline gap-1">
-                            <span className="text-5xl font-bold gradient-text">
-                              ${plan.pricePerMin.toFixed(2)}
-                            </span>
-                            <span className="text-foreground/50 text-lg">/min</span>
-                          </div>
-                          <p className="text-sm text-foreground/40 mt-2">
-                            {isAnnual ? "Annual commitment pricing" : "Pay-as-you-go"}
-                          </p>
-                        </>
-                      ) : (
-                        <>
-                          <div className="text-4xl font-bold text-foreground">Custom</div>
-                          <p className="text-sm text-foreground/40 mt-2">
-                            Contact us for pricing
-                          </p>
-                        </>
-                      )}
-                    </div>
-
-                    {/* Features with animated checkmarks */}
-                    <ul className="space-y-3 mb-8 flex-grow">
-                      {plan.features.map((feature, i) => (
-                        <li
-                          key={i}
-                          className={`flex items-start gap-3 text-sm ${
-                            feature.included ? "text-foreground/70" : "text-foreground/30"
-                          }`}
-                        >
-                          <div
-                            className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
-                              feature.included
-                                ? `bg-${plan.accentColor}/20 text-${plan.accentColor}`
-                                : "bg-white/5"
-                            }`}
-                          >
-                            <Check className={`w-3 h-3 ${feature.included ? "" : "opacity-30"}`} />
-                          </div>
-                          {feature.text}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* CTA with unique glow per tier */}
-                    <button
-                      className={`w-full py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 relative overflow-hidden group/btn ${
-                        plan.popular
-                          ? "bg-gradient-to-r from-purple to-pink text-white"
-                          : "glass border border-white/10 hover:border-white/20"
-                      }`}
-                      style={{
-                        boxShadow: plan.popular
-                          ? `0 0 30px ${plan.glowColor}`
-                          : undefined,
-                      }}
-                    >
-                      <span className="relative z-10">{plan.cta}</span>
-                      <ArrowRight className="w-4 h-4 relative z-10 group-hover/btn:translate-x-1 transition-transform" />
-                      {!plan.popular && (
-                        <div
-                          className={`absolute inset-0 bg-gradient-to-r from-${plan.accentColor}/10 to-${plan.accentColor}/5 opacity-0 group-hover/btn:opacity-100 transition-opacity`}
-                        />
-                      )}
-                    </button>
-                  </div>
-                </div>
+                <PowerCellCard key={index} plan={plan} index={index} isAnnual={isAnnual} />
               ))}
             </div>
           </div>
         </section>
 
-        {/* Cost Breakdown Visualization */}
+        {/* Cost Breakdown - System Resource Monitor */}
         <section className="py-24 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan/5 to-transparent" />
           
-          <div className="relative max-w-5xl mx-auto px-6">
+          <div className="relative max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/20 text-cyan border border-cyan/30 mb-6">
-                COST TRANSPARENCY
-              </span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{
+                background: 'rgba(0, 240, 255, 0.1)',
+                border: '1px solid rgba(0, 240, 255, 0.3)'
+              }}>
+                <Activity className="w-4 h-4 text-cyan" />
+                <span className="text-xs font-mono text-cyan tracking-widest">SYSTEM RESOURCE MONITOR</span>
+              </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 What Goes Into <span className="gradient-text">$0.50/min</span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-                A complete breakdown of our pricing components
+              <p className="text-foreground/60 text-lg max-w-2xl mx-auto font-mono">
+                Resource allocation breakdown by component
               </p>
             </div>
 
-            <div className="glass-card rounded-3xl p-8 md:p-12">
-              {/* Stacked bar visualization */}
-              <div className="mb-12">
-                <div className="h-16 rounded-2xl overflow-hidden flex relative">
-                  {COST_BREAKDOWN.map((item, index) => {
-                    const percentage = (item.cost / 0.50) * 100;
-                    return (
-                      <div
-                        key={index}
-                        className={`${item.color} h-full relative group cursor-pointer transition-all duration-300 hover:brightness-110`}
-                        style={{ width: `${percentage}%` }}
-                      >
-                        {/* Tooltip */}
-                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                          <div className="glass-strong rounded-lg px-3 py-2 text-center whitespace-nowrap">
-                            <div className="text-xs text-foreground/60">{item.name}</div>
-                            <div className="text-sm font-bold">${item.cost.toFixed(3)}</div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              {/* Animated Donut Chart */}
+              <div className="relative flex items-center justify-center">
+                <div className="relative w-[280px] h-[280px]">
+                  {/* Background glow */}
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan/10 via-purple/10 to-pink/10 blur-2xl" />
+                  
+                  {/* SVG Donut */}
+                  <svg viewBox="0 0 200 200" className="w-full h-full transform -rotate-90">
+                    {/* Background circle */}
+                    <circle
+                      cx="100"
+                      cy="100"
+                      r="80"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.05)"
+                      strokeWidth="24"
+                    />
+                    {/* Segments */}
+                    {donutSegments.map((segment, i) => (
+                      <DonutSegment
+                        key={i}
+                        percentage={segment.percentage}
+                        color={segment.color}
+                        rotation={segment.rotation}
+                        delay={i * 150}
+                        label={segment.name}
+                        value={segment.cost}
+                      />
+                    ))}
+                  </svg>
+                  
+                  {/* Center display */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-xs font-mono text-foreground/40 mb-1">TOTAL</span>
+                    <span className="text-4xl font-bold font-mono gradient-text">$0.50</span>
+                    <span className="text-xs font-mono text-foreground/40 mt-1">/MINUTE</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Component breakdown list */}
-              <div className="grid md:grid-cols-2 gap-4">
-                {COST_BREAKDOWN.map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors group"
-                  >
-                    <div className={`w-12 h-12 rounded-xl ${item.color}/20 flex items-center justify-center`}>
-                      <item.icon className={`w-6 h-6 ${item.color.replace('bg-', 'text-')}`} />
-                    </div>
-                    <div className="flex-grow">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="font-medium">{item.name}</span>
-                        <span className="font-mono text-cyan">${item.cost.toFixed(3)}</span>
+              {/* Component breakdown panel */}
+              <div className="resource-monitor-panel rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-6 pb-4 border-b border-white/10">
+                  <div className="w-2 h-2 rounded-full bg-cyan animate-pulse" />
+                  <span className="text-xs font-mono text-foreground/60">LIVE RESOURCE ALLOCATION</span>
+                </div>
+                
+                <div className="space-y-4">
+                  {COST_BREAKDOWN.map((item, index) => (
+                    <div
+                      key={index}
+                      className="group flex items-center gap-4 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                    >
+                      <div 
+                        className="w-10 h-10 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110"
+                        style={{ background: `${item.color}20` }}
+                      >
+                        <item.icon className="w-5 h-5" style={{ color: item.color }} />
                       </div>
-                      <AnimatedBar
-                        value={item.cost}
-                        maxValue={0.25}
-                        color={item.color}
-                        delay={index * 100}
-                      />
+                      <div className="flex-grow">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="font-mono text-sm">{item.name}</span>
+                          <span className="font-mono text-sm font-bold" style={{ color: item.color }}>
+                            ${item.cost.toFixed(3)}
+                          </span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div 
+                            className="h-full rounded-full transition-all duration-1000"
+                            style={{ 
+                              width: `${item.percentage}%`,
+                              background: item.color,
+                              boxShadow: `0 0 10px ${item.color}`
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <span className="font-mono text-xs text-foreground/40 w-12 text-right">
+                        {item.percentage}%
+                      </span>
                     </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-white/10 flex items-center justify-between">
-                <span className="text-foreground/60">Total per minute</span>
-                <span className="text-3xl font-bold gradient-text">$0.50</span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ROI Calculator */}
+        {/* ROI Calculator - Mission Planning Console */}
         <section className="py-24 relative">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-pink/10 rounded-full blur-3xl" />
 
           <div className="relative max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-purple/20 text-purple border border-purple/30 mb-6">
-                ROI CALCULATOR
-              </span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{
+                background: 'rgba(139, 92, 246, 0.1)',
+                border: '1px solid rgba(139, 92, 246, 0.3)'
+              }}>
+                <Target className="w-4 h-4 text-purple" />
+                <span className="text-xs font-mono text-purple tracking-widest">MISSION PLANNING CONSOLE</span>
+              </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 Calculate Your <span className="gradient-text">Savings</span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-                See how much you can save by switching to AskLena Voice AI
+              <p className="text-foreground/60 text-lg max-w-2xl mx-auto font-mono">
+                Configure mission parameters to project operational savings
               </p>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8">
-              {/* Input Section */}
-              <div className="glass-card rounded-3xl p-8">
+              {/* Input Section - Power Allocation Controls */}
+              <div className="mission-console-panel rounded-2xl p-6 relative overflow-hidden">
+                {/* Corner brackets */}
+                <div className="absolute top-3 left-3 w-6 h-6 border-l-2 border-t-2 border-purple/40" />
+                <div className="absolute top-3 right-3 w-6 h-6 border-r-2 border-t-2 border-purple/40" />
+                <div className="absolute bottom-3 left-3 w-6 h-6 border-l-2 border-b-2 border-purple/40" />
+                <div className="absolute bottom-3 right-3 w-6 h-6 border-r-2 border-b-2 border-purple/40" />
+
                 <div className="flex items-center gap-3 mb-8">
                   <div className="w-12 h-12 rounded-xl bg-purple/20 flex items-center justify-center">
-                    <Calculator className="w-6 h-6 text-purple" />
+                    <Gauge className="w-6 h-6 text-purple" />
                   </div>
-                  <h3 className="text-xl font-bold">Your Current Setup</h3>
+                  <div>
+                    <h3 className="text-lg font-bold">Power Allocation</h3>
+                    <p className="text-xs font-mono text-foreground/50">Configure operational parameters</p>
+                  </div>
                 </div>
 
                 <div className="space-y-8">
-                  {/* Monthly Minutes */}
+                  {/* Monthly Minutes Slider */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <label className="text-sm text-foreground/70">Monthly Call Minutes</label>
-                      <span className="font-mono text-cyan">{monthlyMinutes.toLocaleString()}</span>
+                      <label className="text-sm font-mono text-foreground/70 flex items-center gap-2">
+                        <Phone className="w-4 h-4 text-cyan" />
+                        MONTHLY_CALL_MINUTES
+                      </label>
+                      <span className="font-mono text-cyan text-lg font-bold">{monthlyMinutes.toLocaleString()}</span>
                     </div>
-                    <input
-                      type="range"
-                      min="1000"
-                      max="100000"
-                      step="1000"
-                      value={monthlyMinutes}
-                      onChange={(e) => setMonthlyMinutes(Number(e.target.value))}
-                      className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer slider-cyan"
-                    />
-                    <div className="flex justify-between text-xs text-foreground/40 mt-1">
-                      <span>1K</span>
-                      <span>100K</span>
+                    <div className="relative">
+                      <input
+                        type="range"
+                        min="1000"
+                        max="100000"
+                        step="1000"
+                        value={monthlyMinutes}
+                        onChange={(e) => setMonthlyMinutes(Number(e.target.value))}
+                        className="w-full h-3 bg-white/10 rounded-full appearance-none cursor-pointer slider-futuristic"
+                      />
+                      <div className="flex justify-between text-xs font-mono text-foreground/40 mt-2">
+                        <span>1K</span>
+                        <span>100K</span>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Current Agents */}
+                  {/* Current Agents Slider */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <label className="text-sm text-foreground/70">Current Support Agents</label>
-                      <span className="font-mono text-cyan">{currentAgents}</span>
+                      <label className="text-sm font-mono text-foreground/70 flex items-center gap-2">
+                        <Users className="w-4 h-4 text-purple" />
+                        HUMAN_AGENTS
+                      </label>
+                      <span className="font-mono text-purple text-lg font-bold">{currentAgents}</span>
                     </div>
-                    <input
-                      type="range"
-                      min="1"
-                      max="50"
-                      value={currentAgents}
-                      onChange={(e) => setCurrentAgents(Number(e.target.value))}
-                      className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer slider-cyan"
-                    />
-                    <div className="flex justify-between text-xs text-foreground/40 mt-1">
-                      <span>1</span>
-                      <span>50</span>
+                    <div className="relative">
+                      <input
+                        type="range"
+                        min="1"
+                        max="100"
+                        value={currentAgents}
+                        onChange={(e) => setCurrentAgents(Number(e.target.value))}
+                        className="w-full h-3 bg-white/10 rounded-full appearance-none cursor-pointer slider-futuristic-purple"
+                      />
+                      <div className="flex justify-between text-xs font-mono text-foreground/40 mt-2">
+                        <span>1</span>
+                        <span>100</span>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Agent Hourly Cost */}
+                  {/* Hourly Cost Slider */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <label className="text-sm text-foreground/70">Agent Hourly Cost ($)</label>
-                      <span className="font-mono text-cyan">${agentHourlyCost}</span>
+                      <label className="text-sm font-mono text-foreground/70 flex items-center gap-2">
+                        <DollarSign className="w-4 h-4 text-pink" />
+                        HOURLY_AGENT_COST
+                      </label>
+                      <span className="font-mono text-pink text-lg font-bold">${agentHourlyCost}</span>
                     </div>
-                    <input
-                      type="range"
-                      min="15"
-                      max="75"
-                      value={agentHourlyCost}
-                      onChange={(e) => setAgentHourlyCost(Number(e.target.value))}
-                      className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer slider-cyan"
-                    />
-                    <div className="flex justify-between text-xs text-foreground/40 mt-1">
-                      <span>$15</span>
-                      <span>$75</span>
+                    <div className="relative">
+                      <input
+                        type="range"
+                        min="10"
+                        max="75"
+                        value={agentHourlyCost}
+                        onChange={(e) => setAgentHourlyCost(Number(e.target.value))}
+                        className="w-full h-3 bg-white/10 rounded-full appearance-none cursor-pointer slider-futuristic-pink"
+                      />
+                      <div className="flex justify-between text-xs font-mono text-foreground/40 mt-2">
+                        <span>$10</span>
+                        <span>$75</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Results Section */}
-              <div className="glass-card rounded-3xl p-8 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-cyan/20 rounded-full blur-3xl" />
-                
-                <div className="relative">
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="w-12 h-12 rounded-xl bg-cyan/20 flex items-center justify-center">
-                      <TrendingUp className="w-6 h-6 text-cyan" />
-                    </div>
-                    <h3 className="text-xl font-bold">Your Projected Savings</h3>
-                  </div>
-
-                  {/* Cost Comparison Bars */}
-                  <div className="space-y-6 mb-8">
-                    <div>
+              {/* Results Section - Holographic Projections */}
+              <div className="space-y-6">
+                {/* Cost Comparison */}
+                <div className="mission-console-panel rounded-2xl p-6">
+                  <h4 className="text-sm font-mono text-foreground/60 mb-6 flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-cyan" />
+                    COST COMPARISON MATRIX
+                  </h4>
+                  
+                  <div className="space-y-4">
+                    {/* Human Cost */}
+                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm text-foreground/70">Human Team Cost</span>
-                        <span className="font-mono text-red-400">
-                          <AnimatedValue value={humanMonthlyCost} prefix="$" suffix="/mo" />
+                        <span className="text-sm font-mono text-red-400">HUMAN_TEAM_COST</span>
+                        <span className="text-2xl font-bold font-mono text-red-400">
+                          <AnimatedValue value={humanMonthlyCost} prefix="$" />
                         </span>
                       </div>
-                      <div className="h-4 rounded-full bg-white/5 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-red-500/80 to-red-400/80 transition-all duration-700"
-                          style={{ width: "100%" }}
-                        />
+                      <div className="h-2 rounded-full bg-red-500/20 overflow-hidden">
+                        <div className="h-full rounded-full bg-gradient-to-r from-red-500 to-red-400 w-full" />
                       </div>
                     </div>
 
-                    <div>
+                    {/* AI Cost */}
+                    <div className="p-4 rounded-xl bg-cyan/10 border border-cyan/20">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm text-foreground/70">AskLena AI Cost</span>
-                        <span className="font-mono text-cyan">
-                          <AnimatedValue value={aiMonthlyCost} prefix="$" suffix="/mo" />
+                        <span className="text-sm font-mono text-cyan">ASKLENA_AI_COST</span>
+                        <span className="text-2xl font-bold font-mono text-cyan">
+                          <AnimatedValue value={aiMonthlyCost} prefix="$" />
                         </span>
                       </div>
-                      <div className="h-4 rounded-full bg-white/5 overflow-hidden">
-                        <div
+                      <div className="h-2 rounded-full bg-cyan/20 overflow-hidden">
+                        <div 
                           className="h-full rounded-full bg-gradient-to-r from-cyan to-cyan/80 transition-all duration-700"
-                          style={{
-                            width: `${Math.min((aiMonthlyCost / humanMonthlyCost) * 100, 100)}%`,
-                          }}
+                          style={{ width: `${Math.min((aiMonthlyCost / humanMonthlyCost) * 100, 100)}%` }}
                         />
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  {/* Savings Display */}
-                  <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-cyan/10 border border-emerald-500/20">
-                    <div className="text-center">
-                      <p className="text-sm text-foreground/60 mb-2">Monthly Savings</p>
-                      <div className="text-4xl md:text-5xl font-bold text-emerald-400 mb-2">
-                        <AnimatedValue value={Math.max(monthlySavings, 0)} prefix="$" />
+                {/* Mission Success Probability Gauge */}
+                <div className="mission-console-panel rounded-2xl p-6 relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-cyan/5" />
+                  
+                  <div className="relative">
+                    <div className="flex items-center justify-between mb-4">
+                      <h4 className="text-sm font-mono text-foreground/60 flex items-center gap-2">
+                        <Target className="w-4 h-4 text-emerald-400" />
+                        MISSION SUCCESS PROBABILITY
+                      </h4>
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="text-xs font-mono text-emerald-400">CALCULATING</span>
                       </div>
-                      <p className="text-sm text-emerald-400/80">
-                        That's <span className="font-bold">{Math.max(savingsPercentage, 0)}%</span> reduction in costs
-                      </p>
+                    </div>
+                    
+                    {/* Circular gauge */}
+                    <div className="flex items-center gap-6">
+                      <div className="relative w-32 h-32">
+                        <svg viewBox="0 0 100 100" className="w-full h-full transform -rotate-90">
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r="40"
+                            fill="none"
+                            stroke="rgba(255,255,255,0.1)"
+                            strokeWidth="8"
+                          />
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r="40"
+                            fill="none"
+                            stroke="url(#successGradient)"
+                            strokeWidth="8"
+                            strokeLinecap="round"
+                            strokeDasharray={`${(missionProbability / 100) * 251.2} 251.2`}
+                            className="transition-all duration-1000"
+                            style={{ filter: 'drop-shadow(0 0 8px rgba(16, 185, 129, 0.5))' }}
+                          />
+                          <defs>
+                            <linearGradient id="successGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                              <stop offset="0%" stopColor="#10b981" />
+                              <stop offset="100%" stopColor="#00f0ff" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center">
+                          <span className="text-3xl font-bold font-mono text-emerald-400">
+                            {missionProbability}%
+                          </span>
+                        </div>
+                      </div>
+                      
+                      <div className="flex-1">
+                        <div className="text-sm font-mono text-foreground/60 mb-2">MONTHLY_SAVINGS</div>
+                        <div className="text-4xl font-bold text-emerald-400 font-mono">
+                          <AnimatedValue value={Math.max(monthlySavings, 0)} prefix="$" />
+                        </div>
+                        <div className="text-sm text-emerald-400/80 font-mono mt-1">
+                          {Math.max(savingsPercentage, 0)}% COST_REDUCTION
+                        </div>
+                      </div>
                     </div>
                   </div>
-
-                  <p className="text-xs text-foreground/40 text-center mt-4">
-                    *Based on average agent utilization and productivity metrics
-                  </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3-Year Savings Projection */}
+        {/* 3-Year Projection - Long-Range Tactical Display */}
         <section className="py-24 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple/5 to-transparent" />
 
           <div className="relative max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-pink/20 text-pink border border-pink/30 mb-6">
-                LONG-TERM VALUE
-              </span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{
+                background: 'rgba(236, 72, 153, 0.1)',
+                border: '1px solid rgba(236, 72, 153, 0.3)'
+              }}>
+                <TrendingUp className="w-4 h-4 text-pink" />
+                <span className="text-xs font-mono text-pink tracking-widest">LONG-RANGE TACTICAL DISPLAY</span>
+              </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 3-Year <span className="gradient-text">Cost Projection</span>
               </h2>
-              <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-                See the compounding savings over time
+              <p className="text-foreground/60 text-lg max-w-2xl mx-auto font-mono">
+                Strategic timeline analysis for operational planning
               </p>
             </div>
 
-            <div className="glass-card rounded-3xl p-8 md:p-12">
+            <div className="tactical-display-panel rounded-2xl p-8 relative overflow-hidden">
+              {/* Scanning line effect */}
+              <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan/50 to-transparent animate-scan-horizontal" />
+              </div>
+              
+              {/* Corner elements */}
+              <div className="absolute top-4 left-4 text-xs font-mono text-foreground/30">SECTOR: FINANCE</div>
+              <div className="absolute top-4 right-4 text-xs font-mono text-foreground/30">STATUS: PROJECTING</div>
+
               {/* Chart visualization */}
-              <div className="flex items-end justify-center gap-4 md:gap-8 mb-8 h-64">
+              <div className="flex items-end justify-center gap-6 md:gap-12 mb-8 h-72 pt-12">
                 {projectionYears.map((year, index) => {
                   const humanHeight = (humanCostProjection[index] / Math.max(...humanCostProjection)) * 100;
                   const aiHeight = (aiCostProjection[index] / Math.max(...humanCostProjection)) * 100;
                   
                   return (
-                    <div key={year} className="flex flex-col items-center gap-4 flex-1 max-w-[150px]">
-                      <div className="flex items-end gap-2 h-48 w-full">
+                    <div key={year} className="flex flex-col items-center gap-4 flex-1 max-w-[180px]">
+                      {/* Year marker */}
+                      <div className="text-xs font-mono text-foreground/40 mb-2">T+{year} YEAR</div>
+                      
+                      <div className="flex items-end gap-3 h-52 w-full">
                         {/* Human cost bar */}
-                        <div className="flex-1 flex flex-col items-center">
+                        <div className="flex-1 flex flex-col items-center group">
                           <div
-                            className="w-full rounded-t-lg bg-gradient-to-t from-red-500/60 to-red-400/60 relative group transition-all duration-700 min-h-[20px]"
-                            style={{ height: `${humanHeight}%` }}
+                            className="w-full rounded-t-lg relative transition-all duration-1000 ease-out cursor-pointer hover:brightness-125"
+                            style={{ 
+                              height: `${humanHeight}%`,
+                              background: 'linear-gradient(180deg, rgba(239, 68, 68, 0.8) 0%, rgba(239, 68, 68, 0.4) 100%)',
+                              boxShadow: '0 0 20px rgba(239, 68, 68, 0.3)',
+                              minHeight: '20px'
+                            }}
                           >
-                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
-                              <div className="glass px-2 py-1 rounded text-xs whitespace-nowrap">
-                                ${Math.round(humanCostProjection[index]).toLocaleString()}
+                            {/* Tooltip */}
+                            <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                              <div className="glass px-3 py-2 rounded-lg text-center whitespace-nowrap border border-red-500/30">
+                                <div className="text-xs font-mono text-red-400">
+                                  ${Math.round(humanCostProjection[index]).toLocaleString()}
+                                </div>
                               </div>
+                            </div>
+                            {/* Energy lines */}
+                            <div className="absolute inset-0 overflow-hidden rounded-t-lg">
+                              <div className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-white/20 to-transparent animate-pulse" />
                             </div>
                           </div>
                         </div>
                         
                         {/* AI cost bar */}
-                        <div className="flex-1 flex flex-col items-center">
+                        <div className="flex-1 flex flex-col items-center group">
                           <div
-                            className="w-full rounded-t-lg bg-gradient-to-t from-cyan/60 to-cyan/40 relative group transition-all duration-700 min-h-[20px]"
-                            style={{ height: `${aiHeight}%` }}
+                            className="w-full rounded-t-lg relative transition-all duration-1000 ease-out cursor-pointer hover:brightness-125"
+                            style={{ 
+                              height: `${aiHeight}%`,
+                              background: 'linear-gradient(180deg, rgba(0, 240, 255, 0.8) 0%, rgba(0, 240, 255, 0.4) 100%)',
+                              boxShadow: '0 0 20px rgba(0, 240, 255, 0.3)',
+                              minHeight: '20px'
+                            }}
                           >
-                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
-                              <div className="glass px-2 py-1 rounded text-xs whitespace-nowrap">
-                                ${Math.round(aiCostProjection[index]).toLocaleString()}
+                            {/* Tooltip */}
+                            <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                              <div className="glass px-3 py-2 rounded-lg text-center whitespace-nowrap border border-cyan/30">
+                                <div className="text-xs font-mono text-cyan">
+                                  ${Math.round(aiCostProjection[index]).toLocaleString()}
+                                </div>
                               </div>
+                            </div>
+                            {/* Energy lines */}
+                            <div className="absolute inset-0 overflow-hidden rounded-t-lg">
+                              <div className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-white/20 to-transparent animate-pulse" />
                             </div>
                           </div>
                         </div>
                       </div>
                       
-                      <span className="text-foreground/60 text-sm font-medium">Year {year}</span>
+                      <span className="text-foreground/60 text-sm font-mono border-t border-white/10 pt-3 w-full text-center">
+                        YEAR {year}
+                      </span>
                     </div>
                   );
                 })}
               </div>
 
               {/* Legend */}
-              <div className="flex items-center justify-center gap-8 mb-8">
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 rounded bg-red-500/60" />
-                  <span className="text-sm text-foreground/60">Human Team</span>
+              <div className="flex items-center justify-center gap-8 mb-8 py-4 border-y border-white/10">
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 rounded" style={{ background: 'rgba(239, 68, 68, 0.8)' }} />
+                  <span className="text-sm font-mono text-foreground/60">HUMAN_TEAM</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 rounded bg-cyan/60" />
-                  <span className="text-sm text-foreground/60">AskLena AI</span>
+                <div className="flex items-center gap-3">
+                  <div className="w-4 h-4 rounded" style={{ background: 'rgba(0, 240, 255, 0.8)' }} />
+                  <span className="text-sm font-mono text-foreground/60">ASKLENA_AI</span>
                 </div>
               </div>
 
-              {/* Total savings */}
-              <div className="p-6 rounded-2xl bg-white/5 text-center">
-                <p className="text-foreground/60 mb-2">Total 3-Year Savings</p>
-                <div className="text-4xl font-bold gradient-text">
-                  ${Math.round(
-                    humanCostProjection.reduce((a, b) => a + b, 0) - 
-                    aiCostProjection.reduce((a, b) => a + b, 0)
-                  ).toLocaleString()}
+              {/* Total savings explosion effect */}
+              <div className="relative p-8 rounded-xl text-center overflow-hidden" style={{
+                background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(0, 240, 255, 0.1) 100%)',
+                border: '1px solid rgba(16, 185, 129, 0.3)'
+              }}>
+                {/* Animated particles */}
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="absolute w-1 h-1 rounded-full animate-explosion-particle"
+                    style={{
+                      left: '50%',
+                      top: '50%',
+                      background: i % 2 === 0 ? '#10b981' : '#00f0ff',
+                      animationDelay: `${i * 0.1}s`,
+                      '--angle': `${i * 30}deg`,
+                    } as React.CSSProperties}
+                  />
+                ))}
+                
+                <p className="text-sm font-mono text-foreground/60 mb-3">TOTAL 3-YEAR SAVINGS PROJECTION</p>
+                <div className="text-5xl md:text-6xl font-bold font-mono">
+                  <span className="gradient-text">
+                    <AnimatedValue value={Math.round(totalSavings)} prefix="$" />
+                  </span>
                 </div>
+                <p className="text-sm font-mono text-emerald-400 mt-3">MISSION SUCCESS: HIGHLY PROBABLE</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Enterprise Section */}
+        {/* Enterprise Section - Elite Division Access */}
         <section className="py-24 relative">
           <div className="max-w-6xl mx-auto px-6">
-            <div className="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+            <div className="elite-division-panel rounded-3xl p-8 md:p-12 relative overflow-hidden">
+              {/* Animated border glow */}
+              <div className="absolute inset-0 rounded-3xl overflow-hidden">
+                <div className="absolute inset-0 animate-border-glow" style={{
+                  background: 'conic-gradient(from 0deg, transparent, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3), transparent)',
+                  filter: 'blur(20px)'
+                }} />
+              </div>
+              
+              {/* Content background */}
+              <div className="absolute inset-[1px] rounded-3xl bg-gradient-to-br from-[#0d0d12] to-[#0a0a0f]" />
+              
               {/* Background decorations */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple/20 to-pink/20 rounded-full blur-3xl" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-br from-cyan/20 to-purple/20 rounded-full blur-3xl" />
+              <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple/10 to-pink/10 rounded-full blur-3xl" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-br from-cyan/10 to-purple/10 rounded-full blur-3xl" />
 
               <div className="relative">
                 <div className="text-center mb-12">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple/20 to-pink/20 border border-purple/30 mb-6">
-                    <Crown className="w-4 h-4 text-purple" />
-                    <span className="text-sm font-semibold text-purple">ENTERPRISE</span>
+                  <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full mb-6" style={{
+                    background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2))',
+                    border: '1px solid rgba(139, 92, 246, 0.4)'
+                  }}>
+                    <Star className="w-5 h-5 text-purple animate-pulse" />
+                    <span className="text-sm font-mono font-bold tracking-widest" style={{
+                      background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent'
+                    }}>ELITE DIVISION ACCESS</span>
+                    <Star className="w-5 h-5 text-pink animate-pulse" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold mb-4">
                     Built for <span className="gradient-text">Scale</span>
                   </h2>
-                  <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-                    Enterprise-grade features for organizations with complex requirements
+                  <p className="text-foreground/60 text-lg max-w-2xl mx-auto font-mono">
+                    Premium-tier allocation for elite operations with complex requirements
                   </p>
                 </div>
 
@@ -842,14 +1195,23 @@ const Pricing = () => {
                   {ENTERPRISE_FEATURES.map((feature, index) => (
                     <div
                       key={index}
-                      className="p-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-all duration-300 group"
+                      className="group p-6 rounded-2xl transition-all duration-300 hover:bg-white/5 relative overflow-hidden"
+                      style={{ border: '1px solid rgba(255, 255, 255, 0.05)' }}
                     >
-                      <div className="flex items-start gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple/20 to-pink/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                      {/* Hover glow effect */}
+                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                        style={{ background: 'radial-gradient(ellipse at center, rgba(139, 92, 246, 0.1) 0%, transparent 70%)' }}
+                      />
+                      
+                      <div className="relative flex items-start gap-4">
+                        <div 
+                          className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"
+                          style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2))' }}
+                        >
                           <feature.icon className="w-7 h-7 text-purple group-hover:text-pink transition-colors" />
                         </div>
                         <div>
-                          <h4 className="text-lg font-semibold mb-2">{feature.title}</h4>
+                          <h4 className="text-lg font-semibold mb-2 font-mono">{feature.title}</h4>
                           <p className="text-foreground/60 text-sm">{feature.description}</p>
                         </div>
                       </div>
@@ -858,9 +1220,15 @@ const Pricing = () => {
                 </div>
 
                 <div className="mt-12 text-center">
-                  <button className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-purple to-pink text-white font-semibold hover:shadow-lg hover:shadow-purple/30 transition-all">
-                    <span>Talk to Enterprise Sales</span>
-                    <ArrowRight className="w-4 h-4" />
+                  <button 
+                    className="inline-flex items-center gap-3 px-10 py-5 rounded-full font-mono font-bold text-void transition-all hover:scale-105"
+                    style={{
+                      background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+                      boxShadow: '0 0 40px rgba(139, 92, 246, 0.4)'
+                    }}
+                  >
+                    <span>ENGAGE COMMAND</span>
+                    <ArrowRight className="w-5 h-5" />
                   </button>
                 </div>
               </div>
@@ -872,14 +1240,18 @@ const Pricing = () => {
         <section className="py-24 relative" id="pricing-faq" aria-labelledby="pricing-faq-heading">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/20 text-cyan border border-cyan/30 mb-6">
-                PRICING FAQ
-              </span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{
+                background: 'rgba(0, 240, 255, 0.1)',
+                border: '1px solid rgba(0, 240, 255, 0.3)'
+              }}>
+                <Calculator className="w-4 h-4 text-cyan" />
+                <span className="text-xs font-mono text-cyan tracking-widest">KNOWLEDGE DATABASE</span>
+              </div>
               <h2 id="pricing-faq-heading" className="text-3xl md:text-4xl font-bold mb-4">
                 Common <span className="gradient-text">Questions</span>
               </h2>
-              <p className="text-foreground/60 text-lg">
-                Everything you need to know about our pricing
+              <p className="text-foreground/60 text-lg font-mono">
+                Query the database for pricing intelligence
               </p>
             </div>
 
@@ -899,22 +1271,29 @@ const Pricing = () => {
 
         <div className="section-divider" aria-hidden="true" />
 
-        {/* CTA Section with Animated Gradient */}
+        {/* CTA Section */}
         <section className="py-24 relative overflow-hidden" aria-label="Call to action">
           <div className="max-w-4xl mx-auto px-6 text-center">
-            <div className="glass-card rounded-3xl p-12 relative overflow-hidden">
+            <div className="cta-panel rounded-3xl p-12 relative overflow-hidden">
               {/* Animated gradient background */}
               <div className="absolute inset-0 bg-gradient-to-r from-cyan/10 via-purple/10 to-pink/10 animate-gradient-shift" aria-hidden="true" />
               
+              {/* Grid pattern */}
+              <div className="absolute inset-0 opacity-10" style={{
+                backgroundImage: 'linear-gradient(rgba(0,240,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.3) 1px, transparent 1px)',
+                backgroundSize: '40px 40px'
+              }} />
+              
               {/* Floating particles */}
-              {Array.from({ length: 8 }).map((_, i) => (
+              {Array.from({ length: 10 }).map((_, i) => (
                 <div
                   key={i}
-                  className="absolute w-2 h-2 rounded-full bg-cyan/30 particle will-change-transform"
+                  className="absolute w-2 h-2 rounded-full particle will-change-transform"
                   style={{
-                    left: `${10 + i * 12}%`,
-                    top: `${20 + (i % 3) * 25}%`,
-                    animationDelay: `${i * 0.5}s`,
+                    left: `${10 + i * 10}%`,
+                    top: `${20 + (i % 4) * 20}%`,
+                    background: i % 3 === 0 ? '#00f0ff' : i % 3 === 1 ? '#8b5cf6' : '#ec4899',
+                    animationDelay: `${i * 0.4}s`,
                   }}
                   aria-hidden="true"
                 />
@@ -922,20 +1301,20 @@ const Pricing = () => {
               
               <div className="relative">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                  Ready to <span className="gradient-text">Get Started</span>?
+                  Ready to <span className="gradient-text">Initialize</span>?
                 </h2>
-                <p className="text-foreground/60 text-lg mb-8 max-w-2xl mx-auto">
-                  Start your 14-day free trial today. No credit card required.
+                <p className="text-foreground/60 text-lg mb-8 max-w-2xl mx-auto font-mono">
+                  Begin your 14-day trial sequence. No credit card required.
                   <br />
-                  500 minutes included to test the platform.
+                  500 minutes included for system testing.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <button className="glow-button px-8 py-4 rounded-full text-base font-semibold text-void flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
-                    <span>Start Free Trial</span>
+                  <button className="glow-button px-8 py-4 rounded-full text-base font-mono font-bold text-void flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
+                    <span>START TRIAL</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
-                  <button className="px-8 py-4 rounded-full glass border border-white/10 text-base font-semibold hover:border-cyan/30 transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
-                    <span>Schedule a Demo</span>
+                  <button className="px-8 py-4 rounded-full glass border border-white/10 text-base font-mono font-semibold hover:border-cyan/30 transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
+                    <span>SCHEDULE DEMO</span>
                   </button>
                 </div>
               </div>
@@ -946,43 +1325,220 @@ const Pricing = () => {
 
       <Footer />
 
-      {/* Custom styles for value stream animation and slider */}
+      {/* Custom styles */}
       <style>{`
-        @keyframes value-stream {
-          0% { transform: translateY(-100%); opacity: 0; }
-          10% { opacity: 1; }
-          90% { opacity: 1; }
-          100% { transform: translateY(100vh); opacity: 0; }
+        /* Energy stream animation */
+        @keyframes energy-stream-down {
+          0% { 
+            transform: translateY(-20px) scale(0);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+            transform: translateY(10vh) scale(1);
+          }
+          90% {
+            opacity: 0.8;
+            transform: translateY(80vh) scale(0.8);
+          }
+          100% { 
+            transform: translateY(100vh) scale(0);
+            opacity: 0;
+          }
         }
         
-        .animate-value-stream {
-          animation: value-stream linear infinite;
+        .animate-energy-stream-down {
+          animation: energy-stream-down linear infinite;
         }
         
-        .slider-cyan::-webkit-slider-thumb {
+        /* Energy flow in cards */
+        @keyframes energy-flow {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        
+        .animate-energy-flow {
+          animation: energy-flow 2s linear infinite;
+        }
+        
+        /* Spin reverse */
+        @keyframes spin-reverse-slow {
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
+        }
+        
+        .animate-spin-reverse-slow {
+          animation: spin-reverse-slow 25s linear infinite;
+        }
+        
+        /* Pulse slow */
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.3; }
+          50% { opacity: 0.6; }
+        }
+        
+        .animate-pulse-slow {
+          animation: pulse-slow 3s ease-in-out infinite;
+        }
+        
+        /* Scan line */
+        @keyframes scan-line {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(200%); }
+        }
+        
+        .animate-scan-line {
+          animation: scan-line 2s ease-in-out infinite;
+        }
+        
+        /* Horizontal scan */
+        @keyframes scan-horizontal {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(200%); }
+        }
+        
+        .animate-scan-horizontal {
+          animation: scan-horizontal 3s ease-in-out infinite;
+        }
+        
+        /* Border glow rotation */
+        @keyframes border-glow {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        
+        .animate-border-glow {
+          animation: border-glow 8s linear infinite;
+        }
+        
+        /* Explosion particles */
+        @keyframes explosion-particle {
+          0% {
+            transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0) scale(1);
+            opacity: 1;
+          }
+          100% {
+            transform: translate(-50%, -50%) rotate(var(--angle)) translateX(100px) scale(0);
+            opacity: 0;
+          }
+        }
+        
+        .animate-explosion-particle {
+          animation: explosion-particle 2s ease-out infinite;
+        }
+        
+        /* Resource monitor panel */
+        .resource-monitor-panel {
+          background: linear-gradient(180deg, rgba(18, 18, 26, 0.8) 0%, rgba(10, 10, 15, 0.9) 100%);
+          border: 1px solid rgba(0, 240, 255, 0.15);
+          box-shadow: 0 0 30px rgba(0, 240, 255, 0.05);
+        }
+        
+        /* Mission console panel */
+        .mission-console-panel {
+          background: linear-gradient(180deg, rgba(18, 18, 26, 0.8) 0%, rgba(10, 10, 15, 0.9) 100%);
+          border: 1px solid rgba(139, 92, 246, 0.15);
+          box-shadow: 0 0 30px rgba(139, 92, 246, 0.05);
+        }
+        
+        /* Tactical display panel */
+        .tactical-display-panel {
+          background: linear-gradient(180deg, rgba(18, 18, 26, 0.8) 0%, rgba(10, 10, 15, 0.9) 100%);
+          border: 1px solid rgba(236, 72, 153, 0.15);
+          box-shadow: 0 0 30px rgba(236, 72, 153, 0.05);
+        }
+        
+        /* Elite division panel */
+        .elite-division-panel {
+          position: relative;
+        }
+        
+        /* CTA panel */
+        .cta-panel {
+          background: linear-gradient(180deg, rgba(18, 18, 26, 0.8) 0%, rgba(10, 10, 15, 0.9) 100%);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Futuristic sliders */
+        .slider-futuristic::-webkit-slider-thumb {
           -webkit-appearance: none;
-          width: 20px;
-          height: 20px;
+          width: 24px;
+          height: 24px;
           background: linear-gradient(135deg, #00f0ff 0%, #00c4cc 100%);
           border-radius: 50%;
           cursor: pointer;
-          box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+          box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+          border: 2px solid rgba(255, 255, 255, 0.2);
           transition: all 0.2s ease;
         }
         
-        .slider-cyan::-webkit-slider-thumb:hover {
-          transform: scale(1.1);
-          box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+        .slider-futuristic::-webkit-slider-thumb:hover {
+          transform: scale(1.15);
+          box-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
         }
         
-        .slider-cyan::-moz-range-thumb {
-          width: 20px;
-          height: 20px;
+        .slider-futuristic::-moz-range-thumb {
+          width: 24px;
+          height: 24px;
           background: linear-gradient(135deg, #00f0ff 0%, #00c4cc 100%);
           border-radius: 50%;
           cursor: pointer;
-          border: none;
-          box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+          border: 2px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+        
+        .slider-futuristic-purple::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          width: 24px;
+          height: 24px;
+          background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+          border-radius: 50%;
+          cursor: pointer;
+          box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+          border: 2px solid rgba(255, 255, 255, 0.2);
+          transition: all 0.2s ease;
+        }
+        
+        .slider-futuristic-purple::-webkit-slider-thumb:hover {
+          transform: scale(1.15);
+          box-shadow: 0 0 25px rgba(139, 92, 246, 0.8);
+        }
+        
+        .slider-futuristic-purple::-moz-range-thumb {
+          width: 24px;
+          height: 24px;
+          background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+          border-radius: 50%;
+          cursor: pointer;
+          border: 2px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+        }
+        
+        .slider-futuristic-pink::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          width: 24px;
+          height: 24px;
+          background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+          border-radius: 50%;
+          cursor: pointer;
+          box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+          border: 2px solid rgba(255, 255, 255, 0.2);
+          transition: all 0.2s ease;
+        }
+        
+        .slider-futuristic-pink::-webkit-slider-thumb:hover {
+          transform: scale(1.15);
+          box-shadow: 0 0 25px rgba(236, 72, 153, 0.8);
+        }
+        
+        .slider-futuristic-pink::-moz-range-thumb {
+          width: 24px;
+          height: 24px;
+          background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+          border-radius: 50%;
+          cursor: pointer;
+          border: 2px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
         }
       `}</style>
     </div>
