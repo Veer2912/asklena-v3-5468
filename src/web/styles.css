@@ -5265,3 +5265,338 @@ html {
   margin: 0 auto;
   max-width: 80%;
 }
+
+
+/* =====================================================
+   SECTOR COMMAND CENTER - Industries Page
+   ===================================================== */
+
+/* Scrolling binary code for terminal background */
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* Shimmer animation for holographic effects */
+@keyframes animate-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: animate-shimmer 2s infinite;
+}
+
+/* Spin animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Data particle horizontal movement */
+.data-particle-h {
+  animation: data-flow-h 4s linear infinite;
+}
+
+@keyframes data-flow-h {
+  0% {
+    cx: 0;
+  }
+  100% {
+    cx: 100%;
+  }
+}
+
+/* Mission redacted text effect */
+.mission-redacted {
+  position: relative;
+}
+
+.mission-redacted::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.2em;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0.1) 0%,
+    rgba(139, 92, 246, 0.2) 50%,
+    rgba(139, 92, 246, 0.1) 100%
+  );
+  backdrop-filter: blur(4px);
+  border-radius: 2px;
+}
+
+/* Radar sweep background */
+.radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 240, 255, 0.15) 30deg,
+    transparent 60deg
+  );
+  animation: spin 4s linear infinite;
+}
+
+/* Sector node ping effect */
+@keyframes sector-ping {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.sector-ping {
+  animation: sector-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Control panel scanlines */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.03) 2px,
+    rgba(255, 255, 255, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* Station status indicator */
+@keyframes status-blink {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0.5;
+  }
+}
+
+.status-active {
+  animation: status-blink 2s ease-in-out infinite;
+}
+
+/* Hexagonal shield force field */
+@keyframes force-field {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.02);
+  }
+}
+
+.force-field {
+  animation: force-field 3s ease-in-out infinite;
+}
+
+/* Defense grid connection lines */
+@keyframes grid-pulse {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.grid-connection {
+  animation: grid-pulse 2s ease-in-out infinite;
+}
+
+/* Terminal cursor blink */
+@keyframes cursor-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Transmission sending effect */
+@keyframes transmission {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.transmitting {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 240, 255, 0.2),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: transmission 1s linear infinite;
+}
+
+/* Data stream particles */
+@keyframes data-stream {
+  0% {
+    transform: translateY(-100%) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+}
+
+.data-stream {
+  animation: data-stream 8s linear infinite;
+}
+
+/* Success gauge fill */
+@keyframes gauge-fill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--gauge-value, 100%);
+  }
+}
+
+.gauge-fill {
+  animation: gauge-fill 1s ease-out forwards;
+}
+
+/* Mission briefing reveal */
+@keyframes briefing-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.briefing-reveal {
+  animation: briefing-reveal 0.5s ease-out forwards;
+}
+
+/* Sector card 3D tilt enhancement */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Corner bracket decorations */
+.corner-bracket-tl::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-left: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  border-radius: 3px 0 0 0;
+}
+
+.corner-bracket-tr::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-right: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  border-radius: 0 3px 0 0;
+}
+
+.corner-bracket-bl::after {
+  content: '';
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0 0 0 3px;
+}
+
+.corner-bracket-br::after {
+  content: '';
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0 0 3px 0;
+}
+
+/* Holographic flicker effect */
+@keyframes holo-flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.8;
+  }
+  94% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.9;
+  }
+}
+
+.holo-flicker {
+  animation: holo-flicker 4s ease-in-out infinite;
+}
+
+/* Alert pulse for warnings */
+@keyframes alert-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
+  }
+}
+
+.alert-pulse {
+  animation: alert-pulse 2s ease-in-out infinite;
+}
