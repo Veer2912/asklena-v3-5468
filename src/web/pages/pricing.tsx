@@ -209,13 +209,15 @@ const PricingAccordion = ({ question, answer, isOpen, onToggle }: { question: st
   <div className="glass-card rounded-xl overflow-hidden">
     <button
       onClick={onToggle}
-      className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors"
+      className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan/50"
+      aria-expanded={isOpen}
     >
       <span className="font-medium text-foreground pr-4">{question}</span>
       <ChevronDown
         className={`w-5 h-5 text-cyan flex-shrink-0 transition-transform duration-300 ${
           isOpen ? "rotate-180" : ""
         }`}
+        aria-hidden="true"
       />
     </button>
     <div
@@ -251,14 +253,14 @@ const Pricing = () => {
   const aiCostProjection = projectionYears.map(year => aiMonthlyCost * 12 * year);
 
   return (
-    <div className="min-h-screen bg-void">
+    <div className="min-h-screen bg-void page-transition-enter">
       <Navigation />
       
-      <main>
+      <main id="main-content">
         {/* Hero Section with Value Streams */}
-        <section className="relative pt-32 pb-24 overflow-hidden">
+        <section className="relative pt-32 pb-24 overflow-hidden" aria-label="Pricing hero">
           {/* Animated value stream lines */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
             {VALUE_STREAMS.map((stream, i) => (
               <div
                 key={i}
@@ -266,7 +268,7 @@ const Pricing = () => {
                 style={{ left: stream.left }}
               >
                 <div
-                  className="w-full h-32 bg-gradient-to-b from-cyan/0 via-cyan/40 to-cyan/0 animate-value-stream"
+                  className="w-full h-32 bg-gradient-to-b from-cyan/0 via-cyan/40 to-cyan/0 animate-value-stream will-change-transform"
                   style={{
                     animationDelay: `${stream.delay}s`,
                     animationDuration: `${stream.duration}s`,
@@ -277,9 +279,9 @@ const Pricing = () => {
           </div>
 
           {/* Background orbs */}
-          <div className="absolute top-40 left-1/4 w-96 h-96 bg-cyan/10 rounded-full blur-3xl animate-float-slow" />
-          <div className="absolute top-60 right-1/4 w-80 h-80 bg-purple/10 rounded-full blur-3xl animate-float-medium" />
-          <div className="absolute bottom-20 left-1/2 w-64 h-64 bg-pink/10 rounded-full blur-3xl animate-float-fast" />
+          <div className="absolute top-40 left-1/4 w-96 h-96 bg-cyan/10 rounded-full blur-3xl animate-float-slow will-change-transform" aria-hidden="true" />
+          <div className="absolute top-60 right-1/4 w-80 h-80 bg-purple/10 rounded-full blur-3xl animate-float-medium will-change-transform" aria-hidden="true" />
+          <div className="absolute bottom-20 left-1/2 w-64 h-64 bg-pink/10 rounded-full blur-3xl animate-float-fast will-change-transform" aria-hidden="true" />
 
           <div className="relative max-w-7xl mx-auto px-6 text-center">
             {/* Dollar sign floating animation */}
@@ -867,13 +869,13 @@ const Pricing = () => {
         </section>
 
         {/* Pricing FAQ Section */}
-        <section className="py-24 relative" id="pricing-faq">
+        <section className="py-24 relative" id="pricing-faq" aria-labelledby="pricing-faq-heading">
           <div className="max-w-3xl mx-auto px-6">
             <div className="text-center mb-16">
               <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/20 text-cyan border border-cyan/30 mb-6">
                 PRICING FAQ
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <h2 id="pricing-faq-heading" className="text-3xl md:text-4xl font-bold mb-4">
                 Common <span className="gradient-text">Questions</span>
               </h2>
               <p className="text-foreground/60 text-lg">
@@ -895,23 +897,26 @@ const Pricing = () => {
           </div>
         </section>
 
+        <div className="section-divider" aria-hidden="true" />
+
         {/* CTA Section with Animated Gradient */}
-        <section className="py-24 relative overflow-hidden">
+        <section className="py-24 relative overflow-hidden" aria-label="Call to action">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <div className="glass-card rounded-3xl p-12 relative overflow-hidden">
               {/* Animated gradient background */}
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan/10 via-purple/10 to-pink/10 animate-gradient-shift" />
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan/10 via-purple/10 to-pink/10 animate-gradient-shift" aria-hidden="true" />
               
               {/* Floating particles */}
               {Array.from({ length: 8 }).map((_, i) => (
                 <div
                   key={i}
-                  className="absolute w-2 h-2 rounded-full bg-cyan/30 particle"
+                  className="absolute w-2 h-2 rounded-full bg-cyan/30 particle will-change-transform"
                   style={{
                     left: `${10 + i * 12}%`,
                     top: `${20 + (i % 3) * 25}%`,
                     animationDelay: `${i * 0.5}s`,
                   }}
+                  aria-hidden="true"
                 />
               ))}
               
@@ -925,11 +930,11 @@ const Pricing = () => {
                   500 minutes included to test the platform.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <button className="glow-button px-8 py-4 rounded-full text-base font-semibold text-void flex items-center gap-2">
+                  <button className="glow-button px-8 py-4 rounded-full text-base font-semibold text-void flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
                     <span>Start Free Trial</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
-                  <button className="px-8 py-4 rounded-full glass border border-white/10 text-base font-semibold hover:border-cyan/30 transition-all flex items-center gap-2">
+                  <button className="px-8 py-4 rounded-full glass border border-white/10 text-base font-semibold hover:border-cyan/30 transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50">
                     <span>Schedule a Demo</span>
                   </button>
                 </div>

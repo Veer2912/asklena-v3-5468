@@ -809,25 +809,25 @@ const HeroSection = () => {
       </div>
       
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-void to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-void to-transparent" aria-hidden="true" />
     </section>
   );
 };
 
 const UseCases = () => {
   return (
-    <div className="min-h-screen bg-void">
+    <div className="min-h-screen bg-void page-transition-enter">
       <Navigation />
       
-      <main>
+      <main id="main-content">
         {/* Hero Section */}
         <HeroSection />
 
         {/* Use Cases Grid */}
-        <section className="py-24">
+        <section className="py-24" aria-labelledby="solutions-heading">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <h2 id="solutions-heading" className="text-3xl md:text-4xl font-bold mb-4">
                 Powerful <span className="gradient-text">Solutions</span> for Every Need
               </h2>
               <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
@@ -843,14 +843,22 @@ const UseCases = () => {
           </div>
         </section>
 
+        <div className="section-divider" aria-hidden="true" />
+
         {/* Workflow Timeline */}
         <WorkflowTimeline />
+        
+        <div className="section-divider" aria-hidden="true" />
         
         {/* Comparison Section */}
         <ComparisonSection />
 
+        <div className="section-divider" aria-hidden="true" />
+
         {/* Testimonials Carousel */}
         <TestimonialCarousel />
+
+        <div className="section-divider" aria-hidden="true" />
 
         {/* CTA Section */}
         <CTASection />

@@ -625,21 +625,21 @@ const ContactCTASection = () => {
 
 const Industries = () => {
   return (
-    <div className="min-h-screen bg-void">
+    <div className="min-h-screen bg-void page-transition-enter">
       <Navigation />
       
-      <main>
+      <main id="main-content">
         {/* Rotating Globe Hero */}
         <GlobeHero />
 
         {/* Industry Showcase with Flip Cards */}
-        <section className="py-24">
+        <section className="py-24" aria-labelledby="industry-solutions-heading">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
               <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/20 text-cyan border border-cyan/30 mb-6">
                 INDUSTRY SOLUTIONS
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              <h2 id="industry-solutions-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
                 Tailored for <span className="gradient-text">Your Business</span>
               </h2>
               <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
@@ -655,11 +655,17 @@ const Industries = () => {
           </div>
         </section>
 
+        <div className="section-divider" aria-hidden="true" />
+
         {/* Case Studies */}
         <CaseStudySection />
 
+        <div className="section-divider" aria-hidden="true" />
+
         {/* Compliance Badges */}
         <ComplianceSection />
+
+        <div className="section-divider" aria-hidden="true" />
 
         {/* Contact CTA */}
         <ContactCTASection />
