@@ -1552,3 +1552,533 @@ html {
     font-size: 1rem;
   }
 }
+
+/* =====================================================
+   FLOATING HEXAGONAL GRID - FEATURES SECTION
+   ===================================================== */
+
+/* Grid Container */
+.hex-grid-container {
+  position: relative;
+  min-height: 600px;
+}
+
+/* Hexagonal Grid Layout */
+.hex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 1024px) {
+  .hex-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hex-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 320px;
+  }
+}
+
+/* Hex Card Wrapper */
+.hex-card-wrapper {
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  animation: hex-float 6s ease-in-out infinite;
+}
+
+.hex-card-wrapper:nth-child(even) {
+  animation-delay: -3s;
+}
+
+@keyframes hex-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Hex Card */
+.hex-card {
+  position: relative;
+  width: 200px;
+  height: 230px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+  cursor: pointer;
+}
+
+.hex-card:hover {
+  transform: rotateX(5deg) rotateY(5deg) translateZ(20px);
+}
+
+.hex-card-active {
+  transform: rotateX(5deg) rotateY(5deg) translateZ(20px) scale(1.05);
+}
+
+/* Hexagon SVG Shape */
+.hex-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+}
+
+.hex-bg {
+  transition: fill 0.3s ease;
+}
+
+.hex-card:hover .hex-bg {
+  fill: rgba(18, 18, 26, 0.8);
+}
+
+.hex-border {
+  transition: stroke-width 0.3s ease;
+}
+
+.hex-card:hover .hex-border {
+  stroke-width: 2;
+}
+
+/* Energy flow animation on border */
+.hex-energy-flow {
+  opacity: 0;
+  stroke-dashoffset: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hex-card:hover .hex-energy-flow {
+  opacity: 1;
+  animation: hex-energy-flow 2s linear infinite;
+}
+
+@keyframes hex-energy-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -60; }
+}
+
+/* Hex Content */
+.hex-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+  z-index: 2;
+}
+
+/* Icon Container */
+.hex-icon-container {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
+}
+
+.hex-icon-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hex-card:hover .hex-icon-bg {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px var(--hex-glow);
+}
+
+/* Title */
+.hex-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+  line-height: 1.3;
+}
+
+/* Description */
+.hex-description {
+  font-size: 0.75rem;
+  color: rgba(240, 240, 245, 0.5);
+  line-height: 1.5;
+  max-width: 160px;
+}
+
+/* =====================================================
+   ICON-SPECIFIC ANIMATIONS
+   ===================================================== */
+
+/* Speech Waves Animation */
+.speech-waves-container {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hex-card:hover .speech-waves-container {
+  opacity: 1;
+}
+
+.speech-wave {
+  width: 3px;
+  background: linear-gradient(to top, #00f0ff, transparent);
+  border-radius: 2px;
+  animation: speech-wave-pulse 1s ease-in-out infinite;
+}
+
+.speech-wave-1 { height: 8px; animation-delay: 0s; }
+.speech-wave-2 { height: 16px; animation-delay: 0.2s; }
+.speech-wave-3 { height: 12px; animation-delay: 0.4s; }
+
+@keyframes speech-wave-pulse {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Neural Pulse Animation */
+.neural-pulse-container {
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hex-card:hover .neural-pulse-container {
+  opacity: 1;
+}
+
+.neural-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #8b5cf6;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #8b5cf6;
+  animation: neural-dot-pulse 2s ease-in-out infinite;
+}
+
+.neural-dot-1 { top: 0; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+.neural-dot-2 { right: 0; top: 50%; transform: translateY(-50%); animation-delay: 0.5s; }
+.neural-dot-3 { bottom: 0; left: 50%; transform: translateX(-50%); animation-delay: 1s; }
+.neural-dot-4 { left: 0; top: 50%; transform: translateY(-50%); animation-delay: 1.5s; }
+
+@keyframes neural-dot-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Globe Rotate Animation */
+.globe-rings-container {
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hex-card:hover .globe-rings-container {
+  opacity: 1;
+}
+
+.globe-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(236, 72, 153, 0.5);
+  border-radius: 50%;
+}
+
+.globe-ring-h {
+  animation: globe-ring-spin 4s linear infinite;
+}
+
+.globe-ring-v {
+  transform: rotateX(60deg);
+  animation: globe-ring-spin 6s linear infinite reverse;
+}
+
+@keyframes globe-ring-spin {
+  from { transform: rotateZ(0deg); }
+  to { transform: rotateZ(360deg); }
+}
+
+/* Electric Spark Animation */
+.spark-container {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hex-card:hover .spark-container {
+  opacity: 1;
+}
+
+.spark {
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  background: linear-gradient(to bottom, #00f0ff, transparent);
+  border-radius: 2px;
+  animation: spark-fly 0.8s ease-out infinite;
+}
+
+.spark-1 { top: 10%; right: 10%; animation-delay: 0s; transform: rotate(45deg); }
+.spark-2 { top: 5%; left: 30%; animation-delay: 0.3s; transform: rotate(-30deg); }
+.spark-3 { bottom: 20%; right: 20%; animation-delay: 0.6s; transform: rotate(60deg); }
+
+@keyframes spark-fly {
+  0% { opacity: 1; transform: translateY(0) rotate(var(--rotation, 45deg)); }
+  100% { opacity: 0; transform: translateY(-20px) rotate(var(--rotation, 45deg)); }
+}
+
+/* Shield Scan Animation */
+.shield-scan-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hex-card:hover .shield-scan-container {
+  opacity: 1;
+}
+
+.shield-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.8), transparent);
+  animation: shield-scan-move 2s ease-in-out infinite;
+}
+
+@keyframes shield-scan-move {
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
+
+/* Connect Nodes Animation */
+.connect-nodes-container {
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hex-card:hover .connect-nodes-container {
+  opacity: 1;
+}
+
+.connect-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ec4899;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ec4899;
+}
+
+.connect-dot-1 { top: 5px; right: 5px; }
+.connect-dot-2 { bottom: 5px; left: 5px; }
+
+.connect-line {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ec4899, transparent);
+  transform-origin: top right;
+  transform: rotate(45deg);
+  animation: connect-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes connect-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* =====================================================
+   LENA CENTRAL BADGE
+   ===================================================== */
+
+.lena-badge-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.lena-badge {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lena-badge-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 240, 255, 0.3) 0%,
+    rgba(139, 92, 246, 0.2) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: lena-glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes lena-glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.lena-badge-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+}
+
+.lena-badge-ring-1 {
+  inset: 10px;
+  border-color: rgba(0, 240, 255, 0.4);
+  animation: lena-ring-spin 8s linear infinite;
+}
+
+.lena-badge-ring-2 {
+  inset: 0;
+  border-color: rgba(139, 92, 246, 0.3);
+  animation: lena-ring-spin 12s linear infinite reverse;
+}
+
+@keyframes lena-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.lena-badge-core {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lena-core-pulse 4s ease-in-out infinite;
+}
+
+@keyframes lena-core-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+    transform: scale(1.05);
+  }
+}
+
+.lena-badge-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #00f0ff 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =====================================================
+   CONNECTION LINES
+   ===================================================== */
+
+.hex-connections-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+}
+
+.connection-line {
+  animation: connection-dash 3s linear infinite;
+}
+
+@keyframes connection-dash {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -32; }
+}
+
+/* Responsive adjustments for hex grid */
+@media (max-width: 1024px) {
+  .hex-grid-container {
+    min-height: auto;
+  }
+  
+  .hex-card {
+    width: 180px;
+    height: 207px;
+  }
+  
+  .hex-title {
+    font-size: 0.9rem;
+  }
+  
+  .hex-description {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hex-card {
+    width: 200px;
+    height: 230px;
+  }
+  
+  .hex-card-wrapper {
+    animation: none;
+  }
+  
+  .hex-card:hover {
+    transform: none;
+  }
+  
+  .hex-card-active {
+    transform: scale(1.02);
+  }
+}

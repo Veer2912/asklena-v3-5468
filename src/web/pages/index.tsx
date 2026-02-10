@@ -579,52 +579,262 @@ const HeroSection = () => {
   );
 };
 
-// Features Section
+// Features Section - Floating Hexagonal Grid
 const FEATURES = [
   {
     icon: Languages,
     title: "Natural Speech",
-    description: "Fluent conversations in 40+ languages with natural accents and expressions. Automatic language detection and seamless switching.",
-    gradient: "from-cyan to-cyan/50",
+    description: "Fluent conversations in 40+ languages with natural accents and expressions.",
+    color: "cyan",
+    iconAnimation: "speech-waves",
   },
   {
     icon: Brain,
     title: "Contextual Intelligence",
-    description: "Advanced AI that understands context, remembers conversation history, and handles complex multi-turn dialogues naturally.",
-    gradient: "from-purple to-purple/50",
+    description: "Advanced AI that understands context and handles complex multi-turn dialogues.",
+    color: "purple",
+    iconAnimation: "neural-pulse",
   },
   {
     icon: Globe,
     title: "Global Reach",
-    description: "Deploy worldwide with low-latency infrastructure in 30+ regions. Serve customers anywhere with consistent quality.",
-    gradient: "from-pink to-pink/50",
+    description: "Deploy worldwide with low-latency infrastructure in 30+ regions.",
+    color: "pink",
+    iconAnimation: "globe-rotate",
   },
   {
     icon: Zap,
     title: "Lightning Fast",
-    description: "Sub-200ms response times ensure natural conversation flow. No awkward pauses or delays between exchanges.",
-    gradient: "from-cyan to-purple",
+    description: "Sub-200ms response times ensure natural conversation flow.",
+    color: "cyan",
+    iconAnimation: "electric-spark",
   },
   {
     icon: Shield,
     title: "Enterprise Security",
-    description: "SOC 2, HIPAA, GDPR, and ISO 27001 compliant. End-to-end encryption and comprehensive audit logging.",
-    gradient: "from-purple to-pink",
+    description: "SOC 2, HIPAA, GDPR, and ISO 27001 compliant with encryption.",
+    color: "purple",
+    iconAnimation: "shield-scan",
   },
   {
     icon: MessageSquare,
     title: "Omnichannel Ready",
-    description: "Deploy across phone, web, mobile apps, and messaging platforms. Unified experience across all touchpoints.",
-    gradient: "from-pink to-cyan",
+    description: "Deploy across phone, web, mobile apps, and messaging platforms.",
+    color: "pink",
+    iconAnimation: "connect-nodes",
   },
 ];
 
-const FeaturesSection = () => {
+// Hexagonal Feature Card Component
+const HexFeatureCard = ({ 
+  feature, 
+  index, 
+  isHovered,
+  onHover,
+}: { 
+  feature: typeof FEATURES[0]; 
+  index: number;
+  isHovered: boolean;
+  onHover: (index: number | null) => void;
+}) => {
+  const colorMap: Record<string, { glow: string; border: string; text: string; bg: string }> = {
+    cyan: { 
+      glow: "rgba(0, 240, 255, 0.6)", 
+      border: "rgba(0, 240, 255, 0.4)", 
+      text: "text-cyan",
+      bg: "from-cyan/20 to-cyan/5"
+    },
+    purple: { 
+      glow: "rgba(139, 92, 246, 0.6)", 
+      border: "rgba(139, 92, 246, 0.4)", 
+      text: "text-purple",
+      bg: "from-purple/20 to-purple/5"
+    },
+    pink: { 
+      glow: "rgba(236, 72, 153, 0.6)", 
+      border: "rgba(236, 72, 153, 0.4)", 
+      text: "text-pink",
+      bg: "from-pink/20 to-pink/5"
+    },
+  };
+  
+  const colors = colorMap[feature.color];
+  
   return (
-    <section className="py-24 relative" id="features" aria-labelledby="features-heading">
-      <div className="max-w-7xl mx-auto px-6">
+    <div 
+      className="hex-card-wrapper group"
+      style={{ animationDelay: `${index * 0.1}s` }}
+      onMouseEnter={() => onHover(index)}
+      onMouseLeave={() => onHover(null)}
+    >
+      <div 
+        className={`hex-card ${isHovered ? 'hex-card-active' : ''}`}
+        style={{
+          '--hex-glow': colors.glow,
+          '--hex-border': colors.border,
+        } as React.CSSProperties}
+      >
+        {/* Hexagon SVG Shape with glass effect */}
+        <svg className="hex-shape" viewBox="0 0 200 230" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id={`hex-grad-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="rgba(18, 18, 26, 0.7)" />
+              <stop offset="100%" stopColor="rgba(18, 18, 26, 0.4)" />
+            </linearGradient>
+            <linearGradient id={`hex-border-grad-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor={colors.border} />
+              <stop offset="50%" stopColor="rgba(255, 255, 255, 0.1)" />
+              <stop offset="100%" stopColor={colors.border} />
+            </linearGradient>
+            <filter id={`hex-glow-${index}`} x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          
+          {/* Background hexagon */}
+          <polygon 
+            className="hex-bg"
+            points="100,5 190,60 190,170 100,225 10,170 10,60"
+            fill={`url(#hex-grad-${index})`}
+          />
+          
+          {/* Border hexagon with animated glow */}
+          <polygon 
+            className="hex-border"
+            points="100,5 190,60 190,170 100,225 10,170 10,60"
+            fill="none"
+            stroke={`url(#hex-border-grad-${index})`}
+            strokeWidth="1.5"
+          />
+          
+          {/* Energy flow line (activated on hover) */}
+          <polygon 
+            className="hex-energy-flow"
+            points="100,5 190,60 190,170 100,225 10,170 10,60"
+            fill="none"
+            stroke={colors.border}
+            strokeWidth="2"
+            strokeDasharray="20 10"
+            filter={`url(#hex-glow-${index})`}
+          />
+        </svg>
+        
+        {/* Content */}
+        <div className="hex-content">
+          {/* Animated icon container */}
+          <div className={`hex-icon-container ${feature.iconAnimation}`}>
+            <div className={`hex-icon-bg bg-gradient-to-br ${colors.bg}`}>
+              <feature.icon className={`w-7 h-7 ${colors.text}`} aria-hidden="true" />
+            </div>
+            
+            {/* Icon-specific animations */}
+            {feature.iconAnimation === 'speech-waves' && (
+              <div className="speech-waves-container">
+                <div className="speech-wave speech-wave-1" />
+                <div className="speech-wave speech-wave-2" />
+                <div className="speech-wave speech-wave-3" />
+              </div>
+            )}
+            {feature.iconAnimation === 'neural-pulse' && (
+              <div className="neural-pulse-container">
+                <div className="neural-dot neural-dot-1" />
+                <div className="neural-dot neural-dot-2" />
+                <div className="neural-dot neural-dot-3" />
+                <div className="neural-dot neural-dot-4" />
+              </div>
+            )}
+            {feature.iconAnimation === 'globe-rotate' && (
+              <div className="globe-rings-container">
+                <div className="globe-ring globe-ring-h" />
+                <div className="globe-ring globe-ring-v" />
+              </div>
+            )}
+            {feature.iconAnimation === 'electric-spark' && (
+              <div className="spark-container">
+                <div className="spark spark-1" />
+                <div className="spark spark-2" />
+                <div className="spark spark-3" />
+              </div>
+            )}
+            {feature.iconAnimation === 'shield-scan' && (
+              <div className="shield-scan-container">
+                <div className="shield-scanline" />
+              </div>
+            )}
+            {feature.iconAnimation === 'connect-nodes' && (
+              <div className="connect-nodes-container">
+                <div className="connect-dot connect-dot-1" />
+                <div className="connect-dot connect-dot-2" />
+                <div className="connect-line" />
+              </div>
+            )}
+          </div>
+          
+          <h3 className={`hex-title ${isHovered ? colors.text : 'text-foreground'}`}>
+            {feature.title}
+          </h3>
+          <p className="hex-description">
+            {feature.description}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Central LENA Badge Component
+const LenaCentralBadge = () => (
+  <div className="lena-badge-container">
+    <div className="lena-badge">
+      <div className="lena-badge-glow" />
+      <div className="lena-badge-ring lena-badge-ring-1" />
+      <div className="lena-badge-ring lena-badge-ring-2" />
+      <div className="lena-badge-core">
+        <span className="lena-badge-text">LENA</span>
+      </div>
+    </div>
+  </div>
+);
+
+// Connection Lines SVG
+const HexConnectionLines = () => (
+  <svg className="hex-connections-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="connection-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="rgba(0, 240, 255, 0)" />
+        <stop offset="50%" stopColor="rgba(0, 240, 255, 0.3)" />
+        <stop offset="100%" stopColor="rgba(0, 240, 255, 0)" />
+      </linearGradient>
+    </defs>
+    
+    {/* Connection lines from hexagons to center */}
+    <g className="connection-lines-group">
+      {/* Top row connections */}
+      <line x1="200" y1="150" x2="600" y2="300" stroke="url(#connection-grad)" strokeWidth="1" strokeDasharray="8 8" className="connection-line" />
+      <line x1="600" y1="150" x2="600" y2="300" stroke="url(#connection-grad)" strokeWidth="1" strokeDasharray="8 8" className="connection-line" style={{ animationDelay: '0.5s' }} />
+      <line x1="1000" y1="150" x2="600" y2="300" stroke="url(#connection-grad)" strokeWidth="1" strokeDasharray="8 8" className="connection-line" style={{ animationDelay: '1s' }} />
+      
+      {/* Bottom row connections */}
+      <line x1="200" y1="450" x2="600" y2="300" stroke="url(#connection-grad)" strokeWidth="1" strokeDasharray="8 8" className="connection-line" style={{ animationDelay: '1.5s' }} />
+      <line x1="600" y1="450" x2="600" y2="300" stroke="url(#connection-grad)" strokeWidth="1" strokeDasharray="8 8" className="connection-line" style={{ animationDelay: '2s' }} />
+      <line x1="1000" y1="450" x2="600" y2="300" stroke="url(#connection-grad)" strokeWidth="1" strokeDasharray="8 8" className="connection-line" style={{ animationDelay: '2.5s' }} />
+    </g>
+  </svg>
+);
+
+const FeaturesSection = () => {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  
+  return (
+    <section className="py-24 lg:py-32 relative overflow-hidden" id="features" aria-labelledby="features-heading">
+      {/* Background effects */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple/3 to-transparent" aria-hidden="true" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-cyan/5 via-transparent to-transparent opacity-50" aria-hidden="true" />
+      
+      <div className="relative max-w-7xl mx-auto px-6">
         {/* Section Header */}
-        <ScrollReveal className="text-center mb-16">
+        <ScrollReveal className="text-center mb-16 lg:mb-24">
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/20 text-cyan border border-cyan/30 mb-6">
             FEATURES
           </span>
@@ -632,29 +842,39 @@ const FeaturesSection = () => {
             Everything You Need for <span className="gradient-text">Voice AI</span>
           </h2>
           <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-            Powerful features that make deploying and scaling voice AI effortless
+            A unified hexagonal ecosystem powering every aspect of voice intelligence
           </p>
         </ScrollReveal>
 
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FEATURES.map((feature, index) => (
-            <ScrollReveal key={index} delay={index * 100}>
-              <div className="glass-card rounded-2xl p-8 glow-border group h-full">
-                <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.gradient} p-0.5 mb-6`}>
-                  <div className="w-full h-full rounded-[10px] bg-surface flex items-center justify-center">
-                    <feature.icon className="w-6 h-6 text-foreground" aria-hidden="true" />
-                  </div>
-                </div>
-                <h3 className="text-xl font-semibold mb-3 group-hover:text-cyan transition-colors">
-                  {feature.title}
-                </h3>
-                <p className="text-foreground/50 leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            </ScrollReveal>
-          ))}
+        {/* Hexagonal Grid */}
+        <div className="hex-grid-container">
+          {/* Connection lines (desktop only) */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none">
+            <HexConnectionLines />
+          </div>
+          
+          {/* Central LENA Badge (desktop only) */}
+          <div className="hidden lg:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
+            <LenaCentralBadge />
+          </div>
+          
+          {/* Hexagonal cards grid */}
+          <div className="hex-grid">
+            {FEATURES.map((feature, index) => (
+              <ScrollReveal 
+                key={index} 
+                delay={index * 100}
+                className={`hex-grid-item hex-grid-item-${index + 1}`}
+              >
+                <HexFeatureCard 
+                  feature={feature} 
+                  index={index}
+                  isHovered={hoveredIndex === index}
+                  onHover={setHoveredIndex}
+                />
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
