@@ -2042,52 +2042,287 @@ const StatsSection = () => {
   );
 };
 
-// Trust/Security Section
+// Trust/Security Section - Cyber Fortress Design
 const CERTIFICATIONS = [
-  { name: "ISO 27001", description: "Information Security" },
-  { name: "SOC 2", description: "Type II Certified" },
-  { name: "GDPR", description: "Compliant" },
-  { name: "HIPAA", description: "Compliant" },
-  { name: "CCPA", description: "Compliant" },
-  { name: "PCI DSS", description: "Level 1" },
+  { name: "ISO 27001", description: "Information Security", icon: "shield" },
+  { name: "SOC 2", description: "Type II Certified", icon: "check-circle" },
+  { name: "GDPR", description: "EU Compliant", icon: "globe" },
+  { name: "HIPAA", description: "Healthcare Ready", icon: "heart" },
+  { name: "CCPA", description: "CA Compliant", icon: "file" },
+  { name: "PCI DSS", description: "Level 1", icon: "credit-card" },
 ];
 
+const SECURITY_FEATURES = [
+  { title: "256-bit AES Encryption", description: "Military-grade encryption for all data at rest and in transit" },
+  { title: "Zero Trust Architecture", description: "Every request is verified, regardless of origin or network" },
+  { title: "Real-time Threat Detection", description: "AI-powered monitoring identifies and neutralizes threats instantly" },
+  { title: "Immutable Audit Logs", description: "Complete transparency with tamper-proof activity records" },
+  { title: "Multi-region Data Residency", description: "Choose where your data lives to meet compliance requirements" },
+  { title: "Automated Penetration Testing", description: "Continuous security validation by ethical hackers" },
+];
+
+const SECURITY_LAYERS = [
+  { label: "Encryption Layer", color: "cyan" },
+  { label: "Access Control", color: "purple" },
+  { label: "Audit Logging", color: "pink" },
+  { label: "Data Residency", color: "cyan" },
+];
+
+// Hexagonal Shield Segment Component
+const HexSegment = ({ delay }: { delay: number }) => (
+  <div 
+    className="hex-segment" 
+    style={{ animationDelay: `${delay}s, ${delay + 0.8}s` }}
+  />
+);
+
+// Animated Checkmark SVG
+const AnimatedCheck = () => (
+  <div className="animated-check">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" className="check-circle" />
+      <path d="M8 12l3 3 5-6" className="check-path" />
+    </svg>
+  </div>
+);
+
+// Certification Badge Icon
+const CertIcon = ({ type }: { type: string }) => {
+  const icons: Record<string, JSX.Element> = {
+    shield: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+    ),
+    "check-circle": (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+    ),
+    globe: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+    ),
+    heart: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+    ),
+    file: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="9" y1="15" x2="15" y2="15" />
+      </svg>
+    ),
+    "credit-card": (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+        <line x1="1" y1="10" x2="23" y2="10" />
+      </svg>
+    ),
+  };
+  return <div className="cert-icon">{icons[type]}</div>;
+};
+
+// Threat Particle Component
+const ThreatParticle = ({ startX, startY, endX, endY, delay }: { 
+  startX: string; 
+  startY: string; 
+  endX: string; 
+  endY: string; 
+  delay: number;
+}) => (
+  <div
+    className="threat-particle"
+    style={{
+      left: '50%',
+      top: '50%',
+      '--start-x': startX,
+      '--start-y': startY,
+      '--end-x': endX,
+      '--end-y': endY,
+      animationDelay: `${delay}s`,
+    } as React.CSSProperties}
+  />
+);
+
 const TrustSection = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-24 relative" aria-labelledby="trust-heading">
+    <section 
+      ref={sectionRef}
+      className="py-24 lg:py-32 relative overflow-hidden" 
+      aria-labelledby="trust-heading"
+    >
+      {/* Background Grid */}
+      <div className="cyber-grid-bg" aria-hidden="true" />
+      
+      {/* Ambient Glow */}
+      <div 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-cyan/5 via-purple/3 to-transparent rounded-full pointer-events-none"
+        aria-hidden="true"
+      />
+
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
-        <ScrollReveal className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-purple/20 text-purple border border-purple/30 mb-6">
-            SECURITY & COMPLIANCE
+        <ScrollReveal className="text-center mb-16 lg:mb-20">
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/10 text-cyan border border-cyan/30 mb-6">
+            CYBER FORTRESS
           </span>
           <h2 id="trust-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-            Enterprise-Grade <span className="gradient-text">Security</span>
+            Impenetrable <span className="gradient-text">Security</span>
           </h2>
           <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
-            Your data is protected by industry-leading security standards
+            Your data is protected by multiple layers of enterprise-grade security
           </p>
         </ScrollReveal>
 
-        {/* Certifications */}
-        <ScrollReveal>
-          <div className="flex flex-wrap justify-center gap-4">
-            {CERTIFICATIONS.map((cert, index) => (
-              <div
-                key={index}
-                className="glass-card rounded-xl px-6 py-4 flex items-center gap-4 hover:scale-105 transition-transform duration-300"
-              >
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan/20 to-purple/20 flex items-center justify-center">
-                  <Check className="w-5 h-5 text-cyan" aria-hidden="true" />
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          {/* Left Side - Cyber Fortress Visualization */}
+          <ScrollReveal className="order-2 lg:order-1">
+            <div className="cyber-fortress-container">
+              {/* Security Layer Rings */}
+              <div className="hidden lg:block">
+                {SECURITY_LAYERS.map((layer, i) => (
+                  <div
+                    key={i}
+                    className="security-layer-ring"
+                    data-label={layer.label}
+                    style={{ animationDelay: `${i * -10}s` }}
+                  />
+                ))}
+              </div>
+
+              {/* Central Shield */}
+              <div className="fortress-shield">
+                {/* Hex Segments */}
+                {Array.from({ length: 7 }).map((_, i) => (
+                  <HexSegment key={i} delay={i * 0.1} />
+                ))}
+                
+                {/* Energy Core */}
+                <div className="shield-energy-core" />
+
+                {/* Orbiting Certifications - Desktop Only */}
+                <div className="hidden md:block certification-orbit" style={{ width: '340px', height: '340px', left: '-30px', top: '-10px' }}>
+                  {CERTIFICATIONS.slice(0, 3).map((cert, i) => (
+                    <div 
+                      key={i} 
+                      className="cert-badge"
+                      style={{
+                        top: i === 0 ? '0' : i === 1 ? '50%' : '100%',
+                        left: i === 0 ? '50%' : i === 1 ? '100%' : '50%',
+                        transform: `translate(-50%, -50%)`,
+                      }}
+                    >
+                      <CertIcon type={cert.icon} />
+                      <span className="cert-name">{cert.name}</span>
+                      <span className="cert-desc">{cert.description}</span>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <p className="font-semibold">{cert.name}</p>
-                  <p className="text-xs text-foreground/50">{cert.description}</p>
+                <div className="hidden md:block certification-orbit" style={{ width: '340px', height: '340px', left: '-30px', top: '-10px' }}>
+                  {CERTIFICATIONS.slice(3).map((cert, i) => (
+                    <div 
+                      key={i} 
+                      className="cert-badge"
+                      style={{
+                        top: i === 0 ? '100%' : i === 1 ? '50%' : '0',
+                        left: i === 0 ? '50%' : i === 1 ? '0' : '50%',
+                        transform: `translate(-50%, -50%)`,
+                      }}
+                    >
+                      <CertIcon type={cert.icon} />
+                      <span className="cert-name">{cert.name}</span>
+                      <span className="cert-desc">{cert.description}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
+
+              {/* Threat Particles */}
+              {isVisible && (
+                <div className="threat-container hidden lg:block">
+                  <ThreatParticle startX="-300px" startY="-200px" endX="300px" endY="200px" delay={0} />
+                  <ThreatParticle startX="350px" startY="-150px" endX="-350px" endY="150px" delay={1.5} />
+                  <ThreatParticle startX="-250px" startY="250px" endX="250px" endY="-250px" delay={3} />
+                  <ThreatParticle startX="300px" startY="180px" endX="-300px" endY="-180px" delay={2} />
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Certifications Grid */}
+            <div className="flex flex-wrap justify-center gap-3 mt-8 md:hidden">
+              {CERTIFICATIONS.map((cert, i) => (
+                <div key={i} className="cert-badge" style={{ position: 'relative', animation: 'none' }}>
+                  <CertIcon type={cert.icon} />
+                  <span className="cert-name">{cert.name}</span>
+                  <span className="cert-desc">{cert.description}</span>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
+
+          {/* Right Side - Security Score & Features */}
+          <div className="order-1 lg:order-2 space-y-10">
+            {/* Security Score */}
+            <ScrollReveal>
+              <div className="glass-card rounded-2xl p-8 text-center">
+                <div className="security-score-container">
+                  <div className="security-gauge">
+                    <div className="gauge-track" />
+                    {isVisible && <div className="gauge-fill" />}
+                  </div>
+                  <div className="gauge-center">
+                    <div className="score-grade">A+</div>
+                    <div className="score-label">Security Score</div>
+                  </div>
+                </div>
+                <p className="text-sm text-foreground/50 mt-6">
+                  Continuously monitored • Last audit: Today
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Security Features */}
+            <ScrollReveal>
+              <div className="security-features-list">
+                {SECURITY_FEATURES.map((feature, i) => (
+                  <div key={i} className="security-feature-item">
+                    {isVisible && <AnimatedCheck />}
+                    <div className="feature-content">
+                      <h4>{feature.title}</h4>
+                      <p>{feature.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );

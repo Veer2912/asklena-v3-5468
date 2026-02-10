@@ -3925,3 +3925,687 @@ html {
     max-width: 220px;
   }
 }
+
+/* =====================================================
+   CYBER FORTRESS - TRUST/SECURITY SECTION
+   ===================================================== */
+
+/* Central Shield Container */
+.cyber-fortress-container {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+}
+
+/* Main Shield Structure */
+.fortress-shield {
+  position: relative;
+  width: 280px;
+  height: 320px;
+  transform-style: preserve-3d;
+  animation: shield-hover 6s ease-in-out infinite;
+}
+
+@keyframes shield-hover {
+  0%, 100% { transform: translateY(0) rotateY(0deg); }
+  50% { transform: translateY(-15px) rotateY(5deg); }
+}
+
+/* Shield Core */
+.shield-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hexagonal Shield Segments */
+.hex-segment {
+  position: absolute;
+  width: 80px;
+  height: 92px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.15) 0%, rgba(139, 92, 246, 0.1) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: hex-assemble 0.8s ease-out forwards, hex-pulse 3s ease-in-out infinite;
+  opacity: 0;
+  transform: scale(0.5) translateY(20px);
+}
+
+.hex-segment::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hex-segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%);
+  background-size: 200% 200%;
+  animation: hex-shimmer 4s linear infinite;
+}
+
+@keyframes hex-assemble {
+  0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes hex-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.2), inset 0 0 30px rgba(0, 240, 255, 0.05); }
+  50% { box-shadow: 0 0 40px rgba(0, 240, 255, 0.4), inset 0 0 50px rgba(0, 240, 255, 0.1); }
+}
+
+@keyframes hex-shimmer {
+  0% { background-position: 200% 200%; }
+  100% { background-position: -200% -200%; }
+}
+
+/* Hex positions */
+.hex-segment:nth-child(1) { top: 0; left: 50%; transform-origin: center; margin-left: -40px; animation-delay: 0.1s; }
+.hex-segment:nth-child(2) { top: 69px; left: 50%; margin-left: -80px; animation-delay: 0.2s; }
+.hex-segment:nth-child(3) { top: 69px; left: 50%; margin-left: 0; animation-delay: 0.3s; }
+.hex-segment:nth-child(4) { top: 138px; left: 50%; margin-left: -120px; animation-delay: 0.4s; }
+.hex-segment:nth-child(5) { top: 138px; left: 50%; margin-left: -40px; animation-delay: 0.5s; }
+.hex-segment:nth-child(6) { top: 138px; left: 50%; margin-left: 40px; animation-delay: 0.6s; }
+.hex-segment:nth-child(7) { top: 207px; left: 50%; margin-left: -40px; animation-delay: 0.7s; }
+
+/* Shield Energy Core */
+.shield-energy-core {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.3) 0%, rgba(139, 92, 246, 0.2) 50%, transparent 70%);
+  border-radius: 50%;
+  animation: core-pulse 2s ease-in-out infinite;
+}
+
+.shield-energy-core::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.5) 0%, transparent 60%);
+  border-radius: 50%;
+  animation: core-inner-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes core-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+@keyframes core-inner-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(0.8); opacity: 1; }
+}
+
+/* Security Layer Rings */
+.security-layer-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed transparent;
+  animation: ring-rotate 20s linear infinite;
+}
+
+.security-layer-ring::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(0, 240, 255, 0.7);
+  white-space: nowrap;
+  background: rgba(10, 10, 15, 0.9);
+  padding: 2px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.security-layer-ring:nth-child(1) {
+  width: 380px;
+  height: 380px;
+  border-color: rgba(0, 240, 255, 0.3);
+  animation-duration: 30s;
+}
+
+.security-layer-ring:nth-child(2) {
+  width: 460px;
+  height: 460px;
+  border-color: rgba(139, 92, 246, 0.25);
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+
+.security-layer-ring:nth-child(3) {
+  width: 540px;
+  height: 540px;
+  border-color: rgba(236, 72, 153, 0.2);
+  animation-duration: 50s;
+}
+
+.security-layer-ring:nth-child(4) {
+  width: 620px;
+  height: 620px;
+  border-color: rgba(0, 240, 255, 0.15);
+  animation-duration: 60s;
+  animation-direction: reverse;
+}
+
+@keyframes ring-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.security-layer-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+/* Ring Glow Nodes */
+.ring-node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  animation: node-pulse 2s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+
+/* Orbiting Certification Badges */
+.certification-orbit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  animation: orbit-spin 45s linear infinite;
+}
+
+.certification-orbit:nth-child(2) {
+  animation-duration: 55s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Certification Badge - Metallic 3D Style */
+.cert-badge {
+  position: absolute;
+  width: 85px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    165deg,
+    rgba(60, 60, 80, 0.9) 0%,
+    rgba(30, 30, 45, 0.95) 50%,
+    rgba(20, 20, 30, 0.9) 100%
+  );
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.4),
+    0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  animation: badge-counter-rotate 45s linear infinite;
+}
+
+.certification-orbit:nth-child(2) .cert-badge {
+  animation: badge-counter-rotate 55s linear infinite reverse;
+}
+
+@keyframes badge-counter-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.cert-badge:hover {
+  transform: rotate(0deg) scale(1.15) translateZ(20px) !important;
+  animation-play-state: paused;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(0, 240, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border-color: rgba(0, 240, 255, 0.4);
+  z-index: 100;
+}
+
+/* Badge Holographic Effect */
+.cert-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.1) 25%,
+    rgba(139, 92, 246, 0.1) 50%,
+    rgba(236, 72, 153, 0.1) 75%,
+    transparent 100%
+  );
+  background-size: 400% 400%;
+  animation: hologram-shift 5s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cert-badge:hover::before {
+  opacity: 1;
+}
+
+@keyframes hologram-shift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 400% 400%; }
+}
+
+/* Badge Icon Container */
+.cert-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.cert-icon svg {
+  width: 20px;
+  height: 20px;
+  color: #00f0ff;
+}
+
+/* Badge Text */
+.cert-name {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #f0f0f5;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.cert-desc {
+  font-size: 0.55rem;
+  color: rgba(240, 240, 245, 0.6);
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* Badge Positions */
+.cert-badge:nth-child(1) { top: 0; left: 50%; margin-left: -42px; margin-top: -50px; }
+.cert-badge:nth-child(2) { top: 25%; right: 0; margin-right: -42px; }
+.cert-badge:nth-child(3) { top: 75%; right: 0; margin-right: -42px; }
+.cert-badge:nth-child(4) { bottom: 0; left: 50%; margin-left: -42px; margin-bottom: -50px; }
+.cert-badge:nth-child(5) { top: 75%; left: 0; margin-left: -42px; }
+.cert-badge:nth-child(6) { top: 25%; left: 0; margin-left: -42px; }
+
+/* Threat Deflection Animation */
+.threat-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.threat-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+  animation: threat-approach 4s ease-out infinite;
+}
+
+@keyframes threat-approach {
+  0% {
+    opacity: 0;
+    transform: translate(var(--start-x), var(--start-y)) scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(calc(var(--start-x) * 0.3), calc(var(--start-y) * 0.3)) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.5);
+  }
+  51% {
+    background: rgba(0, 240, 255, 0.8);
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--end-x)), calc(var(--end-y))) scale(0);
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+/* Security Score Gauge */
+.security-score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.security-gauge {
+  position: relative;
+  width: 160px;
+  height: 80px;
+  overflow: hidden;
+}
+
+.gauge-track {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.1);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  transform: rotate(-45deg);
+}
+
+.gauge-fill {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 8px solid transparent;
+  border-top-color: #00f0ff;
+  border-right-color: #10b981;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  transform: rotate(-45deg);
+  animation: gauge-fill-anim 2s ease-out forwards;
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+}
+
+@keyframes gauge-fill-anim {
+  0% { transform: rotate(-45deg) scale(0.9); opacity: 0; }
+  100% { transform: rotate(-45deg) scale(1); opacity: 1; }
+}
+
+.gauge-center {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.score-grade {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00f0ff 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+  animation: score-appear 1s ease-out forwards;
+}
+
+@keyframes score-appear {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.score-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(240, 240, 245, 0.7);
+}
+
+/* Security Features List */
+.security-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.security-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(18, 18, 26, 0.5) 0%, rgba(18, 18, 26, 0.3) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+}
+
+.security-feature-item:hover {
+  background: linear-gradient(135deg, rgba(18, 18, 26, 0.6) 0%, rgba(18, 18, 26, 0.4) 100%);
+  border-color: rgba(0, 240, 255, 0.2);
+  transform: translateX(8px);
+}
+
+/* Animated Checkmark */
+.animated-check {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.animated-check svg {
+  width: 100%;
+  height: 100%;
+}
+
+.check-circle {
+  stroke: rgba(0, 240, 255, 0.3);
+  stroke-width: 2;
+  fill: none;
+}
+
+.check-path {
+  stroke: #00f0ff;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: draw-check 0.6s ease-out forwards;
+  filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.5));
+}
+
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+
+.security-feature-item:nth-child(1) .check-path { animation-delay: 0.1s; }
+.security-feature-item:nth-child(2) .check-path { animation-delay: 0.2s; }
+.security-feature-item:nth-child(3) .check-path { animation-delay: 0.3s; }
+.security-feature-item:nth-child(4) .check-path { animation-delay: 0.4s; }
+.security-feature-item:nth-child(5) .check-path { animation-delay: 0.5s; }
+.security-feature-item:nth-child(6) .check-path { animation-delay: 0.6s; }
+
+.feature-content h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f0f0f5;
+  margin-bottom: 4px;
+}
+
+.feature-content p {
+  font-size: 0.8rem;
+  color: rgba(240, 240, 245, 0.6);
+  line-height: 1.5;
+}
+
+/* Background Grid Pattern */
+.cyber-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  animation: grid-pulse 4s ease-in-out infinite;
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Data Flow Lines */
+.data-flow-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.5), transparent);
+  animation: data-flow 3s ease-in-out infinite;
+}
+
+@keyframes data-flow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .cyber-fortress-container {
+    min-height: 500px;
+  }
+  
+  .security-layer-ring:nth-child(1) { width: 320px; height: 320px; }
+  .security-layer-ring:nth-child(2) { width: 380px; height: 380px; }
+  .security-layer-ring:nth-child(3) { width: 440px; height: 440px; }
+  .security-layer-ring:nth-child(4) { display: none; }
+  
+  .fortress-shield {
+    width: 240px;
+    height: 280px;
+  }
+  
+  .hex-segment {
+    width: 70px;
+    height: 80px;
+  }
+  
+  .hex-segment:nth-child(1) { margin-left: -35px; }
+  .hex-segment:nth-child(2) { top: 60px; margin-left: -70px; }
+  .hex-segment:nth-child(3) { top: 60px; margin-left: 0; }
+  .hex-segment:nth-child(4) { top: 120px; margin-left: -105px; }
+  .hex-segment:nth-child(5) { top: 120px; margin-left: -35px; }
+  .hex-segment:nth-child(6) { top: 120px; margin-left: 35px; }
+  .hex-segment:nth-child(7) { top: 180px; margin-left: -35px; }
+  
+  .cert-badge {
+    width: 70px;
+    height: 85px;
+  }
+  
+  .cert-icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .cert-name {
+    font-size: 0.55rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cyber-fortress-container {
+    min-height: 400px;
+    margin-bottom: 40px;
+  }
+  
+  .security-layer-ring {
+    display: none;
+  }
+  
+  .certification-orbit {
+    animation: none;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: auto;
+    height: auto;
+    margin-top: 32px;
+  }
+  
+  .cert-badge {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    animation: none !important;
+  }
+  
+  .fortress-shield {
+    width: 200px;
+    height: 230px;
+  }
+  
+  .hex-segment {
+    width: 55px;
+    height: 64px;
+  }
+  
+  .hex-segment:nth-child(1) { margin-left: -27px; }
+  .hex-segment:nth-child(2) { top: 48px; margin-left: -55px; }
+  .hex-segment:nth-child(3) { top: 48px; margin-left: 0; }
+  .hex-segment:nth-child(4) { top: 96px; margin-left: -82px; }
+  .hex-segment:nth-child(5) { top: 96px; margin-left: -27px; }
+  .hex-segment:nth-child(6) { top: 96px; margin-left: 27px; }
+  .hex-segment:nth-child(7) { top: 144px; margin-left: -27px; }
+  
+  .threat-container {
+    display: none;
+  }
+}
