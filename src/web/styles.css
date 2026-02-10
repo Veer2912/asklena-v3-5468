@@ -4963,3 +4963,305 @@ html {
 .terminal-body .text-red-500\/80 {
   text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
 }
+
+/* =====================================================
+   PIPELINE PAGE ANIMATIONS
+   ===================================================== */
+
+/* Data flow particle animation */
+@keyframes dataFlow {
+  0% {
+    left: -20px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% + 20px);
+    opacity: 0;
+  }
+}
+
+.data-particle {
+  animation: dataFlow 4s linear infinite;
+}
+
+/* Pipeline node appearance */
+.pipeline-node {
+  opacity: 0;
+  animation: pipeline-node-appear 0.6s ease-out forwards;
+}
+
+@keyframes pipeline-node-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Animated dashed lines */
+.animate-dash {
+  stroke-dasharray: 5 5;
+  animation: dashFlow 1s linear infinite;
+}
+
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* Shimmer slide for holographic effect */
+.animate-shimmer-slide {
+  animation: shimmer-slide 1.5s ease-in-out;
+}
+
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-200%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+/* Flow shimmer inside pipeline */
+.animate-flow-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 50% 100%;
+  animation: flow-shimmer 1.5s linear infinite;
+}
+
+@keyframes flow-shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Pipe flow particles */
+@keyframes pipeFlow {
+  0% {
+    left: 32px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    left: calc(100% - 32px);
+    opacity: 0;
+  }
+}
+
+/* Mission log scanline effect */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scanline-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 240, 255, 0.1),
+    transparent
+  );
+  animation: scanline 3s linear infinite;
+  pointer-events: none;
+}
+
+/* Gauge fill animation */
+@keyframes gaugeFill {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Circuit pattern pulse */
+@keyframes circuitPulse {
+  0%, 100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Module card port glow */
+@keyframes portGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+  }
+}
+
+/* Processing status indicator */
+@keyframes statusBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.status-indicator {
+  animation: statusBlink 2s ease-in-out infinite;
+}
+
+/* Data stream flowing effect */
+@keyframes dataStreamFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 0%;
+  }
+}
+
+.data-stream {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.3) 20%,
+    rgba(139, 92, 246, 0.3) 50%,
+    rgba(236, 72, 153, 0.3) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: dataStreamFlow 3s linear infinite;
+}
+
+/* Holographic border effect */
+@keyframes holoBorder {
+  0% {
+    border-color: rgba(0, 240, 255, 0.3);
+  }
+  33% {
+    border-color: rgba(139, 92, 246, 0.3);
+  }
+  66% {
+    border-color: rgba(236, 72, 153, 0.3);
+  }
+  100% {
+    border-color: rgba(0, 240, 255, 0.3);
+  }
+}
+
+.holo-border {
+  animation: holoBorder 4s linear infinite;
+}
+
+/* Diagnostic gauge animation */
+@keyframes diagnosticScan {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--gauge-width, 50%);
+  }
+}
+
+/* Mission log stamp effect */
+@keyframes stampAppear {
+  0% {
+    transform: scale(1.5) rotate(-15deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.stamp-effect {
+  animation: stampAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Floating module animation */
+@keyframes moduleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.module-float {
+  animation: moduleFloat 4s ease-in-out infinite;
+}
+
+/* Energy pulse for active modules */
+@keyframes energyPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(0, 240, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0);
+  }
+}
+
+.energy-pulse {
+  animation: energyPulse 2s ease-out infinite;
+}
+
+/* Section divider with pipeline theme */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.2) 20%,
+    rgba(139, 92, 246, 0.3) 50%,
+    rgba(236, 72, 153, 0.2) 80%,
+    transparent 100%
+  );
+  margin: 0 auto;
+  max-width: 80%;
+}
