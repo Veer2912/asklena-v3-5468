@@ -5,6 +5,8 @@ import UseCases from "./pages/use-cases";
 import Industries from "./pages/industries";
 import Pricing from "./pages/pricing";
 import { Provider } from "./components/provider";
+import { ScrollProgressIndicator } from "./components/ScrollProgressIndicator";
+import { CursorGlow } from "./components/CursorGlow";
 
 // Scroll to top on route change
 const ScrollToTop = () => {
@@ -29,6 +31,12 @@ function App() {
 			</a>
 			
 			<ScrollToTop />
+			
+			{/* Futuristic cursor glow effect (desktop only) */}
+			<CursorGlow />
+			
+			{/* Scroll progress indicator */}
+			<ScrollProgressIndicator />
 			
 			<Switch>
 				<Route path="/" component={Index} />

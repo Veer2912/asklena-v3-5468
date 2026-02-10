@@ -5600,3 +5600,346 @@ html {
 .alert-pulse {
   animation: alert-pulse 2s ease-in-out infinite;
 }
+
+/* =====================================================
+   TASK 16: COMMAND BAR NAVIGATION & GROUND CONTROL FOOTER
+   ===================================================== */
+
+/* Command Bar Navigation */
+.command-bar {
+  background: linear-gradient(180deg, rgba(10, 10, 15, 0.6) 0%, rgba(10, 10, 15, 0.4) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.command-bar-scrolled {
+  background: linear-gradient(180deg, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.9) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(0, 240, 255, 0.05);
+}
+
+/* Nav link with self-drawing underline */
+.command-nav-link {
+  position: relative;
+}
+
+.command-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #00f0ff, #8b5cf6, #00f0ff);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+.command-nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+/* Command CTA Button */
+.command-cta-button {
+  background: linear-gradient(135deg, #00f0ff 0%, #00c4cc 100%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 0 20px rgba(0, 240, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.command-cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 0 40px rgba(0, 240, 255, 0.5),
+    0 0 60px rgba(0, 240, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile Menu Panel */
+.mobile-menu-panel {
+  background: linear-gradient(180deg, rgba(10, 10, 15, 0.98) 0%, rgba(13, 13, 18, 0.98) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-top: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+/* Ground Control Card */
+.ground-control-card {
+  background: linear-gradient(135deg, rgba(18, 18, 26, 0.6) 0%, rgba(18, 18, 26, 0.3) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  position: relative;
+}
+
+.ground-control-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(0, 240, 255, 0.2) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Transmission Button */
+.transmission-button {
+  background: linear-gradient(135deg, #00f0ff 0%, #00c4cc 100%);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.transmission-button:hover {
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.transmission-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Sending particles animation */
+@keyframes sending-particle {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px) scale(0);
+    opacity: 0;
+  }
+}
+
+.sending-particles {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sending-particles::before,
+.sending-particles::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #0a0a0f;
+  border-radius: 50%;
+  animation: sending-particle 0.8s ease-out infinite;
+}
+
+.sending-particles::before {
+  animation-delay: 0s;
+  left: -8px;
+}
+
+.sending-particles::after {
+  animation-delay: 0.2s;
+  left: 8px;
+}
+
+/* Hexagonal Social Pod */
+.hex-social-pod {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hex-social-pod:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+
+.hex-pod-inner {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(240, 240, 245, 0.6);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.hex-social-pod:hover .hex-pod-inner {
+  color: var(--hover-color, #00f0ff);
+  border-color: var(--hover-color, #00f0ff);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 0 15px rgba(0, 240, 255, 0.3),
+    inset 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+/* Energy burst effect */
+.hex-energy-burst {
+  position: absolute;
+  inset: -5px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  background: radial-gradient(circle, var(--burst-color, #00f0ff) 0%, transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.hex-social-pod:hover .hex-energy-burst {
+  opacity: 0.4;
+  animation: energy-burst 0.5s ease-out;
+}
+
+@keyframes energy-burst {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Footer link hover effect */
+.footer-link {
+  position: relative;
+}
+
+.footer-link::before {
+  content: '>';
+  position: absolute;
+  left: -12px;
+  opacity: 0;
+  color: #00f0ff;
+  transform: translateX(-5px);
+  transition: all 0.2s ease;
+}
+
+.footer-link:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Status Bar */
+.status-bar {
+  background: rgba(18, 18, 26, 0.5);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Status Indicator */
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.status-indicator.small {
+  width: 6px;
+  height: 6px;
+}
+
+.status-indicator.online {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.8), 0 0 25px rgba(16, 185, 129, 0.4);
+  }
+}
+
+/* Blinking cursor for typewriter effect */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Circuit drawing animations */
+@keyframes draw-circuit {
+  0% {
+    stroke-dashoffset: 500;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-circuit-1 {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: draw-circuit 3s ease-out forwards;
+}
+
+.animate-draw-circuit-2 {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: draw-circuit 3s ease-out 0.5s forwards;
+}
+
+.animate-draw-circuit-3 {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: draw-circuit 3s ease-out 1s forwards;
+}
+
+.animate-draw-circuit-4 {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: draw-circuit 3s ease-out 0.3s forwards;
+}
+
+.animate-draw-circuit-5 {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: draw-circuit 3s ease-out 0.8s forwards;
+}
+
+/* Hide scrollbar on scroll progress indicator on mobile */
+@media (max-width: 768px) {
+  .scroll-progress-indicator {
+    display: none;
+  }
+}
+
+/* Responsive adjustments for command bar */
+@media (max-width: 768px) {
+  .command-bar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

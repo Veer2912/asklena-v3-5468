@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -13,6 +12,8 @@ export const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
+  const [pulsePosition, setPulsePosition] = useState(0);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,18 +39,53 @@ export const Navigation = () => {
     };
   }, [isMobileMenuOpen]);
 
+  // Animated energy pulse traveling along nav bar
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPulsePosition(prev => (prev >= 100 ? 0 : prev + 0.5));
+    }, 30);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      ref={navRef}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 command-bar ${
         isScrolled
-          ? "nav-glass-intense py-3"
-          : "nav-glass py-5"
+          ? "command-bar-scrolled py-3"
+          : "py-5"
       }`}
       style={{ willChange: 'transform, backdrop-filter' }}
     >
+      {/* Energy pulse line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden">
+        <div 
+          className="absolute h-full w-20 bg-gradient-to-r from-transparent via-cyan to-transparent opacity-60"
+          style={{ 
+            left: `${pulsePosition}%`,
+            transform: 'translateX(-50%)',
+            filter: 'blur(1px)',
+            boxShadow: '0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4)'
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+      </div>
+
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 rounded-lg">
+        {/* Logo with HUD-style corner brackets */}
+        <Link href="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 rounded-lg relative">
+          {/* HUD corner brackets */}
+          <div className="absolute -inset-2 pointer-events-none">
+            {/* Top-left bracket */}
+            <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-cyan/40 group-hover:border-cyan transition-colors duration-300" />
+            {/* Top-right bracket */}
+            <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-cyan/40 group-hover:border-cyan transition-colors duration-300" />
+            {/* Bottom-left bracket */}
+            <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-cyan/40 group-hover:border-cyan transition-colors duration-300" />
+            {/* Bottom-right bracket */}
+            <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-cyan/40 group-hover:border-cyan transition-colors duration-300" />
+          </div>
+          
           <div className="relative w-10 h-10">
             <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan to-purple opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="absolute inset-[2px] rounded-[10px] bg-void flex items-center justify-center">
@@ -64,37 +100,61 @@ export const Navigation = () => {
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation with self-drawing underlines */}
         <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`nav-link relative text-sm font-medium transition-colors duration-300 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 rounded ${
-                location === link.href ? "text-cyan" : "text-foreground/70 hover:text-cyan"
-              }`}
-            >
-              {link.label}
-              {/* Animated underline */}
-              <span 
-                className={`absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-gradient-to-r from-cyan to-purple transition-all duration-300 ease-out ${
-                  location === link.href 
-                    ? "w-full shadow-[0_0_10px_rgba(0,240,255,0.5)]" 
-                    : "w-0 group-hover:w-full"
+          {NAV_LINKS.map((link) => {
+            const isActive = location === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`command-nav-link relative text-sm font-medium transition-colors duration-300 py-2 px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 rounded ${
+                  isActive ? "text-cyan" : "text-foreground/70 hover:text-cyan"
                 }`}
-              />
-              {/* Active page glow */}
-              {location === link.href && (
-                <span className="absolute inset-x-0 -bottom-1 h-4 bg-gradient-to-t from-cyan/20 to-transparent blur-sm pointer-events-none" />
-              )}
-            </Link>
-          ))}
+              >
+                {link.label}
+                {/* Self-drawing underline with glow */}
+                <span className="absolute -bottom-0.5 left-0 right-0 h-0.5 overflow-hidden">
+                  <span 
+                    className={`block h-full bg-gradient-to-r from-cyan via-purple to-cyan rounded-full transition-all duration-500 ease-out ${
+                      isActive 
+                        ? "translate-x-0 opacity-100" 
+                        : "-translate-x-full opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                    }`}
+                    style={{
+                      boxShadow: isActive ? '0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4)' : 'none'
+                    }}
+                  />
+                </span>
+                
+                {/* Active page glowing dot with trailing particles */}
+                {isActive && (
+                  <span className="absolute -right-4 top-1/2 -translate-y-1/2">
+                    <span className="relative flex items-center justify-center">
+                      {/* Trailing particles */}
+                      <span className="absolute w-1 h-1 rounded-full bg-cyan/40 animate-ping" style={{ animationDuration: '2s' }} />
+                      <span className="absolute w-1.5 h-1.5 rounded-full bg-cyan/30 animate-ping" style={{ animationDuration: '2s', animationDelay: '0.5s' }} />
+                      {/* Main glowing dot */}
+                      <span 
+                        className="relative w-2 h-2 rounded-full bg-cyan"
+                        style={{
+                          boxShadow: '0 0 6px rgba(0, 240, 255, 1), 0 0 12px rgba(0, 240, 255, 0.6), 0 0 18px rgba(0, 240, 255, 0.3)'
+                        }}
+                      />
+                    </span>
+                  </span>
+                )}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* CTA Button */}
+        {/* CTA Button with enhanced glow */}
         <div className="hidden md:block">
-          <button className="glow-button px-6 py-2.5 rounded-full text-sm font-semibold text-void focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 focus-visible:ring-offset-2 focus-visible:ring-offset-void">
-            <span>Get Started</span>
+          <button className="command-cta-button px-6 py-2.5 rounded-full text-sm font-semibold text-void focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50 focus-visible:ring-offset-2 focus-visible:ring-offset-void relative overflow-hidden group">
+            <span className="relative z-10">Get Started</span>
+            {/* Inner glow pulse */}
+            <span className="absolute inset-0 bg-gradient-to-r from-cyan via-cyan/80 to-cyan animate-pulse opacity-0 group-hover:opacity-30 transition-opacity duration-300" />
           </button>
         </div>
 
@@ -109,7 +169,7 @@ export const Navigation = () => {
           <div className="relative w-6 h-6">
             <span 
               className={`absolute left-0 block h-0.5 w-6 bg-current transition-all duration-300 ease-out ${
-                isMobileMenuOpen ? "top-[11px] rotate-45" : "top-1"
+                isMobileMenuOpen ? "top-[11px] rotate-45 bg-cyan" : "top-1"
               }`}
             />
             <span 
@@ -119,21 +179,31 @@ export const Navigation = () => {
             />
             <span 
               className={`absolute left-0 block h-0.5 w-6 bg-current transition-all duration-300 ease-out ${
-                isMobileMenuOpen ? "top-[11px] -rotate-45" : "top-5"
+                isMobileMenuOpen ? "top-[11px] -rotate-45 bg-cyan" : "top-5"
               }`}
             />
           </div>
         </button>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu - Sci-fi door slide effect */}
       <div
-        className={`md:hidden absolute top-full left-0 right-0 nav-glass-intense transition-all duration-400 ease-out overflow-hidden ${
-          isMobileMenuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
+        className={`md:hidden absolute top-full left-0 right-0 overflow-hidden transition-all duration-500 ease-out ${
+          isMobileMenuOpen ? "max-h-[500px]" : "max-h-0"
         }`}
-        style={{ willChange: 'max-height, opacity' }}
+        style={{ willChange: 'max-height' }}
       >
-        <div className="px-6 py-6 flex flex-col gap-2">
+        {/* Scan line effect */}
+        <div 
+          className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
+            isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{
+            background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.03) 2px, rgba(0, 240, 255, 0.03) 4px)',
+          }}
+        />
+        
+        <div className="mobile-menu-panel px-6 py-6 flex flex-col gap-2">
           {NAV_LINKS.map((link, index) => (
             <Link
               key={link.href}
@@ -144,10 +214,9 @@ export const Navigation = () => {
                   : "text-foreground/70 hover:text-cyan hover:bg-white/5"
               }`}
               style={{ 
-                animationDelay: `${index * 50}ms`,
-                transform: isMobileMenuOpen ? 'translateX(0)' : 'translateX(-20px)',
+                transform: isMobileMenuOpen ? 'translateX(0)' : 'translateX(-30px)',
                 opacity: isMobileMenuOpen ? 1 : 0,
-                transition: `all 0.3s ease-out ${index * 50}ms`
+                transition: `all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) ${index * 80}ms`
               }}
             >
               {link.label}
@@ -159,9 +228,9 @@ export const Navigation = () => {
           <button 
             className="glow-button px-6 py-3.5 rounded-xl text-sm font-semibold text-void mt-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan/50"
             style={{ 
-              transform: isMobileMenuOpen ? 'translateX(0)' : 'translateX(-20px)',
+              transform: isMobileMenuOpen ? 'translateX(0)' : 'translateX(-30px)',
               opacity: isMobileMenuOpen ? 1 : 0,
-              transition: `all 0.3s ease-out ${NAV_LINKS.length * 50}ms`
+              transition: `all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) ${NAV_LINKS.length * 80}ms`
             }}
           >
             <span>Get Started</span>
