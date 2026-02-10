@@ -1641,32 +1641,402 @@ const LiveDemoSection = () => {
   );
 };
 
-// Stats Section
+// Mission Control Stats Section
+const MISSION_STATS = [
+  { 
+    value: 40, 
+    suffix: "+", 
+    label: "Languages", 
+    sublabel: "Supported",
+    color: "#00f0ff",
+    comparison: { value: 85, label: "vs Industry Avg 15" },
+    ringProgress: 92,
+  },
+  { 
+    value: 800, 
+    suffix: "ms", 
+    label: "Response", 
+    sublabel: "Time",
+    color: "#8b5cf6",
+    comparison: { value: 70, label: "Faster than average" },
+    ringProgress: 78,
+  },
+  { 
+    value: 99.9, 
+    suffix: "%", 
+    label: "Platform", 
+    sublabel: "Uptime",
+    color: "#ec4899",
+    comparison: { value: 99, label: "Industry-leading" },
+    ringProgress: 99,
+  },
+  { 
+    value: 10, 
+    suffix: "M+", 
+    label: "Conversations", 
+    sublabel: "Handled",
+    color: "#10b981",
+    comparison: { value: 95, label: "Success Rate" },
+    ringProgress: 88,
+  },
+];
+
+// Holographic Counter Display
+const HolographicCounter = ({ 
+  stat, 
+  index 
+}: { 
+  stat: typeof MISSION_STATS[0]; 
+  index: number;
+}) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [displayValue, setDisplayValue] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+    
+    return () => observer.disconnect();
+  }, [isVisible]);
+  
+  // Slot machine counter animation
+  useEffect(() => {
+    if (!isVisible) return;
+    
+    const duration = 2000;
+    const startTime = Date.now();
+    const startValue = 0;
+    const endValue = stat.value;
+    
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      
+      // Easing with slot machine effect
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const currentValue = startValue + (endValue - startValue) * eased;
+      
+      // Add slight randomness for slot machine feel
+      if (progress < 0.9) {
+        setDisplayValue(Math.floor(currentValue + Math.random() * 5));
+      } else {
+        setDisplayValue(Math.floor(currentValue));
+      }
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setDisplayValue(endValue);
+      }
+    };
+    
+    const timeout = setTimeout(() => {
+      requestAnimationFrame(animate);
+    }, index * 200);
+    
+    return () => clearTimeout(timeout);
+  }, [isVisible, stat.value, index]);
+  
+  return (
+    <div 
+      ref={ref}
+      className="mission-stat-card"
+      style={{ '--stat-color': stat.color } as React.CSSProperties}
+    >
+      {/* Holographic display unit */}
+      <div className="holo-display">
+        {/* Corner brackets */}
+        <div className="holo-bracket holo-bracket-tl" />
+        <div className="holo-bracket holo-bracket-tr" />
+        <div className="holo-bracket holo-bracket-bl" />
+        <div className="holo-bracket holo-bracket-br" />
+        
+        {/* Scanlines */}
+        <div className="holo-scanlines" />
+        
+        {/* Energy pulses on edges */}
+        <div className="holo-edge-pulse holo-edge-top" />
+        <div className="holo-edge-pulse holo-edge-bottom" />
+        <div className="holo-edge-pulse holo-edge-left" />
+        <div className="holo-edge-pulse holo-edge-right" />
+        
+        {/* Circular progress rings background */}
+        <div className="progress-rings-container">
+          <svg className="progress-rings" viewBox="0 0 120 120">
+            {/* Outer ring track */}
+            <circle 
+              cx="60" cy="60" r="54" 
+              fill="none" 
+              stroke="rgba(255,255,255,0.05)" 
+              strokeWidth="3"
+            />
+            {/* Middle ring track */}
+            <circle 
+              cx="60" cy="60" r="46" 
+              fill="none" 
+              stroke="rgba(255,255,255,0.03)" 
+              strokeWidth="2"
+            />
+            {/* Inner ring track */}
+            <circle 
+              cx="60" cy="60" r="38" 
+              fill="none" 
+              stroke="rgba(255,255,255,0.02)" 
+              strokeWidth="2"
+            />
+            
+            {/* Animated outer ring */}
+            <circle 
+              cx="60" cy="60" r="54" 
+              fill="none" 
+              stroke={stat.color}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray={`${2 * Math.PI * 54 * (stat.ringProgress / 100)} ${2 * Math.PI * 54}`}
+              className={`progress-ring-outer ${isVisible ? 'animate' : ''}`}
+              style={{ 
+                animationDelay: `${index * 0.2}s`,
+                transformOrigin: '60px 60px',
+              }}
+            />
+            {/* Animated middle ring */}
+            <circle 
+              cx="60" cy="60" r="46" 
+              fill="none" 
+              stroke={stat.color}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={`${2 * Math.PI * 46 * ((stat.ringProgress * 0.85) / 100)} ${2 * Math.PI * 46}`}
+              className={`progress-ring-middle ${isVisible ? 'animate' : ''}`}
+              style={{ 
+                animationDelay: `${index * 0.2 + 0.3}s`,
+                transformOrigin: '60px 60px',
+              }}
+              opacity="0.6"
+            />
+            {/* Animated inner ring */}
+            <circle 
+              cx="60" cy="60" r="38" 
+              fill="none" 
+              stroke={stat.color}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={`${2 * Math.PI * 38 * ((stat.ringProgress * 0.7) / 100)} ${2 * Math.PI * 38}`}
+              className={`progress-ring-inner ${isVisible ? 'animate' : ''}`}
+              style={{ 
+                animationDelay: `${index * 0.2 + 0.6}s`,
+                transformOrigin: '60px 60px',
+              }}
+              opacity="0.3"
+            />
+          </svg>
+        </div>
+        
+        {/* Main counter display */}
+        <div className="counter-display">
+          <div className="counter-value" style={{ color: stat.color }}>
+            <span className="counter-number">{displayValue}</span>
+            <span className="counter-suffix">{stat.suffix}</span>
+          </div>
+          <div className="counter-label">
+            <span className="label-main">{stat.label}</span>
+            <span className="label-sub">{stat.sublabel}</span>
+          </div>
+        </div>
+        
+        {/* Heartbeat pulse effect */}
+        <div className="heartbeat-pulse" style={{ borderColor: stat.color }} />
+        <div className="heartbeat-pulse heartbeat-pulse-2" style={{ borderColor: stat.color }} />
+      </div>
+      
+      {/* Comparison bar */}
+      <div className="comparison-bar-container">
+        <div className="comparison-bar-track">
+          <div 
+            className={`comparison-bar-fill ${isVisible ? 'animate' : ''}`}
+            style={{ 
+              '--fill-width': `${stat.comparison.value}%`,
+              '--fill-color': stat.color,
+              animationDelay: `${index * 0.2 + 0.8}s`,
+            } as React.CSSProperties}
+          />
+          <div className="comparison-bar-glow" style={{ background: stat.color }} />
+        </div>
+        <span className="comparison-label">{stat.comparison.label}</span>
+      </div>
+    </div>
+  );
+};
+
+// Binary/Hex Data Stream
+const DataStream = ({ side }: { side: 'left' | 'right' }) => {
+  const streamData = Array.from({ length: 20 }).map((_, i) => ({
+    id: i,
+    delay: Math.random() * 5,
+    duration: 3 + Math.random() * 4,
+    char: Math.random() > 0.5 
+      ? Math.floor(Math.random() * 2).toString() 
+      : Math.floor(Math.random() * 16).toString(16).toUpperCase(),
+  }));
+  
+  return (
+    <div className={`data-stream data-stream-${side}`}>
+      {streamData.map((item) => (
+        <span 
+          key={item.id}
+          className="stream-char"
+          style={{
+            animationDelay: `${item.delay}s`,
+            animationDuration: `${item.duration}s`,
+            left: `${Math.random() * 100}%`,
+          }}
+        >
+          {item.char}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+// Connecting Line SVG
+const ConnectingLines = () => (
+  <svg className="connecting-lines-svg" viewBox="0 0 1200 400" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="line-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.5" />
+        <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.8" />
+        <stop offset="100%" stopColor="#ec4899" stopOpacity="0.5" />
+      </linearGradient>
+      <filter id="line-glow">
+        <feGaussianBlur stdDeviation="2" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    
+    {/* Horizontal connections */}
+    <path 
+      d="M150,200 C300,200 300,200 450,200" 
+      stroke="url(#line-grad-1)" 
+      strokeWidth="2" 
+      fill="none"
+      strokeDasharray="8 4"
+      className="connecting-line"
+      filter="url(#line-glow)"
+    />
+    <path 
+      d="M450,200 C600,200 600,200 750,200" 
+      stroke="url(#line-grad-1)" 
+      strokeWidth="2" 
+      fill="none"
+      strokeDasharray="8 4"
+      className="connecting-line"
+      style={{ animationDelay: '0.5s' }}
+      filter="url(#line-glow)"
+    />
+    <path 
+      d="M750,200 C900,200 900,200 1050,200" 
+      stroke="url(#line-grad-1)" 
+      strokeWidth="2" 
+      fill="none"
+      strokeDasharray="8 4"
+      className="connecting-line"
+      style={{ animationDelay: '1s' }}
+      filter="url(#line-glow)"
+    />
+    
+    {/* Data particles on lines */}
+    <circle r="4" fill="#00f0ff" filter="url(#line-glow)">
+      <animateMotion dur="3s" repeatCount="indefinite" path="M150,200 L1050,200" />
+    </circle>
+    <circle r="3" fill="#8b5cf6" filter="url(#line-glow)">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M1050,200 L150,200" begin="1s" />
+    </circle>
+    <circle r="2" fill="#ec4899" filter="url(#line-glow)">
+      <animateMotion dur="2.5s" repeatCount="indefinite" path="M150,200 L1050,200" begin="2s" />
+    </circle>
+  </svg>
+);
+
 const StatsSection = () => {
   return (
-    <section className="py-24 relative" aria-labelledby="stats-heading">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-r from-cyan/5 via-purple/5 to-pink/5" aria-hidden="true" />
+    <section className="py-24 lg:py-32 relative overflow-hidden" aria-labelledby="stats-heading">
+      {/* Background - Mission Control atmosphere */}
+      <div className="absolute inset-0 bg-gradient-to-b from-void via-deep to-void" aria-hidden="true" />
+      
+      {/* Grid pattern */}
+      <div 
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px',
+        }}
+        aria-hidden="true"
+      />
+      
+      {/* Data streams */}
+      <DataStream side="left" />
+      <DataStream side="right" />
+      
+      {/* Ambient glows */}
+      <div className="absolute top-0 left-1/4 w-[400px] h-[400px] rounded-full bg-gradient-radial from-cyan/10 via-transparent to-transparent blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-gradient-radial from-purple/10 via-transparent to-transparent blur-3xl" />
       
       <div className="relative max-w-7xl mx-auto px-6">
-        <h2 id="stats-heading" className="sr-only">Platform Statistics</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { value: 40, suffix: "+", label: "Languages Supported" },
-            { value: 800, suffix: "ms", label: "Avg Response Time" },
-            { value: 99.9, suffix: "%", label: "Platform Uptime" },
-            { value: 10, suffix: "M+", label: "Conversations Handled" },
-          ].map((stat, index) => (
-            <ScrollReveal key={index} delay={index * 100}>
-              <div className="glass-card rounded-2xl p-8 text-center">
-                <div className="text-4xl md:text-5xl lg:text-6xl font-bold gradient-text mb-3">
-                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                </div>
-                <p className="text-foreground/50">{stat.label}</p>
-              </div>
-            </ScrollReveal>
-          ))}
+        {/* Section Header */}
+        <ScrollReveal className="text-center mb-16">
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan/10 text-cyan border border-cyan/20 mb-6">
+            MISSION CONTROL
+          </span>
+          <h2 id="stats-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+            Platform <span className="gradient-text">Performance</span>
+          </h2>
+          <p className="text-foreground/60 text-lg max-w-2xl mx-auto">
+            Real-time metrics from our global voice AI infrastructure
+          </p>
+        </ScrollReveal>
+        
+        {/* Stats Grid */}
+        <div className="relative">
+          {/* Connecting lines (desktop only) */}
+          <div className="hidden lg:block absolute inset-0 pointer-events-none">
+            <ConnectingLines />
+          </div>
+          
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {MISSION_STATS.map((stat, index) => (
+              <ScrollReveal key={index} delay={index * 100}>
+                <HolographicCounter stat={stat} index={index} />
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
+        
+        {/* Bottom status indicator */}
+        <ScrollReveal delay={600}>
+          <div className="mt-12 flex items-center justify-center gap-4">
+            <div className="mission-status-indicator">
+              <span className="status-dot" />
+              <span className="status-text">ALL SYSTEMS OPERATIONAL</span>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
