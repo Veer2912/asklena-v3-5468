@@ -634,6 +634,28 @@ body {
   animation: shimmer 3s linear infinite;
 }
 
+/* Flow right animation for workflow */
+@keyframes flow-right {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-flow-right {
+  animation: flow-right 2s ease-in-out infinite;
+}
+
 /* Page transition */
 .page-enter {
   opacity: 0;
