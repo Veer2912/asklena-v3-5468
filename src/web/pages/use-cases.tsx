@@ -63,56 +63,93 @@ const UseCaseCard = ({
   description,
   benefits,
   color,
+  accentColor,
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   description: string;
   benefits: string[];
   color: string;
+  accentColor: string;
 }) => (
-  <div className="glass-card-soft rounded-2xl p-6 group h-full">
-    <div
-      className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-all duration-300 ${color}`}
-    >
-      <Icon className="w-6 h-6" />
+  <div className="glass-card-soft rounded-2xl overflow-hidden group h-full">
+    {/* Accent line at top */}
+    <div className={`h-1 ${accentColor}`} />
+    <div className="p-6">
+      <div
+        className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-all duration-300 ${color}`}
+      >
+        <Icon className="w-6 h-6" />
+      </div>
+      <h3 className="text-xl font-semibold mb-3">{title}</h3>
+      <p className="text-foreground/60 text-sm mb-4">{description}</p>
+      <ul className="space-y-2">
+        {benefits.map((benefit, index) => (
+          <li key={index} className="flex items-center gap-2 text-sm text-foreground/70">
+            <Check className="w-4 h-4 text-soft-cyan flex-shrink-0" />
+            {benefit}
+          </li>
+        ))}
+      </ul>
     </div>
-    <h3 className="text-xl font-semibold mb-3">{title}</h3>
-    <p className="text-foreground/60 text-sm mb-4">{description}</p>
-    <ul className="space-y-2">
-      {benefits.map((benefit, index) => (
-        <li key={index} className="flex items-center gap-2 text-sm text-foreground/70">
-          <Check className="w-4 h-4 text-soft-cyan flex-shrink-0" />
-          {benefit}
-        </li>
-      ))}
-    </ul>
   </div>
 );
 
-// Timeline step component
-const TimelineStep = ({
-  step,
-  title,
-  description,
-  isLast = false,
+// Horizontal Timeline Component (desktop) / Vertical (mobile)
+const HorizontalTimeline = ({
+  steps,
 }: {
-  step: number;
-  title: string;
-  description: string;
-  isLast?: boolean;
+  steps: { title: string; description: string }[];
 }) => (
-  <div className="flex gap-4">
-    <div className="flex flex-col items-center">
-      <div className="w-10 h-10 rounded-full bg-soft-cyan/20 border border-soft-cyan/30 flex items-center justify-center text-soft-cyan font-semibold">
-        {step}
+  <>
+    {/* Desktop: Horizontal Layout */}
+    <div className="hidden md:block">
+      <div className="relative">
+        {/* Connecting Line */}
+        <div className="absolute top-5 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-soft-cyan/30 via-soft-purple/30 to-soft-pink/30" />
+        
+        {/* Steps */}
+        <div className="grid grid-cols-4 gap-4">
+          {steps.map((step, index) => (
+            <div key={step.title} className="flex flex-col items-center text-center">
+              {/* Step Circle */}
+              <div className="relative z-10 w-10 h-10 rounded-full bg-serene-dark border-2 border-soft-cyan/40 flex items-center justify-center mb-4 shadow-lg shadow-soft-cyan/10">
+                <span className="text-soft-cyan font-semibold">{index + 1}</span>
+                {/* Glow effect */}
+                <div className="absolute inset-0 rounded-full bg-soft-cyan/20 blur-md -z-10" />
+              </div>
+              
+              {/* Content */}
+              <h4 className="font-semibold text-sm mb-2">{step.title}</h4>
+              <p className="text-foreground/50 text-xs leading-relaxed max-w-[180px]">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
-      {!isLast && <div className="w-0.5 h-16 bg-gradient-to-b from-soft-cyan/30 to-soft-purple/30 mt-2" />}
     </div>
-    <div className="pb-8">
-      <h4 className="font-semibold mb-1">{title}</h4>
-      <p className="text-foreground/60 text-sm">{description}</p>
+
+    {/* Mobile: Vertical Layout */}
+    <div className="md:hidden space-y-6">
+      {steps.map((step, index) => (
+        <div key={step.title} className="flex gap-4">
+          <div className="flex flex-col items-center">
+            <div className="w-10 h-10 rounded-full bg-soft-cyan/20 border border-soft-cyan/30 flex items-center justify-center text-soft-cyan font-semibold flex-shrink-0">
+              {index + 1}
+            </div>
+            {index < steps.length - 1 && (
+              <div className="w-0.5 flex-1 min-h-[40px] bg-gradient-to-b from-soft-cyan/30 to-soft-purple/30 mt-2" />
+            )}
+          </div>
+          <div className="pb-2">
+            <h4 className="font-semibold mb-1">{step.title}</h4>
+            <p className="text-foreground/60 text-sm">{step.description}</p>
+          </div>
+        </div>
+      ))}
     </div>
-  </div>
+  </>
 );
 
 // Testimonial card
@@ -215,6 +252,7 @@ export default function UseCases() {
         "Intelligent call routing",
       ],
       color: "bg-soft-cyan/20 text-soft-cyan",
+      accentColor: "bg-gradient-to-r from-soft-cyan to-soft-cyan/50",
     },
     {
       icon: Calendar,
@@ -227,6 +265,7 @@ export default function UseCases() {
         "Smart conflict resolution",
       ],
       color: "bg-soft-purple/20 text-soft-purple",
+      accentColor: "bg-gradient-to-r from-soft-purple to-soft-purple/50",
     },
     {
       icon: HelpCircle,
@@ -239,6 +278,7 @@ export default function UseCases() {
         "24/7 availability",
       ],
       color: "bg-soft-pink/20 text-soft-pink",
+      accentColor: "bg-gradient-to-r from-soft-pink to-soft-pink/50",
     },
     {
       icon: ShoppingCart,
@@ -251,6 +291,7 @@ export default function UseCases() {
         "Streamlined returns",
       ],
       color: "bg-soft-cyan/20 text-soft-cyan",
+      accentColor: "bg-gradient-to-r from-soft-cyan to-soft-cyan/50",
     },
     {
       icon: Users,
@@ -263,6 +304,7 @@ export default function UseCases() {
         "Personalized follow-ups",
       ],
       color: "bg-soft-purple/20 text-soft-purple",
+      accentColor: "bg-gradient-to-r from-soft-purple to-soft-purple/50",
     },
     {
       icon: FileText,
@@ -275,6 +317,7 @@ export default function UseCases() {
         "Real-time analytics",
       ],
       color: "bg-soft-pink/20 text-soft-pink",
+      accentColor: "bg-gradient-to-r from-soft-pink to-soft-pink/50",
     },
   ];
 
@@ -337,6 +380,14 @@ export default function UseCases() {
       <section className="relative pt-32 pb-24 overflow-hidden">
         {/* Background gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-serene-dark via-serene-purple to-serene-dark" />
+        
+        {/* Soft decorative gradient orb */}
+        <div 
+          className="absolute top-1/4 right-1/4 w-[400px] h-[400px] rounded-full opacity-20 blur-3xl animate-float-gentle"
+          style={{
+            background: 'radial-gradient(circle, rgba(34, 211, 238, 0.4) 0%, rgba(167, 139, 250, 0.2) 50%, transparent 70%)',
+          }}
+        />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
           <ScrollReveal>
@@ -395,15 +446,7 @@ export default function UseCases() {
 
           <ScrollReveal delay={200}>
             <div className="glass-card-soft rounded-2xl p-8 md:p-12">
-              {timelineSteps.map((step, index) => (
-                <TimelineStep
-                  key={step.title}
-                  step={index + 1}
-                  title={step.title}
-                  description={step.description}
-                  isLast={index === timelineSteps.length - 1}
-                />
-              ))}
+              <HorizontalTimeline steps={timelineSteps} />
             </div>
           </ScrollReveal>
         </div>
