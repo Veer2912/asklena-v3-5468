@@ -522,6 +522,56 @@ body {
   box-shadow: 0 0 15px rgba(34, 211, 238, 0.1);
 }
 
+/* Custom Slider */
+.slider-soft {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.slider-soft::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #22d3ee;
+  cursor: pointer;
+  border: 2px solid #0a0f1a;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+  transition: all 0.2s ease;
+}
+
+.slider-soft::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+}
+
+.slider-soft::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #22d3ee;
+  cursor: pointer;
+  border: 2px solid #0a0f1a;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+  transition: all 0.2s ease;
+}
+
+.slider-soft::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+}
+
+.slider-soft:focus {
+  outline: none;
+}
+
+.slider-soft:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2), 0 0 15px rgba(34, 211, 238, 0.6);
+}
+
 /* =====================================================
    LEGACY COMPATIBILITY CLASSES
    ===================================================== */
