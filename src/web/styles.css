@@ -262,9 +262,116 @@ body {
 }
 
 /* =====================================================
-   NAVIGATION STYLES
+   NAVIGATION STYLES - COMMAND BAR
    ===================================================== */
 
+/* Shimmer effect for logo */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Gradient flow animation for navbar border */
+@keyframes gradient-flow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Gradient shift for CTA button */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Particle emit animation for CTA */
+@keyframes particle-emit {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--rotation, 0deg)) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--rotation, 0deg)) translateX(30px);
+  }
+}
+
+/* Border flow animation for input focus */
+@keyframes border-flow {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Draw check animation */
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.command-bar {
+  background: rgba(8, 9, 10, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.command-bar-scrolled {
+  background: rgba(8, 9, 10, 0.95);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(6, 182, 212, 0.1);
+}
+
+/* CTA Button Premium Style */
+.cta-button-premium {
+  position: relative;
+  background-size: 200% 100%;
+  transition: all 0.3s ease-out;
+}
+
+.cta-button-premium::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(90deg, #06b6d4, #8b5cf6, #06b6d4);
+  background-size: 200% 100%;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  animation: gradient-shift 3s linear infinite;
+}
+
+.cta-button-premium:hover::before {
+  opacity: 0.5;
+  filter: blur(8px);
+}
+
+/* Legacy nav-glass support (for backwards compatibility) */
 .nav-glass {
   background: rgba(8, 9, 10, 0.7);
   backdrop-filter: blur(16px);
@@ -2114,6 +2221,125 @@ select:focus-visible {
   .animate-funnel-flow,
   .animate-diagnostic-flow,
   .animate-converge {
+    animation: none !important;
+  }
+}
+
+/* =====================================================
+   GLOBAL ENHANCEMENTS - POLISH
+   ===================================================== */
+
+/* Consistent focus ring for all interactive elements */
+*:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.5);
+  outline-offset: 2px;
+}
+
+/* Button click micro-interaction */
+button:active,
+a:active {
+  transform: scale(0.98);
+}
+
+/* Link smooth color transitions */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Card shadow transitions */
+.glass-card-soft,
+.use-case-card,
+.industry-card,
+.pricing-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Form input focus glow enhancement */
+input:focus,
+textarea:focus,
+select:focus {
+  transition: all 0.3s ease;
+}
+
+/* Accordion icon rotation */
+.accordion-icon {
+  transition: transform 0.3s ease;
+}
+
+.accordion-open .accordion-icon {
+  transform: rotate(180deg);
+}
+
+/* Skip to content accessibility link */
+.skip-to-content {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: white;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+  left: 1rem;
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Loading shimmer skeleton effect */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .animate-marquee,
+  .animate-marquee-reverse {
     animation: none !important;
   }
 }
