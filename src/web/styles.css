@@ -2961,3 +2961,229 @@ select option {
 .animate-grid-pulse {
   animation: grid-pulse 8s ease-in-out infinite;
 }
+
+/* =====================================================
+   FINAL POLISH - COHESIVE INTERACTIONS
+   ===================================================== */
+
+/* Global button active scale */
+button:active,
+a[role="button"]:active,
+.btn-primary:active,
+.btn-secondary:active,
+.glow-button:active {
+  transform: scale(0.97) !important;
+  transition: transform 0.1s ease-out;
+}
+
+/* CTA buttons with consistent active states */
+button[class*="rounded-full"]:active,
+button[class*="bg-gradient"]:active {
+  transform: scale(0.97) translateY(0) !important;
+}
+
+/* Enhanced link transitions */
+a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Form inputs enhanced focus states */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 
+    0 0 0 3px rgba(6, 182, 212, 0.1),
+    0 0 20px rgba(6, 182, 212, 0.1);
+  transition: all 0.2s ease;
+}
+
+/* Text input placeholders */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  transition: opacity 0.2s ease;
+}
+
+input:focus::placeholder,
+textarea:focus::placeholder {
+  opacity: 0.5;
+}
+
+/* Card hover consistency */
+.glass-card,
+.glass-card-soft,
+.use-case-card,
+.industry-card,
+.pricing-card {
+  will-change: transform, box-shadow;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Expandable element animations */
+[data-state="open"],
+[data-expanded="true"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-state="closed"],
+[data-expanded="false"] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Accordion smooth animations */
+.accordion-content {
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced chip/badge hover */
+.chip,
+.badge,
+[class*="rounded-full"][class*="px-"] {
+  transition: all 0.2s ease;
+}
+
+.chip:hover,
+.badge:hover {
+  transform: translateY(-1px);
+}
+
+/* Navigation link smooth underlines */
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #06b6d4, #3b82f6);
+  transition: all 0.2s ease;
+  transform: translateX(-50%);
+}
+
+nav a:hover::after,
+nav a[aria-current="page"]::after {
+  width: 80%;
+}
+
+/* Icon button hover effects */
+button svg,
+a svg {
+  transition: transform 0.2s ease;
+}
+
+button:hover svg,
+a:hover svg {
+  transform: scale(1.05);
+}
+
+/* Social icons enhanced */
+.social-icon {
+  transition: all 0.2s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-2px) scale(1.1);
+}
+
+/* Performance optimization hints */
+.glass-card,
+.glass,
+.glass-strong,
+header,
+footer,
+nav,
+.hero-section,
+[class*="animate-"] {
+  will-change: auto;
+  contain: layout style;
+}
+
+/* Prevent layout shifts */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Smooth section transitions on scroll */
+section {
+  contain: content;
+}
+
+/* Mobile touch optimization */
+@media (hover: none) {
+  button:active {
+    transform: scale(0.96) !important;
+    opacity: 0.9;
+  }
+  
+  .glass-card:active,
+  .use-case-card:active,
+  .industry-card:active,
+  .pricing-card:active {
+    transform: scale(0.99);
+    opacity: 0.95;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-card,
+  .glass,
+  .pricing-card,
+  .use-case-card,
+  .industry-card {
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  button {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .glass-card,
+  .glass,
+  header,
+  footer {
+    background: white;
+    backdrop-filter: none;
+  }
+  
+  nav,
+  button,
+  [class*="animate-"] {
+    display: none;
+  }
+}
