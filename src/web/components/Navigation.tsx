@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Solutions", href: "/use-cases" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
   { label: "Pricing", href: "/pricing" },
 ];

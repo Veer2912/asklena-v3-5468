@@ -9,7 +9,7 @@ const FOOTER_LINKS = {
     { label: "Pricing", href: "/pricing" },
   ],
   Solutions: [
-    { label: "By Use Case", href: "/use-cases" },
+    { label: "By Use Case", href: "/solutions" },
     { label: "By Industry", href: "/industries" },
   ],
   Company: [

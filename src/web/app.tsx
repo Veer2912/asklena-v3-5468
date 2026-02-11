@@ -2,6 +2,7 @@ import { Route, Switch, useLocation } from "wouter";
 import { useEffect, useState, useRef } from "react";
 import Index from "./pages/index";
 import UseCases from "./pages/use-cases";
+import Solutions from "./pages/solutions";
 import Industries from "./pages/industries";
 import Pricing from "./pages/pricing";
 import { Provider } from "./components/provider";
@@ -97,6 +98,7 @@ function App() {
         <main id="main-content" role="main" className="min-h-screen">
           <Switch>
             <Route path="/" component={Index} />
+            <Route path="/solutions" component={Solutions} />
             <Route path="/use-cases" component={UseCases} />
             <Route path="/industries" component={Industries} />
             <Route path="/pricing" component={Pricing} />
