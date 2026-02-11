@@ -1,6 +1,6 @@
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
-import { useState, useEffect, useRef, FormEvent } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Heart,
   Truck,
@@ -12,26 +12,36 @@ import {
   Check,
   Shield,
   Globe,
-  Activity,
   Clock,
   Phone,
   Sparkles,
-  Send,
   Lock,
-  Radio,
-  Wifi,
-  MapPin,
-  Package,
-  ShoppingCart,
-  TrendingUp,
   Calendar,
-  BookOpen,
   ChevronRight,
-  Signal,
+  ChevronLeft,
   Zap,
+  MessageCircle,
+  Headphones,
+  FileCheck,
+  Server,
+  Eye,
+  TrendingUp,
+  DollarSign,
+  Building2,
+  Stethoscope,
+  Package,
+  CreditCard,
+  BookOpen,
+  Target,
+  PieChart,
+  BarChart3,
+  HelpCircle,
 } from "lucide-react";
 
-// Scroll reveal wrapper for elegant fade-in animations
+// =====================================================
+// UTILITY COMPONENTS
+// =====================================================
+
 const ScrollReveal = ({
   children,
   className = "",
@@ -71,1288 +81,1352 @@ const ScrollReveal = ({
   );
 };
 
-// Global Operations Hub - Massive Globe Visualization
-const GlobalOperationsHub = () => {
-  return (
-    <div className="relative w-[400px] h-[400px] md:w-[500px] md:h-[500px]">
-      {/* Deep space glow */}
-      <div className="absolute inset-0 rounded-full bg-gradient-radial from-cyan-500/10 via-transparent to-transparent blur-3xl" />
-      
-      {/* Globe sphere with latitude/longitude grid */}
-      <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full">
-        <defs>
-          <linearGradient id="globeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.3" />
-            <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#ec4899" stopOpacity="0.1" />
-          </linearGradient>
-          <linearGradient id="arcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#06b6d4" stopOpacity="0" />
-            <stop offset="50%" stopColor="#06b6d4" stopOpacity="1" />
-            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
-          </linearGradient>
-          <filter id="globeGlow">
-            <feGaussianBlur stdDeviation="2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
+// =====================================================
+// INDUSTRY DATA
+// =====================================================
 
-        {/* Main globe circle */}
-        <circle cx="200" cy="200" r="150" fill="none" stroke="url(#globeGradient)" strokeWidth="1" filter="url(#globeGlow)" />
-        
-        {/* Latitude lines */}
-        {[-60, -30, 0, 30, 60].map((lat) => {
-          const y = 200 + (lat / 90) * 150;
-          const radiusAtLat = Math.sqrt(150 * 150 - (y - 200) * (y - 200));
-          return (
-            <ellipse
-              key={lat}
-              cx="200"
-              cy={y}
-              rx={radiusAtLat}
-              ry={radiusAtLat * 0.3}
-              fill="none"
-              stroke="#06b6d4"
-              strokeWidth="0.5"
-              strokeOpacity="0.3"
-              className="animate-pulse-subtle"
-            />
-          );
-        })}
-        
-        {/* Longitude lines */}
-        {[0, 30, 60, 90, 120, 150].map((lon, i) => (
-          <ellipse
-            key={lon}
-            cx="200"
-            cy="200"
-            rx={150 * Math.cos((lon * Math.PI) / 180)}
-            ry="150"
-            fill="none"
-            stroke="#8b5cf6"
-            strokeWidth="0.5"
-            strokeOpacity="0.25"
-            style={{ animationDelay: `${i * 0.2}s` }}
-          />
-        ))}
-
-        {/* Data arcs connecting continents */}
-        <path
-          d="M100,180 Q200,100 300,160"
-          fill="none"
-          stroke="url(#arcGradient)"
-          strokeWidth="2"
-          strokeDasharray="4 2"
-          className="animate-dash-flow"
-        />
-        <path
-          d="M80,220 Q200,300 320,200"
-          fill="none"
-          stroke="url(#arcGradient)"
-          strokeWidth="2"
-          strokeDasharray="4 2"
-          className="animate-dash-flow-reverse"
-        />
-        <path
-          d="M150,280 Q300,250 280,120"
-          fill="none"
-          stroke="url(#arcGradient)"
-          strokeWidth="2"
-          strokeDasharray="4 2"
-          className="animate-dash-flow"
-          style={{ animationDelay: '1s' }}
-        />
-      </svg>
-
-      {/* Hotspot dots pulsing on globe */}
-      {[
-        { x: 25, y: 35, color: 'cyan', delay: 0 },
-        { x: 65, y: 40, color: 'purple', delay: 0.3 },
-        { x: 45, y: 55, color: 'pink', delay: 0.6 },
-        { x: 75, y: 60, color: 'cyan', delay: 0.9 },
-        { x: 30, y: 50, color: 'purple', delay: 1.2 },
-        { x: 55, y: 30, color: 'pink', delay: 1.5 },
-        { x: 80, y: 45, color: 'cyan', delay: 1.8 },
-        { x: 40, y: 70, color: 'purple', delay: 2.1 },
-      ].map((dot, i) => (
-        <div
-          key={i}
-          className="absolute"
-          style={{ left: `${dot.x}%`, top: `${dot.y}%` }}
-        >
-          {/* Pulse ring */}
-          <div
-            className={`absolute w-6 h-6 -translate-x-1/2 -translate-y-1/2 rounded-full ${
-              dot.color === 'cyan' ? 'bg-cyan-400' : dot.color === 'purple' ? 'bg-purple-400' : 'bg-pink-400'
-            } opacity-30 animate-ping`}
-            style={{ animationDelay: `${dot.delay}s`, animationDuration: '2s' }}
-          />
-          {/* Core dot */}
-          <div
-            className={`absolute w-2 h-2 -translate-x-1/2 -translate-y-1/2 rounded-full ${
-              dot.color === 'cyan' ? 'bg-cyan-400 shadow-cyan-400/50' : dot.color === 'purple' ? 'bg-purple-400 shadow-purple-400/50' : 'bg-pink-400 shadow-pink-400/50'
-            } shadow-lg`}
-          />
-        </div>
-      ))}
-
-      {/* Orbiting satellites/icons */}
-      <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '40s' }}>
-        <div className="absolute top-[10%] left-1/2 -translate-x-1/2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 backdrop-blur-sm border border-cyan-500/20 flex items-center justify-center">
-            <Heart className="w-4 h-4 text-cyan-400" />
-          </div>
-        </div>
-      </div>
-      <div className="absolute inset-0 animate-reverse-spin" style={{ animationDuration: '35s' }}>
-        <div className="absolute top-1/2 right-[5%] -translate-y-1/2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500/20 to-purple-500/5 backdrop-blur-sm border border-purple-500/20 flex items-center justify-center">
-            <Truck className="w-4 h-4 text-purple-400" />
-          </div>
-        </div>
-      </div>
-      <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: '45s' }}>
-        <div className="absolute bottom-[15%] left-[10%]">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500/20 to-pink-500/5 backdrop-blur-sm border border-pink-500/20 flex items-center justify-center">
-            <ShoppingBag className="w-4 h-4 text-pink-400" />
-          </div>
-        </div>
-      </div>
-      <div className="absolute inset-0 animate-reverse-spin" style={{ animationDuration: '50s' }}>
-        <div className="absolute bottom-[25%] right-[15%]">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 backdrop-blur-sm border border-emerald-500/20 flex items-center justify-center">
-            <Banknote className="w-4 h-4 text-emerald-400" />
-          </div>
-        </div>
-      </div>
-
-      {/* Central core glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 blur-xl animate-pulse" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500/30 to-purple-500/30 flex items-center justify-center backdrop-blur-sm border border-white/10">
-        <Globe className="w-6 h-6 text-cyan-400" />
-      </div>
-    </div>
-  );
-};
-
-// Sector Station Card - Healthcare
-const HealthcareStation = () => {
-  return (
-    <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] via-[#0a0f1a] to-[#080c14] border border-pink-500/10 p-8 transition-all duration-500 hover:border-pink-500/30 hover:shadow-2xl hover:shadow-pink-500/10">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <svg className="w-full h-full" viewBox="0 0 100 100">
-          <pattern id="healthGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ec4899" strokeWidth="0.5" />
-          </pattern>
-          <rect width="100%" height="100%" fill="url(#healthGrid)" />
-        </svg>
-      </div>
-
-      {/* Animated medical cross with heartbeat */}
-      <div className="relative mb-6">
-        <div className="w-16 h-16 relative">
-          {/* Cross */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-12 h-4 bg-gradient-to-r from-pink-500/20 to-pink-400/20 rounded-sm" />
-            <div className="absolute w-4 h-12 bg-gradient-to-b from-pink-500/20 to-pink-400/20 rounded-sm" />
-          </div>
-          {/* Heartbeat line */}
-          <svg className="absolute -bottom-2 left-0 w-32 h-8" viewBox="0 0 128 32">
-            <path
-              d="M0,16 L20,16 L25,16 L30,8 L35,24 L40,4 L45,28 L50,12 L55,16 L128,16"
-              fill="none"
-              stroke="#ec4899"
-              strokeWidth="2"
-              strokeLinecap="round"
-              className="animate-heartbeat-line"
-            />
-          </svg>
-        </div>
-        {/* Floating medical icons */}
-        <div className="absolute -right-2 top-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <Activity className="w-5 h-5 text-pink-400/60 animate-float-gentle" />
-        </div>
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-2">Healthcare</h3>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-        HIPAA-compliant voice AI handling appointments, prescriptions, and patient follow-ups with empathetic care.
-      </p>
-
-      {/* Vital signs style stat */}
-      <div className="flex items-end gap-4 mb-6">
-        <div className="flex-1">
-          <div className="text-xs text-pink-400 uppercase tracking-wider mb-1 flex items-center gap-2">
-            <Activity className="w-3 h-3" />
-            Patient Satisfaction
-          </div>
-          <div className="text-4xl font-bold bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent">
-            95%
-          </div>
-        </div>
-        {/* Mini heart rate animation */}
-        <div className="flex gap-0.5 items-end h-12">
-          {[40, 60, 45, 80, 50, 70, 55].map((h, i) => (
-            <div
-              key={i}
-              className="w-1 bg-pink-500/40 rounded-full animate-waveform"
-              style={{ height: `${h}%`, animationDelay: `${i * 0.1}s` }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Use cases */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {['Appointments', 'Prescriptions', 'Follow-ups', 'Insurance'].map((uc) => (
-          <span key={uc} className="px-2.5 py-1 text-xs font-medium rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/20">
-            {uc}
-          </span>
-        ))}
-      </div>
-
-      <button className="flex items-center gap-2 text-sm font-medium text-pink-400 hover:text-pink-300 transition-colors group/btn">
-        Enter Station
-        <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-      </button>
-    </div>
-  );
-};
-
-// Sector Station Card - Logistics
-const LogisticsStation = () => {
-  return (
-    <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] via-[#0a0f1a] to-[#080c14] border border-cyan-500/10 p-8 transition-all duration-500 hover:border-cyan-500/30 hover:shadow-2xl hover:shadow-cyan-500/10">
-      {/* Animated map background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 200 200">
-          {/* Route lines being drawn */}
-          <path
-            d="M20,150 Q60,100 100,120 T180,80"
-            fill="none"
-            stroke="#06b6d4"
-            strokeWidth="2"
-            strokeDasharray="200"
-            className="animate-draw-route"
-          />
-          <path
-            d="M40,180 Q80,140 140,160 T190,120"
-            fill="none"
-            stroke="#06b6d4"
-            strokeWidth="1.5"
-            strokeDasharray="200"
-            className="animate-draw-route"
-            style={{ animationDelay: '0.5s' }}
-          />
-          {/* Location markers */}
-          <circle cx="20" cy="150" r="3" fill="#06b6d4" className="animate-pulse" />
-          <circle cx="100" cy="120" r="3" fill="#06b6d4" className="animate-pulse" style={{ animationDelay: '0.3s' }} />
-          <circle cx="180" cy="80" r="3" fill="#06b6d4" className="animate-pulse" style={{ animationDelay: '0.6s' }} />
-        </svg>
-      </div>
-
-      {/* Icon with package animation */}
-      <div className="relative mb-6">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center border border-cyan-500/20 relative overflow-hidden">
-          <Truck className="w-8 h-8 text-cyan-400" />
-          {/* Moving package indicator */}
-          <div className="absolute -right-1 -top-1 w-4 h-4 rounded bg-cyan-400 flex items-center justify-center animate-bounce">
-            <Package className="w-2.5 h-2.5 text-[#0c1220]" />
-          </div>
-        </div>
-        <div className="absolute -right-4 top-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <MapPin className="w-5 h-5 text-cyan-400/60 animate-float-gentle" />
-        </div>
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-2">Logistics</h3>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-        Real-time delivery updates, route optimization, and customer inquiries handled at scale.
-      </p>
-
-      {/* Speed/tracking visualization */}
-      <div className="flex items-end gap-4 mb-6">
-        <div className="flex-1">
-          <div className="text-xs text-cyan-400 uppercase tracking-wider mb-1 flex items-center gap-2">
-            <Clock className="w-3 h-3" />
-            Faster Resolution
-          </div>
-          <div className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-            60%
-          </div>
-        </div>
-        {/* Progress tracker */}
-        <div className="flex gap-1 items-center">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div
-              key={i}
-              className={`w-2 h-2 rounded-full ${i <= 3 ? 'bg-cyan-400' : 'bg-cyan-400/20'} transition-all duration-300`}
-              style={{ animationDelay: `${i * 0.2}s` }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Use cases */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {['Tracking', 'Route Updates', 'Dispatch', 'Support'].map((uc) => (
-          <span key={uc} className="px-2.5 py-1 text-xs font-medium rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-            {uc}
-          </span>
-        ))}
-      </div>
-
-      <button className="flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors group/btn">
-        Enter Station
-        <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-      </button>
-    </div>
-  );
-};
-
-// Sector Station Card - E-commerce
-const EcommerceStation = () => {
-  return (
-    <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] via-[#0a0f1a] to-[#080c14] border border-purple-500/10 p-8 transition-all duration-500 hover:border-purple-500/30 hover:shadow-2xl hover:shadow-purple-500/10">
-      {/* Transaction flow background */}
-      <div className="absolute inset-0 overflow-hidden opacity-20">
-        <div className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent animate-flow-right" />
-        <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-400 to-transparent animate-flow-right" style={{ animationDelay: '0.5s' }} />
-        <div className="absolute top-3/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent animate-flow-right" style={{ animationDelay: '1s' }} />
-      </div>
-
-      {/* Shopping cart with items floating in */}
-      <div className="relative mb-6">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center border border-purple-500/20 relative">
-          <ShoppingCart className="w-8 h-8 text-purple-400" />
-          {/* Floating item */}
-          <div className="absolute -right-2 -top-2 w-5 h-5 rounded-full bg-purple-500 flex items-center justify-center text-[10px] font-bold text-white animate-bounce">
-            3
-          </div>
-        </div>
-        {/* Revenue indicator */}
-        <div className="absolute -right-4 top-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <TrendingUp className="w-5 h-5 text-purple-400/60 animate-float-gentle" />
-        </div>
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-2">E-commerce</h3>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-        Instant order support, personalized recommendations, and shopping assistance 24/7.
-      </p>
-
-      {/* Revenue counter ticking */}
-      <div className="flex items-end gap-4 mb-6">
-        <div className="flex-1">
-          <div className="text-xs text-purple-400 uppercase tracking-wider mb-1 flex items-center gap-2">
-            <Banknote className="w-3 h-3" />
-            Cost Reduction
-          </div>
-          <div className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-            40%
-          </div>
-        </div>
-        {/* Mini bar chart */}
-        <div className="flex gap-1 items-end h-12">
-          {[30, 45, 60, 80, 95].map((h, i) => (
-            <div
-              key={i}
-              className="w-2 bg-gradient-to-t from-purple-500/40 to-purple-400/60 rounded-t-sm transition-all duration-500 group-hover:scale-y-110"
-              style={{ height: `${h}%`, transitionDelay: `${i * 0.1}s` }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Use cases */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {['Order Status', 'Returns', 'Recommendations', 'Support'].map((uc) => (
-          <span key={uc} className="px-2.5 py-1 text-xs font-medium rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">
-            {uc}
-          </span>
-        ))}
-      </div>
-
-      <button className="flex items-center gap-2 text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors group/btn">
-        Enter Station
-        <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-      </button>
-    </div>
-  );
-};
-
-// Sector Station Card - Finance
-const FinanceStation = () => {
-  return (
-    <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] via-[#0a0f1a] to-[#080c14] border border-emerald-500/10 p-8 transition-all duration-500 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-500/10">
-      {/* Stock chart background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <svg className="absolute bottom-0 left-0 w-full h-32 opacity-20" viewBox="0 0 200 60" preserveAspectRatio="none">
-          <path
-            d="M0,50 L20,45 L40,48 L60,35 L80,40 L100,25 L120,30 L140,20 L160,22 L180,15 L200,18"
-            fill="none"
-            stroke="#10b981"
-            strokeWidth="2"
-            className="animate-draw-chart"
-          />
-          <path
-            d="M0,50 L20,45 L40,48 L60,35 L80,40 L100,25 L120,30 L140,20 L160,22 L180,15 L200,18 L200,60 L0,60 Z"
-            fill="url(#financeGradient)"
-            className="animate-fill-chart"
-          />
-          <defs>
-            <linearGradient id="financeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      {/* Security vault icon */}
-      <div className="relative mb-6">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 flex items-center justify-center border border-emerald-500/20 relative">
-          <Banknote className="w-8 h-8 text-emerald-400" />
-          {/* Security lock indicator */}
-          <div className="absolute -right-1 -bottom-1 w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30">
-            <Lock className="w-2.5 h-2.5 text-emerald-400" />
-          </div>
-        </div>
-        {/* Currency floating */}
-        <div className="absolute -right-4 top-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-lg font-bold text-emerald-400/40 animate-float-gentle">
-          $
-        </div>
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-2">Financial Services</h3>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-        Bank-grade security for account inquiries, fraud alerts, and loan applications.
-      </p>
-
-      {/* Uptime stat */}
-      <div className="flex items-end gap-4 mb-6">
-        <div className="flex-1">
-          <div className="text-xs text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-2">
-            <Shield className="w-3 h-3" />
-            System Uptime
-          </div>
-          <div className="text-4xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
-            99.9%
-          </div>
-        </div>
-        {/* Security indicator */}
-        <div className="flex items-center gap-1">
-          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs text-emerald-400">SECURE</span>
-        </div>
-      </div>
-
-      {/* Use cases */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {['Account Inquiries', 'Fraud Alerts', 'Loans', 'Payments'].map((uc) => (
-          <span key={uc} className="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
-            {uc}
-          </span>
-        ))}
-      </div>
-
-      <button className="flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors group/btn">
-        Enter Station
-        <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-      </button>
-    </div>
-  );
-};
-
-// Sector Station Card - HR/Talent
-const HRStation = () => {
-  return (
-    <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] via-[#0a0f1a] to-[#080c14] border border-amber-500/10 p-8 transition-all duration-500 hover:border-amber-500/30 hover:shadow-2xl hover:shadow-amber-500/10">
-      {/* Talent pipeline visualization */}
-      <div className="absolute inset-0 overflow-hidden opacity-20">
-        <div className="absolute top-1/3 left-0 flex items-center gap-4 animate-flow-right">
-          <Users className="w-4 h-4 text-amber-400" />
-          <div className="w-8 h-px bg-amber-400" />
-          <Users className="w-4 h-4 text-amber-400" />
-          <div className="w-8 h-px bg-amber-400" />
-          <Check className="w-4 h-4 text-emerald-400" />
-        </div>
-      </div>
-
-      {/* Icon with people flow */}
-      <div className="relative mb-6">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-500/5 flex items-center justify-center border border-amber-500/20 relative">
-          <Users className="w-8 h-8 text-amber-400" />
-          {/* Success indicator */}
-          <div className="absolute -right-1 -top-1 w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center">
-            <Check className="w-2.5 h-2.5 text-white" />
-          </div>
-        </div>
-        <div className="absolute -right-4 top-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <Calendar className="w-5 h-5 text-amber-400/60 animate-float-gentle" />
-        </div>
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-2">Talent & HR</h3>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-        Automate recruitment screening, employee support, and HR inquiries efficiently.
-      </p>
-
-      {/* Time saved stat */}
-      <div className="flex items-end gap-4 mb-6">
-        <div className="flex-1">
-          <div className="text-xs text-amber-400 uppercase tracking-wider mb-1 flex items-center gap-2">
-            <Clock className="w-3 h-3" />
-            Time Saved
-          </div>
-          <div className="text-4xl font-bold bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
-            75%
-          </div>
-        </div>
-        {/* Pipeline stages */}
-        <div className="flex gap-1 items-center">
-          {['Screen', 'Interview', 'Hire'].map((stage, i) => (
-            <div key={stage} className="flex items-center">
-              <div className={`w-2 h-2 rounded-full ${i < 2 ? 'bg-amber-400' : 'bg-amber-400/40'}`} />
-              {i < 2 && <div className="w-3 h-px bg-amber-400/40" />}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Use cases */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {['Screening', 'Onboarding', 'HR Support', 'Scheduling'].map((uc) => (
-          <span key={uc} className="px-2.5 py-1 text-xs font-medium rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
-            {uc}
-          </span>
-        ))}
-      </div>
-
-      <button className="flex items-center gap-2 text-sm font-medium text-amber-400 hover:text-amber-300 transition-colors group/btn">
-        Enter Station
-        <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-      </button>
-    </div>
-  );
-};
-
-// Sector Station Card - Education
-const EducationStation = () => {
-  return (
-    <div className="group relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] via-[#0a0f1a] to-[#080c14] border border-blue-500/10 p-8 transition-all duration-500 hover:border-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/10">
-      {/* Learning path visualization */}
-      <div className="absolute inset-0 overflow-hidden opacity-10">
-        <svg className="w-full h-full" viewBox="0 0 200 200">
-          <path
-            d="M20,180 Q50,150 80,160 T140,120 T180,80 T200,40"
-            fill="none"
-            stroke="#3b82f6"
-            strokeWidth="2"
-            strokeDasharray="4 4"
-            className="animate-draw-route"
-          />
-        </svg>
-      </div>
-
-      {/* Graduation cap with stars */}
-      <div className="relative mb-6">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 flex items-center justify-center border border-blue-500/20 relative">
-          <GraduationCap className="w-8 h-8 text-blue-400" />
-          {/* Achievement stars */}
-          <div className="absolute -right-2 -top-2 flex gap-0.5">
-            {[0, 1, 2].map((i) => (
-              <Sparkles
-                key={i}
-                className="w-3 h-3 text-yellow-400"
-                style={{ animationDelay: `${i * 0.2}s` }}
-              />
-            ))}
-          </div>
-        </div>
-        <div className="absolute -right-4 top-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-          <BookOpen className="w-5 h-5 text-blue-400/60 animate-float-gentle" />
-        </div>
-      </div>
-
-      <h3 className="text-2xl font-bold text-white mb-2">Education</h3>
-      <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-        24/7 support for students and educators with intelligent voice assistance.
-      </p>
-
-      {/* Engagement meter */}
-      <div className="flex items-end gap-4 mb-6">
-        <div className="flex-1">
-          <div className="text-xs text-blue-400 uppercase tracking-wider mb-1 flex items-center gap-2">
-            <Activity className="w-3 h-3" />
-            Availability
-          </div>
-          <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-            24/7
-          </div>
-        </div>
-        {/* Engagement visual */}
-        <div className="w-12 h-12 relative">
-          <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#3b82f6" strokeWidth="2" strokeOpacity="0.2" />
-            <circle
-              cx="18"
-              cy="18"
-              r="15"
-              fill="none"
-              stroke="#3b82f6"
-              strokeWidth="2"
-              strokeDasharray="85, 100"
-              className="animate-draw-circle"
-            />
-          </svg>
-          <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-blue-400">85%</span>
-        </div>
-      </div>
-
-      {/* Use cases */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {['Enrollment', 'Tutoring', 'Admin', 'Support'].map((uc) => (
-          <span key={uc} className="px-2.5 py-1 text-xs font-medium rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">
-            {uc}
-          </span>
-        ))}
-      </div>
-
-      <button className="flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors group/btn">
-        Enter Station
-        <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-      </button>
-    </div>
-  );
-};
-
-// Mission Report Card (Case Study)
-const MissionReportCard = ({
-  industry,
-  companyType,
-  challenge,
-  solution,
-  result,
-  color,
-}: {
-  industry: string;
-  companyType: string;
+interface IndustryData {
+  id: string;
+  name: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+  colorClass: string;
+  bgGradient: string;
+  tagline: string;
   challenge: string;
   solution: string;
-  result: string;
-  color: 'cyan' | 'purple' | 'pink' | 'emerald';
-}) => {
-  const colorClasses = {
-    cyan: { border: 'border-cyan-500/20', text: 'text-cyan-400', bg: 'bg-cyan-500/10', tab: 'bg-cyan-500' },
-    purple: { border: 'border-purple-500/20', text: 'text-purple-400', bg: 'bg-purple-500/10', tab: 'bg-purple-500' },
-    pink: { border: 'border-pink-500/20', text: 'text-pink-400', bg: 'bg-pink-500/10', tab: 'bg-pink-500' },
-    emerald: { border: 'border-emerald-500/20', text: 'text-emerald-400', bg: 'bg-emerald-500/10', tab: 'bg-emerald-500' },
-  };
-  const colors = colorClasses[color];
+  metrics: { label: string; value: string; description: string }[];
+  useCases: string[];
+  integrations: { name: string; icon: React.ComponentType<{ className?: string }> }[];
+  conversation: { role: "ai" | "user"; message: string }[];
+  spotlight: { company: string; quote: string; role: string };
+}
+
+const industries: IndustryData[] = [
+  {
+    id: "healthcare",
+    name: "Healthcare",
+    icon: Heart,
+    color: "#ec4899",
+    colorClass: "pink",
+    bgGradient: "from-pink-500/10 via-rose-500/5 to-transparent",
+    tagline: "Compassionate care, automated efficiency",
+    challenge: "Healthcare providers struggle with overwhelming call volumes, long patient wait times, and staff burnout. Appointment no-shows cost the industry billions annually while patients face barriers to timely care access.",
+    solution: "Lena handles appointment scheduling, prescription refills, and patient triage with HIPAA-compliant empathy. Our AI understands medical terminology and routes urgent cases appropriately while maintaining the human touch patients need.",
+    metrics: [
+      { label: "Patient Satisfaction", value: "95%", description: "Patients rate AI interactions as helpful" },
+      { label: "No-show Reduction", value: "40%", description: "Decrease in missed appointments" },
+      { label: "Call Resolution", value: "87%", description: "Issues resolved without human transfer" },
+    ],
+    useCases: ["Appointment Scheduling", "Prescription Refills", "Insurance Verification", "Post-visit Follow-ups"],
+    integrations: [
+      { name: "Epic", icon: FileCheck },
+      { name: "Cerner", icon: Server },
+      { name: "Zoom Health", icon: MessageCircle },
+    ],
+    conversation: [
+      { role: "ai", message: "Good morning! This is Lena from Riverside Medical. How can I help you today?" },
+      { role: "user", message: "I need to schedule a follow-up with Dr. Chen." },
+      { role: "ai", message: "I'd be happy to help you schedule that. I see your last visit was for your annual checkup. Dr. Chen has availability Thursday at 2pm or Friday at 10am. Which works better?" },
+    ],
+    spotlight: { company: "Regional Health Network", quote: "Lena reduced our call center burden by 60% while improving patient satisfaction scores.", role: "Chief Operations Officer" },
+  },
+  {
+    id: "logistics",
+    name: "Logistics",
+    icon: Truck,
+    color: "#06b6d4",
+    colorClass: "cyan",
+    bgGradient: "from-cyan-500/10 via-blue-500/5 to-transparent",
+    tagline: "Every package tracked, every question answered",
+    challenge: "Logistics companies handle thousands of 'Where is my package?' calls daily. Real-time tracking updates, delivery rescheduling, and exception handling overwhelm support teams, especially during peak seasons.",
+    solution: "Lena integrates with your tracking systems to provide instant, accurate delivery updates. Customers can reschedule deliveries, report issues, and get proactive notifications—all through natural conversation.",
+    metrics: [
+      { label: "Faster Resolution", value: "60%", description: "Reduction in average handle time" },
+      { label: "WISMO Calls", value: "75%", description: "Automated without human intervention" },
+      { label: "Customer Effort", value: "-45%", description: "Decrease in customer effort score" },
+    ],
+    useCases: ["Delivery Tracking", "Rescheduling", "Route Updates", "Exception Handling"],
+    integrations: [
+      { name: "FedEx API", icon: Package },
+      { name: "Shippo", icon: Globe },
+      { name: "Twilio", icon: Phone },
+    ],
+    conversation: [
+      { role: "ai", message: "Hi! This is Lena from Swift Logistics. How can I assist you today?" },
+      { role: "user", message: "Where's my package? Order number 58291." },
+      { role: "ai", message: "I found your package! It's currently out for delivery and expected between 2-4pm today. Would you like me to send you a text when it's delivered, or do you need to change the delivery instructions?" },
+    ],
+    spotlight: { company: "National Courier Service", quote: "Peak season used to mean 100+ temp hires. Now Lena handles the surge seamlessly.", role: "VP of Customer Experience" },
+  },
+  {
+    id: "ecommerce",
+    name: "E-commerce",
+    icon: ShoppingBag,
+    color: "#8b5cf6",
+    colorClass: "purple",
+    bgGradient: "from-purple-500/10 via-violet-500/5 to-transparent",
+    tagline: "24/7 shopping assistance that converts",
+    challenge: "Online shoppers expect instant support, but scaling human agents for peaks is expensive. Abandoned carts, return queries, and product questions pile up, leaving revenue on the table.",
+    solution: "Lena acts as your always-on shopping assistant. From product recommendations to order status and returns, customers get immediate help that drives conversions and loyalty.",
+    metrics: [
+      { label: "Cost Reduction", value: "40%", description: "Savings on customer support costs" },
+      { label: "Cart Recovery", value: "28%", description: "Abandoned carts recovered via follow-up" },
+      { label: "CSAT Score", value: "4.7/5", description: "Average customer satisfaction rating" },
+    ],
+    useCases: ["Order Status", "Returns & Refunds", "Product Recommendations", "Size & Fit Guidance"],
+    integrations: [
+      { name: "Shopify", icon: ShoppingBag },
+      { name: "Stripe", icon: CreditCard },
+      { name: "Klaviyo", icon: MessageCircle },
+    ],
+    conversation: [
+      { role: "ai", message: "Welcome to StyleHouse! I'm Lena. Looking for something specific today?" },
+      { role: "user", message: "I want to return a jacket. It's too small." },
+      { role: "ai", message: "I'm sorry the fit wasn't right! I can help with that return. Based on your purchase, you might prefer a size up. Would you like me to start the return and reserve the larger size for you?" },
+    ],
+    spotlight: { company: "Fashion Direct", quote: "Lena handles 80% of our support tickets and actually increased our repeat purchase rate.", role: "Head of E-commerce" },
+  },
+  {
+    id: "finance",
+    name: "Financial Services",
+    icon: Banknote,
+    color: "#10b981",
+    colorClass: "emerald",
+    bgGradient: "from-emerald-500/10 via-teal-500/5 to-transparent",
+    tagline: "Bank-grade security, instant service",
+    challenge: "Financial institutions must balance strict security requirements with customer demands for instant service. Fraud alerts, account inquiries, and application status calls create massive volumes.",
+    solution: "Lena provides PCI-DSS compliant voice assistance for balance inquiries, fraud detection, and loan applications. Multi-factor authentication keeps accounts secure while customers get immediate answers.",
+    metrics: [
+      { label: "System Uptime", value: "99.9%", description: "Enterprise-grade reliability" },
+      { label: "Fraud Detection", value: "95%", description: "Suspicious activity identified" },
+      { label: "Application Time", value: "-50%", description: "Faster loan applications" },
+    ],
+    useCases: ["Account Inquiries", "Fraud Alerts", "Loan Applications", "Payment Status"],
+    integrations: [
+      { name: "Plaid", icon: Lock },
+      { name: "Stripe", icon: CreditCard },
+      { name: "Salesforce", icon: Building2 },
+    ],
+    conversation: [
+      { role: "ai", message: "Thank you for calling First National. For security, please verify your identity using your PIN or the last 4 of your SSN." },
+      { role: "user", message: "I got a fraud alert about a charge I didn't make." },
+      { role: "ai", message: "I see a $459 charge at Electronics Plus in Miami from 2 hours ago. Should I block this card immediately and send you a new one, or did you authorize this purchase?" },
+    ],
+    spotlight: { company: "Regional Credit Union", quote: "Fraud response time went from minutes to seconds. Our members feel safer than ever.", role: "Chief Security Officer" },
+  },
+  {
+    id: "hr",
+    name: "Talent & HR",
+    icon: Users,
+    color: "#f59e0b",
+    colorClass: "amber",
+    bgGradient: "from-amber-500/10 via-orange-500/5 to-transparent",
+    tagline: "Hire smarter, support better",
+    challenge: "HR teams are buried in screening calls, benefits questions, and onboarding tasks. Great candidates slip away due to slow response times, while employees wait days for simple answers.",
+    solution: "Lena handles initial candidate screening, schedules interviews, and answers employee benefits questions around the clock. Your HR team focuses on strategic work while routine interactions are automated.",
+    metrics: [
+      { label: "Time Saved", value: "75%", description: "Reduction in screening time" },
+      { label: "Time-to-Hire", value: "-40%", description: "Faster from application to offer" },
+      { label: "Employee Queries", value: "90%", description: "Resolved without HR intervention" },
+    ],
+    useCases: ["Candidate Screening", "Interview Scheduling", "Benefits Questions", "Onboarding Support"],
+    integrations: [
+      { name: "Workday", icon: Users },
+      { name: "Greenhouse", icon: Calendar },
+      { name: "BambooHR", icon: FileCheck },
+    ],
+    conversation: [
+      { role: "ai", message: "Hi! I'm Lena from TechCorp's recruiting team. Thanks for applying to the Senior Developer role. Do you have a few minutes for some initial questions?" },
+      { role: "user", message: "Sure, I have time now." },
+      { role: "ai", message: "Great! First, can you tell me about your experience with React and Node.js? The role requires at least 3 years with modern JavaScript frameworks." },
+    ],
+    spotlight: { company: "Fast-Growth Startup", quote: "We scaled from 50 to 500 employees without adding a single recruiter. Lena made it possible.", role: "Head of People" },
+  },
+  {
+    id: "education",
+    name: "Education",
+    icon: GraduationCap,
+    color: "#6366f1",
+    colorClass: "indigo",
+    bgGradient: "from-indigo-500/10 via-blue-500/5 to-transparent",
+    tagline: "Supporting learners at every step",
+    challenge: "Educational institutions juggle enrollment inquiries, course registration, and student support with limited staff. International students face timezone barriers, and peak enrollment periods overwhelm admissions teams.",
+    solution: "Lena assists prospective students 24/7, handles course registration queries, and provides campus information in 40+ languages. Students get instant help while staff focus on complex advising.",
+    metrics: [
+      { label: "Enrollment Increase", value: "35%", description: "Lift in application completion" },
+      { label: "Response Time", value: "<30s", description: "Average query response" },
+      { label: "Languages", value: "40+", description: "Supported for international students" },
+    ],
+    useCases: ["Admissions Inquiries", "Course Registration", "Financial Aid", "Campus Information"],
+    integrations: [
+      { name: "Canvas", icon: BookOpen },
+      { name: "Ellucian", icon: Server },
+      { name: "Google Workspace", icon: Calendar },
+    ],
+    conversation: [
+      { role: "ai", message: "Welcome to State University! I'm Lena. How can I help you with your educational journey today?" },
+      { role: "user", message: "I'm an international student. What are the visa requirements?" },
+      { role: "ai", message: "Great question! For international students, you'll need an F-1 visa. I can walk you through the requirements: a valid passport, I-20 form (which we issue after admission), and proof of financial support. Would you like me to email you a detailed checklist?" },
+    ],
+    spotlight: { company: "State University System", quote: "International enrollment is up 45% since we implemented Lena for multilingual support.", role: "Director of Admissions" },
+  },
+];
+
+// =====================================================
+// HERO - MORPHING VISUALIZATION
+// =====================================================
+
+const HeroMorphingVisualization = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % industries.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isAutoPlaying]);
+
+  const currentIndustry = industries[currentIndex];
+  const IconComponent = currentIndustry.icon;
 
   return (
-    <div className="group relative rotate-[-1deg] hover:rotate-0 transition-transform duration-300">
-      {/* Folder tab */}
-      <div className={`absolute -top-3 left-6 px-3 py-1 ${colors.tab} rounded-t-md`}>
-        <span className="text-xs font-bold text-white uppercase tracking-wider">{industry}</span>
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      {/* Dynamic background that changes with industry */}
+      <div 
+        className="absolute inset-0 transition-all duration-1000"
+        style={{
+          background: `radial-gradient(ellipse at center, ${currentIndustry.color}15 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, ${currentIndustry.color}10 0%, transparent 40%)`
+        }}
+      />
+      
+      {/* Grid pattern */}
+      <div className="absolute inset-0 opacity-20">
+        <svg className="w-full h-full">
+          <defs>
+            <pattern id="heroGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-zinc-700" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#heroGrid)" />
+        </svg>
       </div>
 
-      <div className={`relative overflow-hidden rounded-lg bg-gradient-to-br from-[#0c1220] to-[#080c14] ${colors.border} border p-6 pt-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1`}>
-        {/* Confidential watermark */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-[-20deg] opacity-[0.03] pointer-events-none">
-          <span className="text-6xl font-bold tracking-widest">CLASSIFIED</span>
-        </div>
-
-        {/* Grain texture */}
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          }}
-        />
-
-        <div className="relative z-10">
-          <div className="text-xs text-zinc-500 mb-4">{companyType}</div>
-
-          <div className="mb-4">
-            <div className={`text-xs ${colors.text} uppercase tracking-wider font-semibold mb-2 flex items-center gap-2`}>
-              <Radio className="w-3 h-3" />
-              Mission Objective
-            </div>
-            <p className="text-sm text-zinc-300 leading-relaxed">{challenge}</p>
-          </div>
-
-          <div className="mb-4">
-            <div className={`text-xs ${colors.text} uppercase tracking-wider font-semibold mb-2 flex items-center gap-2`}>
-              <Zap className="w-3 h-3" />
-              Operation Details
-            </div>
-            <p className="text-sm text-zinc-400 leading-relaxed">{solution}</p>
-          </div>
-
-          <div className="pt-4 border-t border-white/5">
-            <div className={`text-xs ${colors.text} uppercase tracking-wider font-semibold mb-2 flex items-center gap-2`}>
-              <Check className="w-3 h-3" />
-              Mission Success
-            </div>
-            <p className={`text-2xl font-bold ${colors.text}`}>{result}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// Security Perimeter - Hexagonal Shield Grid
-const SecurityPerimeter = () => {
-  const certifications = [
-    { name: 'ISO 27001', desc: 'Information Security' },
-    { name: 'SOC 2', desc: 'Service Organization' },
-    { name: 'GDPR', desc: 'Data Protection' },
-    { name: 'HIPAA', desc: 'Healthcare Compliance' },
-    { name: 'CCPA', desc: 'Consumer Privacy' },
-    { name: 'PCI DSS', desc: 'Payment Security' },
-  ];
-
-  return (
-    <div className="relative">
-      {/* Central shield */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Shield className="w-16 h-16 text-cyan-400/30" />
-        </div>
-        {/* Pulse rings */}
-        <div className="absolute inset-0 rounded-full border border-cyan-500/20 animate-ping-slow" style={{ animationDuration: '3s' }} />
-        <div className="absolute inset-4 rounded-full border border-cyan-500/30 animate-ping-slow" style={{ animationDuration: '3s', animationDelay: '0.5s' }} />
-      </div>
-
-      {/* Hexagonal certification grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {certifications.map((cert, i) => (
+      {/* Floating particles */}
+      <div className="absolute inset-0">
+        {[...Array(20)].map((_, i) => (
           <div
-            key={cert.name}
-            className="group relative overflow-hidden"
-            style={{ animationDelay: `${i * 0.1}s` }}
-          >
-            {/* Hexagonal shape approximation */}
-            <div className="relative rounded-xl bg-gradient-to-br from-[#0c1220] to-[#080c14] border border-cyan-500/10 p-6 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10 clip-hex">
-              {/* Connection line */}
-              <div className="absolute top-1/2 right-0 w-1/2 h-px bg-gradient-to-r from-cyan-500/20 to-transparent group-hover:from-cyan-500/40 transition-colors" />
-              
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:bg-cyan-500/20 transition-colors">
-                  <Shield className="w-5 h-5 text-cyan-400" />
+            key={i}
+            className="absolute w-1 h-1 rounded-full animate-float-gentle"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              backgroundColor: currentIndustry.color,
+              opacity: 0.3 + Math.random() * 0.4,
+              animationDelay: `${i * 0.5}s`,
+              animationDuration: `${15 + Math.random() * 10}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-24">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          {/* Left: Text content */}
+          <div className="text-center lg:text-left">
+            <ScrollReveal>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6">
+                <Globe className="w-4 h-4 text-cyan-400" />
+                <span className="text-sm text-zinc-400">6 Industries, One Platform</span>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={100}>
+              <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                <span className="text-zinc-400">Every Industry.</span>
+                <br />
+                <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  One Voice.
+                </span>
+              </h1>
+            </ScrollReveal>
+
+            <ScrollReveal delay={200}>
+              <p className="text-xl text-zinc-400 mb-8 max-w-xl mx-auto lg:mx-0">
+                Transforming how industries connect with their customers through intelligent voice AI that understands context, speaks naturally, and delivers results.
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal delay={300}>
+              <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
+                <a 
+                  href="#industries" 
+                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300"
+                >
+                  Explore Industries
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+                <a 
+                  href="#calculator" 
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-all duration-300"
+                >
+                  Calculate ROI
+                </a>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Right: Morphing icon visualization */}
+          <div className="relative flex justify-center">
+            <ScrollReveal delay={200}>
+              <div 
+                className="relative w-80 h-80 md:w-96 md:h-96 rounded-full flex items-center justify-center"
+                onMouseEnter={() => setIsAutoPlaying(false)}
+                onMouseLeave={() => setIsAutoPlaying(true)}
+              >
+                {/* Outer rings */}
+                <div className="absolute inset-0 rounded-full border border-dashed border-white/10 animate-spin-slow" style={{ animationDuration: '60s' }} />
+                <div className="absolute inset-4 rounded-full border border-white/5" />
+                <div className="absolute inset-8 rounded-full border border-dashed border-white/10 animate-reverse-spin" style={{ animationDuration: '45s' }} />
+                
+                {/* Inner glow */}
+                <div 
+                  className="absolute inset-16 rounded-full transition-all duration-1000"
+                  style={{
+                    background: `radial-gradient(circle, ${currentIndustry.color}30 0%, ${currentIndustry.color}10 50%, transparent 70%)`
+                  }}
+                />
+                
+                {/* Main icon container */}
+                <div 
+                  className="relative w-32 h-32 rounded-2xl flex items-center justify-center transition-all duration-500"
+                  style={{
+                    background: `linear-gradient(135deg, ${currentIndustry.color}20 0%, ${currentIndustry.color}05 100%)`,
+                    boxShadow: `0 0 60px ${currentIndustry.color}30`,
+                    border: `1px solid ${currentIndustry.color}30`,
+                  }}
+                >
+                  <IconComponent 
+                    className="w-16 h-16 transition-all duration-500" 
+                    style={{ color: currentIndustry.color }}
+                  />
                 </div>
-                <div>
-                  <div className="font-semibold text-white text-sm">{cert.name}</div>
-                  <div className="text-xs text-zinc-500">{cert.desc}</div>
-                </div>
+
+                {/* Floating industry indicators */}
+                {industries.map((industry, i) => {
+                  const angle = (i * 60 - 90) * (Math.PI / 180);
+                  const radius = 160;
+                  const x = Math.cos(angle) * radius;
+                  const y = Math.sin(angle) * radius;
+                  const isActive = i === currentIndex;
+                  const IndustryIcon = industry.icon;
+
+                  return (
+                    <button
+                      key={industry.id}
+                      onClick={() => setCurrentIndex(i)}
+                      className={`absolute w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                        isActive 
+                          ? 'scale-110 shadow-lg' 
+                          : 'opacity-50 hover:opacity-80 hover:scale-105'
+                      }`}
+                      style={{
+                        transform: `translate(${x}px, ${y}px)`,
+                        background: isActive ? `${industry.color}20` : 'rgba(255,255,255,0.05)',
+                        border: `1px solid ${isActive ? industry.color : 'rgba(255,255,255,0.1)'}`,
+                        boxShadow: isActive ? `0 0 20px ${industry.color}40` : 'none',
+                      }}
+                    >
+                      <IndustryIcon className="w-5 h-5" style={{ color: industry.color }} />
+                    </button>
+                  );
+                })}
+              </div>
+            </ScrollReveal>
+
+            {/* Industry name tag */}
+            <div 
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 px-6 py-3 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10 transition-all duration-500"
+            >
+              <div className="text-center">
+                <div className="text-lg font-bold text-white mb-1">{currentIndustry.name}</div>
+                <div className="text-sm text-zinc-400">{currentIndustry.tagline}</div>
               </div>
             </div>
           </div>
-        ))}
+        </div>
       </div>
-
-      {/* Security features */}
-      <div className="mt-8 grid md:grid-cols-2 gap-4">
-        {[
-          { icon: Lock, text: 'End-to-end encryption for all voice communications' },
-          { icon: Globe, text: 'Data residency options for regulatory compliance' },
-          { icon: Shield, text: 'Regular third-party security audits' },
-          { icon: Activity, text: 'Role-based access control and audit logging' },
-        ].map((feature, i) => (
-          <div key={i} className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:bg-cyan-500/20 transition-colors flex-shrink-0">
-              <feature.icon className="w-4 h-4 text-cyan-400" />
-            </div>
-            <span className="text-sm text-zinc-400 group-hover:text-zinc-300 transition-colors">{feature.text}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 };
 
-// Establish Connection CTA - Transmission Interface
-const TransmissionInterface = () => {
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    industry: '',
-    message: '',
-  });
-  const [isTransmitting, setIsTransmitting] = useState(false);
+// =====================================================
+// INDUSTRY DEEP DIVES - TABBED EXPERIENCE
+// =====================================================
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setIsTransmitting(true);
-    setTimeout(() => setIsTransmitting(false), 2000);
+const IndustryDeepDives = () => {
+  const [activeIndustry, setActiveIndustry] = useState(industries[0]);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  const handleIndustryChange = (industry: IndustryData) => {
+    if (industry.id === activeIndustry.id) return;
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setActiveIndustry(industry);
+      setIsTransitioning(false);
+    }, 200);
   };
 
-  return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] via-[#0a0f1a] to-[#080c14] border border-cyan-500/20 p-8 md:p-12">
-      {/* Scan line effect */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute w-full h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent animate-scan-vertical" />
-      </div>
-
-      {/* Status indicators */}
-      <div className="flex items-center gap-4 mb-8">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs text-emerald-400 uppercase tracking-wider font-mono">Connection Secure</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <Signal className="w-4 h-4 text-cyan-400" />
-          <span className="text-xs text-cyan-400 uppercase tracking-wider font-mono">Signal Strong</span>
-        </div>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-8">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-4">
-            <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
-            <span className="text-xs text-cyan-400 uppercase tracking-wider">Incoming Transmission</span>
-          </div>
-
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Don't See Your <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Industry?</span>
-          </h2>
-          <p className="text-zinc-400 leading-relaxed mb-6">
-            AskLena adapts to any sector. Establish a connection and let's discuss how voice AI can transform your specific business needs.
-          </p>
-
-          {/* Connection status */}
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-zinc-500">Encryption</span>
-              <span className="text-emerald-400 font-mono">AES-256</span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-zinc-500">Protocol</span>
-              <span className="text-cyan-400 font-mono">SECURE-TLS</span>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-zinc-500">Latency</span>
-              <span className="text-purple-400 font-mono">&lt;50ms</span>
-            </div>
-          </div>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="text-xs text-zinc-500 uppercase tracking-wider block mb-2 font-mono">&gt; identifier:</label>
-            <input
-              type="text"
-              value={formState.name}
-              onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-              placeholder="Your name"
-              className="w-full px-4 py-3 rounded-lg bg-white/[0.03] border border-white/10 text-white placeholder:text-zinc-600 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/20 transition-all font-mono text-sm"
-            />
-          </div>
-          <div>
-            <label className="text-xs text-zinc-500 uppercase tracking-wider block mb-2 font-mono">&gt; channel:</label>
-            <input
-              type="email"
-              value={formState.email}
-              onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-              placeholder="your@email.com"
-              className="w-full px-4 py-3 rounded-lg bg-white/[0.03] border border-white/10 text-white placeholder:text-zinc-600 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/20 transition-all font-mono text-sm"
-            />
-          </div>
-          <div>
-            <label className="text-xs text-zinc-500 uppercase tracking-wider block mb-2 font-mono">&gt; sector:</label>
-            <select
-              value={formState.industry}
-              onChange={(e) => setFormState({ ...formState, industry: e.target.value })}
-              className="w-full px-4 py-3 rounded-lg bg-white/[0.03] border border-white/10 text-white focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/20 transition-all font-mono text-sm appearance-none"
-            >
-              <option value="" className="bg-[#0c1220]">Select your industry</option>
-              <option value="healthcare" className="bg-[#0c1220]">Healthcare</option>
-              <option value="logistics" className="bg-[#0c1220]">Logistics</option>
-              <option value="ecommerce" className="bg-[#0c1220]">E-commerce</option>
-              <option value="finance" className="bg-[#0c1220]">Financial Services</option>
-              <option value="hr" className="bg-[#0c1220]">Talent & HR</option>
-              <option value="education" className="bg-[#0c1220]">Education</option>
-              <option value="other" className="bg-[#0c1220]">Other</option>
-            </select>
-          </div>
-          <div>
-            <label className="text-xs text-zinc-500 uppercase tracking-wider block mb-2 font-mono">&gt; message:</label>
-            <textarea
-              value={formState.message}
-              onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-              placeholder="Your transmission..."
-              rows={3}
-              className="w-full px-4 py-3 rounded-lg bg-white/[0.03] border border-white/10 text-white placeholder:text-zinc-600 focus:border-cyan-500/50 focus:outline-none focus:ring-1 focus:ring-cyan-500/20 transition-all font-mono text-sm resize-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isTransmitting}
-            className="w-full group relative px-6 py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25 disabled:opacity-50"
-          >
-            <span className="relative z-10 flex items-center justify-center gap-2 font-mono uppercase tracking-wider text-sm">
-              {isTransmitting ? (
-                <>
-                  <Wifi className="w-4 h-4 animate-pulse" />
-                  Transmitting...
-                </>
-              ) : (
-                <>
-                  <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  Send Transmission
-                </>
-              )}
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-};
-
-export default function Industries() {
-  const caseStudies = [
-    {
-      industry: 'Healthcare',
-      companyType: 'Multi-location Clinic Network',
-      challenge: 'Long wait times for appointment scheduling overwhelmed staff during peak hours, leading to missed appointments.',
-      solution: 'Deployed Lena to handle 100% of appointment calls with intelligent scheduling, automatic reminders, and follow-up coordination.',
-      result: '70% Reduction in Scheduling Calls',
-      color: 'pink' as const,
-    },
-    {
-      industry: 'E-commerce',
-      companyType: 'Global Fashion Retailer',
-      challenge: 'High volume of order status inquiries during peak seasons strained the support team and increased response times.',
-      solution: 'Lena integrated with order management to provide instant status updates, process returns, and handle common inquiries.',
-      result: '85% Auto-Resolution Rate',
-      color: 'purple' as const,
-    },
-    {
-      industry: 'Finance',
-      companyType: 'Regional Credit Union',
-      challenge: 'Fraud alert calls required immediate customer verification but long hold times delayed critical responses.',
-      solution: 'Voice AI with secure identity verification processes fraud alerts in under 30 seconds with bank-grade security.',
-      result: '90% Faster Fraud Response',
-      color: 'emerald' as const,
-    },
-  ];
+  const IconComponent = activeIndustry.icon;
 
   return (
-    <div className="min-h-screen bg-[#08090a]">
-      <Navigation />
+    <section id="industries" className="py-24 relative">
+      <div className="max-w-7xl mx-auto px-6">
+        <ScrollReveal>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Deep Dive Into Your Industry
+            </h2>
+            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+              Discover how voice AI transforms specific challenges into competitive advantages
+            </p>
+          </div>
+        </ScrollReveal>
 
-      {/* Hero Section - Global Operations Hub */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Deep space background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(6,182,212,0.08)_0%,_transparent_70%)]" />
-          <div className="absolute top-1/4 right-1/4 w-[800px] h-[800px] rounded-full bg-purple-500/5 blur-[150px] animate-float-slow" />
-          <div className="absolute bottom-1/4 left-1/4 w-[600px] h-[600px] rounded-full bg-cyan-500/5 blur-[120px] animate-float-medium" />
-        </div>
-
-        {/* Star field */}
-        <div className="absolute inset-0 overflow-hidden">
-          {Array.from({ length: 50 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-px h-px bg-white rounded-full animate-twinkle"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                opacity: Math.random() * 0.7 + 0.3,
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
-            {/* Left: Content */}
-            <div className="flex-1 text-center lg:text-left">
-              <ScrollReveal>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8">
-                  <Globe className="w-4 h-4 text-cyan-400 animate-spin-slow" style={{ animationDuration: '10s' }} />
-                  <span className="text-sm text-zinc-300 font-mono">SECTOR COMMAND</span>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={100}>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.05] tracking-tight">
-                  <span className="text-white">Powering</span>
-                  <br />
-                  <span className="text-white">Industries</span>{' '}
-                  <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient-shift">
-                    Worldwide
-                  </span>
-                </h1>
-              </ScrollReveal>
-
-              <ScrollReveal delay={200}>
-                <p className="text-zinc-400 text-lg md:text-xl max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
-                  Tailored voice AI solutions that understand your industry's unique compliance requirements, workflows, and customer expectations.
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal delay={300}>
-                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                  <button className="group relative px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold text-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-[1.02]">
-                    <span className="relative z-10 flex items-center gap-2">
-                      Explore Sectors
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                  </button>
-                  <button className="px-8 py-4 rounded-full border border-white/10 text-white font-semibold text-sm flex items-center gap-2 hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300">
-                    <Phone className="w-4 h-4" />
-                    Schedule Briefing
-                  </button>
-                </div>
-              </ScrollReveal>
-
-              {/* Quick stats */}
-              <ScrollReveal delay={400}>
-                <div className="mt-12 flex flex-wrap justify-center lg:justify-start gap-8">
-                  {[
-                    { value: '6+', label: 'Sectors' },
-                    { value: '40+', label: 'Languages' },
-                    { value: '99.9%', label: 'Uptime' },
-                  ].map((stat) => (
-                    <div key={stat.label} className="text-center lg:text-left">
-                      <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                        {stat.value}
+        <div className="grid lg:grid-cols-[280px_1fr] gap-8">
+          {/* Vertical tabs */}
+          <ScrollReveal delay={100}>
+            <div className="lg:sticky lg:top-24 space-y-2">
+              {industries.map((industry) => {
+                const IndustryIcon = industry.icon;
+                const isActive = industry.id === activeIndustry.id;
+                
+                return (
+                  <button
+                    key={industry.id}
+                    onClick={() => handleIndustryChange(industry)}
+                    className={`w-full flex items-center gap-4 px-5 py-4 rounded-xl transition-all duration-300 text-left ${
+                      isActive
+                        ? 'bg-white/10 border-l-4'
+                        : 'bg-white/5 hover:bg-white/8 border-l-4 border-transparent'
+                    }`}
+                    style={{
+                      borderLeftColor: isActive ? industry.color : 'transparent',
+                    }}
+                  >
+                    <div 
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all ${
+                        isActive ? 'scale-110' : ''
+                      }`}
+                      style={{
+                        background: `${industry.color}20`,
+                      }}
+                    >
+                      <IndustryIcon className="w-5 h-5" style={{ color: industry.color }} />
+                    </div>
+                    <div>
+                      <div className={`font-semibold ${isActive ? 'text-white' : 'text-zinc-400'}`}>
+                        {industry.name}
                       </div>
-                      <div className="text-xs text-zinc-500 uppercase tracking-wider">{stat.label}</div>
+                      {isActive && (
+                        <div className="text-xs text-zinc-500 mt-0.5">{industry.tagline}</div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </ScrollReveal>
+
+          {/* Content area */}
+          <div 
+            className={`transition-all duration-200 ${
+              isTransitioning ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
+            }`}
+          >
+            {/* Industry hero */}
+            <div 
+              className="rounded-2xl p-8 md:p-12 mb-8 relative overflow-hidden"
+              style={{
+                background: `linear-gradient(135deg, ${activeIndustry.color}10 0%, transparent 50%)`,
+                border: `1px solid ${activeIndustry.color}20`,
+              }}
+            >
+              {/* Background pattern */}
+              <div className="absolute inset-0 opacity-30">
+                <svg className="w-full h-full">
+                  <defs>
+                    <pattern id={`grid-${activeIndustry.id}`} width="40" height="40" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r="1" fill={activeIndustry.color} opacity="0.3" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill={`url(#grid-${activeIndustry.id})`} />
+                </svg>
+              </div>
+
+              <div className="relative z-10">
+                <div className="flex items-center gap-4 mb-6">
+                  <div 
+                    className="w-16 h-16 rounded-xl flex items-center justify-center"
+                    style={{ 
+                      background: `${activeIndustry.color}20`,
+                      boxShadow: `0 0 30px ${activeIndustry.color}30`,
+                    }}
+                  >
+                    <IconComponent className="w-8 h-8" style={{ color: activeIndustry.color }} />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-bold text-white">{activeIndustry.name}</h3>
+                    <p className="text-zinc-400">{activeIndustry.tagline}</p>
+                  </div>
+                </div>
+
+                {/* Metrics row */}
+                <div className="grid md:grid-cols-3 gap-6 mt-8">
+                  {activeIndustry.metrics.map((metric, i) => (
+                    <div 
+                      key={i}
+                      className="bg-black/20 rounded-xl p-5 backdrop-blur-sm border border-white/5"
+                    >
+                      <div 
+                        className="text-4xl font-bold mb-1"
+                        style={{ color: activeIndustry.color }}
+                      >
+                        {metric.value}
+                      </div>
+                      <div className="text-white font-medium">{metric.label}</div>
+                      <div className="text-xs text-zinc-500 mt-1">{metric.description}</div>
                     </div>
                   ))}
                 </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Right: Globe Visualization */}
-            <ScrollReveal delay={400} className="flex-shrink-0">
-              <GlobalOperationsHub />
-            </ScrollReveal>
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-          <span className="text-xs text-zinc-500 uppercase tracking-wider">Scroll to explore</span>
-          <div className="w-px h-8 bg-gradient-to-b from-cyan-500 to-transparent" />
-        </div>
-      </section>
-
-      {/* Sector Stations - Industry Showcase */}
-      <section className="py-24 relative">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#08090a] via-[#0a0d12] to-[#08090a]" />
-
-        <div className="relative max-w-7xl mx-auto px-6">
-          <ScrollReveal className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] mb-6">
-              <Sparkles className="w-4 h-4 text-purple-400" />
-              <span className="text-sm text-zinc-300">Industry Solutions</span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Sector Stations</h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto text-lg">
-              Each industry has unique needs. Enter a station to discover tailored voice AI solutions.
-            </p>
-          </ScrollReveal>
-
-          {/* Honeycomb-style grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <ScrollReveal delay={0}>
-              <HealthcareStation />
-            </ScrollReveal>
-            <ScrollReveal delay={100}>
-              <LogisticsStation />
-            </ScrollReveal>
-            <ScrollReveal delay={200}>
-              <EcommerceStation />
-            </ScrollReveal>
-            <ScrollReveal delay={300}>
-              <FinanceStation />
-            </ScrollReveal>
-            <ScrollReveal delay={400}>
-              <HRStation />
-            </ScrollReveal>
-            <ScrollReveal delay={500}>
-              <EducationStation />
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission Reports - Case Studies */}
-      <section className="py-24 relative overflow-hidden">
-        {/* Background pattern */}
-        <div className="absolute inset-0 opacity-[0.02]">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255,255,255,0.03) 50px, rgba(255,255,255,0.03) 51px)`,
-          }} />
-        </div>
-
-        <div className="relative max-w-6xl mx-auto px-6">
-          <ScrollReveal className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08] mb-6">
-              <Radio className="w-4 h-4 text-cyan-400" />
-              <span className="text-sm text-zinc-300 font-mono">DECLASSIFIED</span>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Mission Reports</h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto text-lg">
-              Real results from real deployments. See how organizations achieved their objectives.
-            </p>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {caseStudies.map((study, index) => (
-              <ScrollReveal key={study.industry} delay={index * 100}>
-                <MissionReportCard {...study} />
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Security Perimeter - Compliance */}
-      <section className="py-24 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#08090a] via-[#0a0f14] to-[#08090a]" />
-
-        <div className="relative max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <ScrollReveal>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-6">
-                <Shield className="w-4 h-4 text-cyan-400" />
-                <span className="text-sm text-cyan-400 font-mono uppercase tracking-wider">Security Perimeter</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Enterprise-Grade Protection</h2>
-              <p className="text-zinc-400 text-lg leading-relaxed mb-8">
-                AskLena meets the strictest industry compliance standards. Our security-first architecture ensures peace of mind for regulated industries.
-              </p>
+            </div>
 
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-                <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                  <Check className="w-6 h-6 text-emerald-400" />
+            {/* Challenge & Solution */}
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center">
+                    <Target className="w-5 h-5 text-red-400" />
+                  </div>
+                  <h4 className="text-lg font-semibold text-white">The Challenge</h4>
+                </div>
+                <p className="text-zinc-400 leading-relaxed">{activeIndustry.challenge}</p>
+              </div>
+              
+              <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+                <div className="flex items-center gap-3 mb-4">
+                  <div 
+                    className="w-10 h-10 rounded-lg flex items-center justify-center"
+                    style={{ background: `${activeIndustry.color}15` }}
+                  >
+                    <Sparkles className="w-5 h-5" style={{ color: activeIndustry.color }} />
+                  </div>
+                  <h4 className="text-lg font-semibold text-white">The Solution</h4>
+                </div>
+                <p className="text-zinc-400 leading-relaxed">{activeIndustry.solution}</p>
+              </div>
+            </div>
+
+            {/* Live conversation example */}
+            <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800 mb-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div 
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{ background: `${activeIndustry.color}15` }}
+                >
+                  <MessageCircle className="w-5 h-5" style={{ color: activeIndustry.color }} />
                 </div>
                 <div>
-                  <div className="font-semibold text-white">Security Score: A+</div>
-                  <div className="text-sm text-zinc-500">All systems operational • Last audit: 24h ago</div>
+                  <h4 className="text-lg font-semibold text-white">Live Example</h4>
+                  <p className="text-xs text-zinc-500">See how Lena handles real conversations</p>
                 </div>
               </div>
-            </ScrollReveal>
 
-            <ScrollReveal delay={150}>
-              <SecurityPerimeter />
-            </ScrollReveal>
+              <div className="space-y-4">
+                {activeIndustry.conversation.map((msg, i) => (
+                  <div 
+                    key={i}
+                    className={`flex ${msg.role === 'ai' ? 'justify-start' : 'justify-end'}`}
+                  >
+                    <div 
+                      className={`max-w-[80%] px-4 py-3 rounded-2xl ${
+                        msg.role === 'ai'
+                          ? 'bg-white/5 rounded-bl-md'
+                          : 'rounded-br-md'
+                      }`}
+                      style={{
+                        background: msg.role === 'user' ? `${activeIndustry.color}20` : undefined,
+                      }}
+                    >
+                      <div className="text-xs font-medium mb-1" style={{ color: msg.role === 'ai' ? activeIndustry.color : 'white' }}>
+                        {msg.role === 'ai' ? 'Lena' : 'Customer'}
+                      </div>
+                      <p className="text-zinc-300">{msg.message}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Use cases & Integrations */}
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+                <h4 className="text-lg font-semibold text-white mb-4">Key Use Cases</h4>
+                <div className="flex flex-wrap gap-2">
+                  {activeIndustry.useCases.map((uc) => (
+                    <span 
+                      key={uc}
+                      className="px-3 py-1.5 rounded-lg text-sm font-medium"
+                      style={{
+                        background: `${activeIndustry.color}15`,
+                        color: activeIndustry.color,
+                        border: `1px solid ${activeIndustry.color}30`,
+                      }}
+                    >
+                      {uc}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
+                <h4 className="text-lg font-semibold text-white mb-4">Integrations</h4>
+                <div className="flex gap-3">
+                  {activeIndustry.integrations.map((int) => {
+                    const IntIcon = int.icon;
+                    return (
+                      <div 
+                        key={int.name}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10"
+                      >
+                        <IntIcon className="w-4 h-4 text-zinc-400" />
+                        <span className="text-sm text-zinc-300">{int.name}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Customer spotlight */}
+            <div 
+              className="rounded-xl p-6 relative overflow-hidden"
+              style={{
+                background: `linear-gradient(135deg, ${activeIndustry.color}08 0%, transparent 100%)`,
+                border: `1px solid ${activeIndustry.color}20`,
+              }}
+            >
+              <div className="flex items-start gap-4">
+                <div 
+                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{ background: `${activeIndustry.color}20` }}
+                >
+                  <Building2 className="w-6 h-6" style={{ color: activeIndustry.color }} />
+                </div>
+                <div>
+                  <p className="text-lg text-zinc-200 italic mb-3">"{activeIndustry.spotlight.quote}"</p>
+                  <div>
+                    <div className="text-white font-semibold">{activeIndustry.spotlight.company}</div>
+                    <div className="text-sm text-zinc-500">{activeIndustry.spotlight.role}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+};
 
-      {/* Establish Connection - CTA */}
-      <section className="py-24 relative">
-        <div className="max-w-4xl mx-auto px-6">
-          <ScrollReveal>
-            <TransmissionInterface />
-          </ScrollReveal>
+// =====================================================
+// CROSS-INDUSTRY INSIGHTS
+// =====================================================
+
+const CrossIndustryInsights = () => {
+  const [hoveredBenefit, setHoveredBenefit] = useState<string | null>(null);
+
+  const universalBenefits = [
+    { 
+      id: 'availability', 
+      label: '24/7 Availability', 
+      icon: Clock,
+      stats: {
+        healthcare: '40% after-hours calls handled',
+        logistics: 'Peak season coverage maintained',
+        ecommerce: '35% sales from off-hours',
+        finance: 'Fraud alerts any time',
+        hr: 'Global candidate screening',
+        education: 'International student support',
+      }
+    },
+    { 
+      id: 'cost', 
+      label: 'Cost Reduction', 
+      icon: TrendingUp,
+      stats: {
+        healthcare: '50% lower cost-per-call',
+        logistics: '60% reduction in support costs',
+        ecommerce: '40% customer service savings',
+        finance: '45% operational savings',
+        hr: '75% screening cost reduction',
+        education: '55% admin cost savings',
+      }
+    },
+    { 
+      id: 'satisfaction', 
+      label: 'Customer Satisfaction', 
+      icon: Heart,
+      stats: {
+        healthcare: '95% patient satisfaction',
+        logistics: '4.6/5 delivery experience',
+        ecommerce: '4.7/5 CSAT score',
+        finance: '92% trust rating',
+        hr: '88% candidate experience',
+        education: '90% student satisfaction',
+      }
+    },
+  ];
+
+  return (
+    <section className="py-24 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent" />
+      
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <ScrollReveal>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Universal Benefits
+            </h2>
+            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+              Some advantages transcend industry boundaries. Hover to see industry-specific impact.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {/* Network visualization */}
+        <div className="relative">
+          {/* Center hub */}
+          <div className="flex justify-center mb-16">
+            <ScrollReveal delay={100}>
+              <div className="relative">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center border border-white/10">
+                  <Globe className="w-12 h-12 text-cyan-400" />
+                </div>
+                <div className="absolute inset-0 rounded-full border border-cyan-500/30 animate-ping-slow" />
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Benefit cards */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {universalBenefits.map((benefit, i) => {
+              const BenefitIcon = benefit.icon;
+              const isHovered = hoveredBenefit === benefit.id;
+              
+              return (
+                <ScrollReveal key={benefit.id} delay={i * 100}>
+                  <div
+                    className={`relative rounded-2xl p-6 transition-all duration-300 cursor-pointer ${
+                      isHovered ? 'bg-white/10 scale-105' : 'bg-white/5 hover:bg-white/8'
+                    }`}
+                    style={{
+                      border: `1px solid ${isHovered ? 'rgba(6,182,212,0.3)' : 'rgba(255,255,255,0.1)'}`,
+                    }}
+                    onMouseEnter={() => setHoveredBenefit(benefit.id)}
+                    onMouseLeave={() => setHoveredBenefit(null)}
+                  >
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
+                        <BenefitIcon className="w-6 h-6 text-cyan-400" />
+                      </div>
+                      <h3 className="text-xl font-bold text-white">{benefit.label}</h3>
+                    </div>
+
+                    {/* Industry stats on hover */}
+                    <div className={`space-y-2 transition-all duration-300 ${isHovered ? 'opacity-100' : 'opacity-70'}`}>
+                      {industries.slice(0, 3).map((industry) => {
+                        const stat = benefit.stats[industry.id as keyof typeof benefit.stats];
+                        return (
+                          <div key={industry.id} className="flex items-center gap-2 text-sm">
+                            <div 
+                              className="w-2 h-2 rounded-full"
+                              style={{ background: industry.color }}
+                            />
+                            <span className="text-zinc-400">{industry.name}:</span>
+                            <span className="text-zinc-200">{stat}</span>
+                          </div>
+                        );
+                      })}
+                      {isHovered && industries.slice(3).map((industry) => {
+                        const stat = benefit.stats[industry.id as keyof typeof benefit.stats];
+                        return (
+                          <div key={industry.id} className="flex items-center gap-2 text-sm animate-fade-in">
+                            <div 
+                              className="w-2 h-2 rounded-full"
+                              style={{ background: industry.color }}
+                            />
+                            <span className="text-zinc-400">{industry.name}:</span>
+                            <span className="text-zinc-200">{stat}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Connection line to center */}
+                    <div 
+                      className={`absolute -top-8 left-1/2 w-px h-8 bg-gradient-to-b from-transparent via-cyan-500/30 to-cyan-500/50 transition-opacity ${
+                        isHovered ? 'opacity-100' : 'opacity-30'
+                      }`}
+                    />
+                  </div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+};
 
+// =====================================================
+// COMPLIANCE MATRIX
+// =====================================================
+
+const ComplianceMatrix = () => {
+  const [hoveredCert, setHoveredCert] = useState<string | null>(null);
+
+  const certifications = [
+    { id: 'iso27001', name: 'ISO 27001', description: 'International security management standard', color: '#06b6d4' },
+    { id: 'soc2', name: 'SOC 2', description: 'Service organization security controls', color: '#8b5cf6' },
+    { id: 'gdpr', name: 'GDPR', description: 'European data protection regulation', color: '#ec4899' },
+    { id: 'hipaa', name: 'HIPAA', description: 'US healthcare data protection', color: '#10b981' },
+    { id: 'ccpa', name: 'CCPA', description: 'California consumer privacy act', color: '#f59e0b' },
+    { id: 'pcidss', name: 'PCI DSS', description: 'Payment card industry data security', color: '#6366f1' },
+  ];
+
+  const industryCompliance: Record<string, string[]> = {
+    healthcare: ['iso27001', 'soc2', 'gdpr', 'hipaa'],
+    logistics: ['iso27001', 'soc2', 'gdpr'],
+    ecommerce: ['iso27001', 'soc2', 'gdpr', 'ccpa', 'pcidss'],
+    finance: ['iso27001', 'soc2', 'gdpr', 'ccpa', 'pcidss'],
+    hr: ['iso27001', 'soc2', 'gdpr', 'ccpa'],
+    education: ['iso27001', 'soc2', 'gdpr'],
+  };
+
+  return (
+    <section className="py-24 relative">
+      <div className="max-w-6xl mx-auto px-6">
+        <ScrollReveal>
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-4">
+              <Shield className="w-4 h-4 text-emerald-400" />
+              <span className="text-sm text-emerald-400">Enterprise-Grade Compliance</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Compliance Matrix
+            </h2>
+            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+              We maintain the certifications your industry requires. Hover over a certification to learn more.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {/* Matrix table */}
+        <ScrollReveal delay={100}>
+          <div className="rounded-2xl bg-zinc-900/50 border border-zinc-800 overflow-hidden">
+            {/* Header */}
+            <div className="grid grid-cols-[200px_repeat(6,1fr)] bg-zinc-900/80 border-b border-zinc-800">
+              <div className="p-4 font-semibold text-white">Industry</div>
+              {certifications.map((cert) => (
+                <div 
+                  key={cert.id}
+                  className="p-4 text-center relative cursor-pointer group"
+                  onMouseEnter={() => setHoveredCert(cert.id)}
+                  onMouseLeave={() => setHoveredCert(null)}
+                >
+                  <div 
+                    className="text-sm font-semibold transition-colors"
+                    style={{ color: hoveredCert === cert.id ? cert.color : '#a1a1aa' }}
+                  >
+                    {cert.name}
+                  </div>
+                  
+                  {/* Tooltip */}
+                  {hoveredCert === cert.id && (
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-2 bg-zinc-800 rounded-lg border border-zinc-700 text-xs text-zinc-300 whitespace-nowrap z-10 animate-fade-in">
+                      {cert.description}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Rows */}
+            {industries.map((industry) => {
+              const IndustryIcon = industry.icon;
+              const compliance = industryCompliance[industry.id];
+              
+              return (
+                <div 
+                  key={industry.id}
+                  className="grid grid-cols-[200px_repeat(6,1fr)] border-b border-zinc-800/50 last:border-0 hover:bg-white/5 transition-colors"
+                >
+                  <div className="p-4 flex items-center gap-3">
+                    <div 
+                      className="w-8 h-8 rounded-lg flex items-center justify-center"
+                      style={{ background: `${industry.color}20` }}
+                    >
+                      <IndustryIcon className="w-4 h-4" style={{ color: industry.color }} />
+                    </div>
+                    <span className="font-medium text-white">{industry.name}</span>
+                  </div>
+                  
+                  {certifications.map((cert) => {
+                    const hasCompliance = compliance.includes(cert.id);
+                    return (
+                      <div key={cert.id} className="p-4 flex items-center justify-center">
+                        {hasCompliance ? (
+                          <div 
+                            className="w-6 h-6 rounded-full flex items-center justify-center"
+                            style={{ background: `${cert.color}20` }}
+                          >
+                            <Check className="w-4 h-4" style={{ color: cert.color }} />
+                          </div>
+                        ) : (
+                          <div className="w-6 h-6 rounded-full bg-zinc-800/50 flex items-center justify-center">
+                            <div className="w-2 h-0.5 bg-zinc-600 rounded" />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        </ScrollReveal>
+
+        {/* All certifications note */}
+        <ScrollReveal delay={200}>
+          <div className="mt-6 text-center text-zinc-500 text-sm">
+            All certifications are maintained and audited annually. SOC 2 Type II reports available upon request.
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
+
+// =====================================================
+// INDUSTRY ROI CALCULATOR
+// =====================================================
+
+const IndustryCalculator = () => {
+  const [selectedIndustry, setSelectedIndustry] = useState(industries[0]);
+  const [metrics, setMetrics] = useState({
+    volume: 1000,
+    currentCost: 15,
+    avgDuration: 5,
+  });
+
+  // Industry-specific multipliers and labels
+  const industryLabels: Record<string, { volumeLabel: string; volumeUnit: string; benchmark: string }> = {
+    healthcare: { volumeLabel: 'Monthly patient calls', volumeUnit: 'calls', benchmark: 'Top 20% of clinics handle 2000+ calls' },
+    logistics: { volumeLabel: 'Daily tracking inquiries', volumeUnit: 'inquiries', benchmark: 'Peak season averages 3x normal volume' },
+    ecommerce: { volumeLabel: 'Monthly support tickets', volumeUnit: 'tickets', benchmark: 'Best-in-class handle 5000+ monthly' },
+    finance: { volumeLabel: 'Monthly customer calls', volumeUnit: 'calls', benchmark: 'Leading banks automate 70%+ of calls' },
+    hr: { volumeLabel: 'Monthly candidate screens', volumeUnit: 'screens', benchmark: 'High-growth companies screen 500+' },
+    education: { volumeLabel: 'Enrollment inquiries/month', volumeUnit: 'inquiries', benchmark: 'Peak enrollment sees 4x volume' },
+  };
+
+  const labels = industryLabels[selectedIndustry.id];
+  
+  // Calculate savings
+  const currentMonthlyCost = metrics.volume * (metrics.avgDuration / 60) * metrics.currentCost;
+  const aiMonthlyCost = metrics.volume * 0.50 * metrics.avgDuration; // $0.50 per minute
+  const monthlySavings = currentMonthlyCost - aiMonthlyCost;
+  const savingsPercent = ((monthlySavings / currentMonthlyCost) * 100).toFixed(0);
+  const yearlySavings = monthlySavings * 12;
+
+  return (
+    <section id="calculator" className="py-24 relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent" />
+      
+      <div className="max-w-5xl mx-auto px-6 relative z-10">
+        <ScrollReveal>
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-4">
+              <PieChart className="w-4 h-4 text-cyan-400" />
+              <span className="text-sm text-cyan-400">ROI Calculator</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Calculate Your Savings
+            </h2>
+            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+              See industry-specific ROI projections based on your actual metrics
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal delay={100}>
+          <div className="rounded-2xl bg-zinc-900/50 border border-zinc-800 p-8">
+            {/* Industry selector */}
+            <div className="mb-8">
+              <label className="block text-sm font-medium text-zinc-400 mb-3">Select your industry</label>
+              <div className="flex flex-wrap gap-2">
+                {industries.map((industry) => {
+                  const IndustryIcon = industry.icon;
+                  const isSelected = industry.id === selectedIndustry.id;
+                  
+                  return (
+                    <button
+                      key={industry.id}
+                      onClick={() => setSelectedIndustry(industry)}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all ${
+                        isSelected
+                          ? 'bg-white/10'
+                          : 'bg-white/5 hover:bg-white/8'
+                      }`}
+                      style={{
+                        border: `1px solid ${isSelected ? industry.color : 'rgba(255,255,255,0.1)'}`,
+                      }}
+                    >
+                      <IndustryIcon className="w-4 h-4" style={{ color: industry.color }} />
+                      <span className={isSelected ? 'text-white' : 'text-zinc-400'}>{industry.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Inputs */}
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-2">{labels.volumeLabel}</label>
+                <input
+                  type="number"
+                  value={metrics.volume}
+                  onChange={(e) => setMetrics({ ...metrics, volume: Number(e.target.value) })}
+                  className="w-full px-4 py-3 rounded-lg bg-zinc-800 border border-zinc-700 text-white focus:border-cyan-500 focus:outline-none transition-colors"
+                />
+                <p className="text-xs text-zinc-500 mt-2">{labels.benchmark}</p>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-2">Current cost per agent hour ($)</label>
+                <input
+                  type="number"
+                  value={metrics.currentCost}
+                  onChange={(e) => setMetrics({ ...metrics, currentCost: Number(e.target.value) })}
+                  className="w-full px-4 py-3 rounded-lg bg-zinc-800 border border-zinc-700 text-white focus:border-cyan-500 focus:outline-none transition-colors"
+                />
+                <p className="text-xs text-zinc-500 mt-2">Include benefits & overhead</p>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-2">Average interaction (minutes)</label>
+                <input
+                  type="number"
+                  value={metrics.avgDuration}
+                  onChange={(e) => setMetrics({ ...metrics, avgDuration: Number(e.target.value) })}
+                  className="w-full px-4 py-3 rounded-lg bg-zinc-800 border border-zinc-700 text-white focus:border-cyan-500 focus:outline-none transition-colors"
+                />
+                <p className="text-xs text-zinc-500 mt-2">Time spent per {labels.volumeUnit.slice(0, -1)}</p>
+              </div>
+            </div>
+
+            {/* Results */}
+            <div 
+              className="rounded-xl p-6 mb-6"
+              style={{
+                background: `linear-gradient(135deg, ${selectedIndustry.color}10 0%, transparent 100%)`,
+                border: `1px solid ${selectedIndustry.color}30`,
+              }}
+            >
+              <div className="grid md:grid-cols-4 gap-6">
+                <div>
+                  <div className="text-sm text-zinc-400 mb-1">Current Monthly Cost</div>
+                  <div className="text-2xl font-bold text-zinc-300">
+                    ${currentMonthlyCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-sm text-zinc-400 mb-1">With Lena</div>
+                  <div className="text-2xl font-bold" style={{ color: selectedIndustry.color }}>
+                    ${aiMonthlyCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-sm text-zinc-400 mb-1">Monthly Savings</div>
+                  <div className="text-2xl font-bold text-emerald-400">
+                    ${monthlySavings.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                    <span className="text-sm ml-1">({savingsPercent}%)</span>
+                  </div>
+                </div>
+                <div>
+                  <div className="text-sm text-zinc-400 mb-1">Annual Savings</div>
+                  <div className="text-3xl font-bold text-white">
+                    ${yearlySavings.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Comparison bar */}
+            <div className="space-y-4">
+              <div>
+                <div className="flex justify-between text-sm mb-2">
+                  <span className="text-zinc-400">Human Team Cost</span>
+                  <span className="text-zinc-300">${currentMonthlyCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo</span>
+                </div>
+                <div className="h-4 rounded-full bg-zinc-800 overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full" style={{ width: '100%' }} />
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-sm mb-2">
+                  <span className="text-zinc-400">Lena AI Cost</span>
+                  <span className="text-zinc-300">${aiMonthlyCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo</span>
+                </div>
+                <div className="h-4 rounded-full bg-zinc-800 overflow-hidden">
+                  <div 
+                    className="h-full rounded-full transition-all duration-500" 
+                    style={{ 
+                      width: `${(aiMonthlyCost / currentMonthlyCost) * 100}%`,
+                      background: `linear-gradient(90deg, ${selectedIndustry.color}, ${selectedIndustry.color}80)`,
+                    }} 
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
+
+// =====================================================
+// FIND YOUR FIT - QUIZ CTA
+// =====================================================
+
+const FindYourFitCTA = () => {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<{ industry?: string; challenge?: string; size?: string }>({});
+  const [showResult, setShowResult] = useState(false);
+
+  const questions = [
+    {
+      question: "What industry are you in?",
+      options: industries.map(i => ({ value: i.id, label: i.name, icon: i.icon, color: i.color })),
+    },
+    {
+      question: "What's your biggest communication challenge?",
+      options: [
+        { value: 'volume', label: 'High call volume', icon: Phone, color: '#06b6d4' },
+        { value: 'hours', label: 'After-hours support', icon: Clock, color: '#8b5cf6' },
+        { value: 'cost', label: 'Support costs', icon: DollarSign, color: '#ec4899' },
+        { value: 'quality', label: 'Inconsistent quality', icon: Target, color: '#10b981' },
+      ],
+    },
+    {
+      question: "What's your team size?",
+      options: [
+        { value: 'small', label: '1-10 agents', icon: Users, color: '#06b6d4' },
+        { value: 'medium', label: '11-50 agents', icon: Users, color: '#8b5cf6' },
+        { value: 'large', label: '51-200 agents', icon: Building2, color: '#ec4899' },
+        { value: 'enterprise', label: '200+ agents', icon: Globe, color: '#10b981' },
+      ],
+    },
+  ];
+
+  const handleAnswer = (value: string) => {
+    const keys = ['industry', 'challenge', 'size'] as const;
+    setAnswers({ ...answers, [keys[step]]: value });
+    
+    if (step < questions.length - 1) {
+      setStep(step + 1);
+    } else {
+      setShowResult(true);
+    }
+  };
+
+  const getResult = () => {
+    const industry = industries.find(i => i.id === answers.industry) || industries[0];
+    const sizeMultiplier = answers.size === 'enterprise' ? 500000 : answers.size === 'large' ? 150000 : answers.size === 'medium' ? 50000 : 15000;
+    
+    return {
+      industry,
+      savings: sizeMultiplier,
+      percentile: answers.size === 'enterprise' ? 'top 5%' : answers.size === 'large' ? 'top 15%' : 'top 30%',
+    };
+  };
+
+  const result = getResult();
+
+  return (
+    <section className="py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-cyan-500/10" />
+      
+      <div className="max-w-3xl mx-auto px-6 relative z-10">
+        <ScrollReveal>
+          {!showResult ? (
+            <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-8 md:p-12 backdrop-blur-sm">
+              {/* Progress */}
+              <div className="flex items-center gap-2 mb-8">
+                {questions.map((_, i) => (
+                  <div 
+                    key={i}
+                    className={`h-1.5 flex-1 rounded-full transition-all ${
+                      i <= step ? 'bg-gradient-to-r from-cyan-500 to-purple-500' : 'bg-zinc-700'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 mb-4">
+                  <HelpCircle className="w-4 h-4 text-purple-400" />
+                  <span className="text-sm text-purple-400">Step {step + 1} of {questions.length}</span>
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold text-white">
+                  {questions[step].question}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                {questions[step].options.map((option) => {
+                  const OptionIcon = option.icon;
+                  return (
+                    <button
+                      key={option.value}
+                      onClick={() => handleAnswer(option.value)}
+                      className="flex flex-col items-center gap-3 p-6 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group"
+                    >
+                      <div 
+                        className="w-12 h-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
+                        style={{ background: `${option.color}20` }}
+                      >
+                        <OptionIcon className="w-6 h-6" style={{ color: option.color }} />
+                      </div>
+                      <span className="font-medium text-white">{option.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-8 md:p-12 backdrop-blur-sm text-center">
+              <div className="mb-8">
+                <div 
+                  className="w-20 h-20 rounded-full mx-auto flex items-center justify-center mb-6"
+                  style={{ background: `${result.industry.color}20`, boxShadow: `0 0 40px ${result.industry.color}30` }}
+                >
+                  <Sparkles className="w-10 h-10" style={{ color: result.industry.color }} />
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                  Your Personalized Insight
+                </h2>
+                <p className="text-xl text-zinc-400">
+                  Based on {result.industry.name} companies like yours
+                </p>
+              </div>
+
+              <div 
+                className="rounded-xl p-6 mb-8"
+                style={{
+                  background: `linear-gradient(135deg, ${result.industry.color}10 0%, transparent 100%)`,
+                  border: `1px solid ${result.industry.color}30`,
+                }}
+              >
+                <div className="text-4xl font-bold text-white mb-2">
+                  ${result.savings.toLocaleString()}+
+                </div>
+                <div className="text-zinc-400">Estimated annual savings</div>
+                <div className="mt-4 text-sm" style={{ color: result.industry.color }}>
+                  You'd be in the {result.percentile} of {result.industry.name} companies using voice AI
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a 
+                  href="#" 
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/25 transition-all"
+                >
+                  Get Your Custom Quote
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={() => { setStep(0); setAnswers({}); setShowResult(false); }}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-all"
+                >
+                  Start Over
+                </button>
+              </div>
+            </div>
+          )}
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
+
+// =====================================================
+// MAIN PAGE COMPONENT
+// =====================================================
+
+export default function Industries() {
+  return (
+    <div className="min-h-screen bg-[#08090a] text-white">
+      <Navigation />
+      
+      <HeroMorphingVisualization />
+      <IndustryDeepDives />
+      <CrossIndustryInsights />
+      <ComplianceMatrix />
+      <IndustryCalculator />
+      <FindYourFitCTA />
+      
       <Footer />
 
       {/* Custom animations */}
       <style>{`
-        @keyframes dash-flow {
-          to {
-            stroke-dashoffset: -20;
-          }
+        @keyframes float-gentle {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(10px, -10px); }
         }
-        .animate-dash-flow {
-          animation: dash-flow 2s linear infinite;
+        .animate-float-gentle {
+          animation: float-gentle 6s ease-in-out infinite;
         }
-        .animate-dash-flow-reverse {
-          animation: dash-flow 2s linear infinite reverse;
+        @keyframes spin-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
-        @keyframes heartbeat-line {
-          0%, 100% { stroke-dashoffset: 0; }
-          50% { stroke-dashoffset: 20; }
+        .animate-spin-slow {
+          animation: spin-slow 60s linear infinite;
         }
-        .animate-heartbeat-line {
-          stroke-dasharray: 200;
-          animation: heartbeat-line 1.5s ease-in-out infinite;
+        .animate-reverse-spin {
+          animation: spin-slow 45s linear infinite reverse;
         }
-        @keyframes draw-route {
-          from { stroke-dashoffset: 200; }
-          to { stroke-dashoffset: 0; }
+        @keyframes ping-slow {
+          0% { transform: scale(1); opacity: 0.5; }
+          75%, 100% { transform: scale(1.5); opacity: 0; }
         }
-        .animate-draw-route {
-          animation: draw-route 3s ease-in-out infinite;
+        .animate-ping-slow {
+          animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
         }
-        @keyframes flow-right {
-          from { transform: translateX(-100%); opacity: 0; }
-          50% { opacity: 1; }
-          to { transform: translateX(200%); opacity: 0; }
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(4px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-        .animate-flow-right {
-          animation: flow-right 4s ease-in-out infinite;
-        }
-        @keyframes draw-chart {
-          from { stroke-dashoffset: 300; }
-          to { stroke-dashoffset: 0; }
-        }
-        .animate-draw-chart {
-          stroke-dasharray: 300;
-          animation: draw-chart 2s ease-out forwards;
-        }
-        @keyframes fill-chart {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        .animate-fill-chart {
-          animation: fill-chart 2s ease-out 1s forwards;
-          opacity: 0;
-        }
-        @keyframes draw-circle {
-          from { stroke-dasharray: 0, 100; }
-          to { stroke-dasharray: 85, 100; }
-        }
-        .animate-draw-circle {
-          animation: draw-circle 1.5s ease-out forwards;
-        }
-        @keyframes scan-vertical {
-          from { transform: translateY(-100%); }
-          to { transform: translateY(100vh); }
-        }
-        .animate-scan-vertical {
-          animation: scan-vertical 3s ease-in-out infinite;
-        }
-        @keyframes twinkle {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 1; }
-        }
-        .animate-twinkle {
-          animation: twinkle 2s ease-in-out infinite;
-        }
-        @keyframes gradient-shift {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        .animate-gradient-shift {
-          background-size: 200% 200%;
-          animation: gradient-shift 3s ease infinite;
-        }
-        .clip-hex {
-          clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+        .animate-fade-in {
+          animation: fade-in 0.3s ease-out forwards;
         }
       `}</style>
     </div>
