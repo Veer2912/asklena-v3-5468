@@ -1775,3 +1775,345 @@ select:focus-visible {
     animation: none !important;
   }
 }
+
+/* =====================================================
+   USE CASES PAGE - SOLUTION SHOWCASE ANIMATIONS
+   ===================================================== */
+
+/* Portal emerge animations - icons floating out from center */
+@keyframes float-emerge-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  25% {
+    transform: translate(-10px, -15px) scale(1.05);
+  }
+  50% {
+    transform: translate(5px, -20px) scale(1.1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-5px, -10px) scale(1.05);
+  }
+}
+
+@keyframes float-emerge-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  25% {
+    transform: translate(15px, -10px) scale(1.05);
+  }
+  50% {
+    transform: translate(10px, -25px) scale(1.1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(5px, -15px) scale(1.05);
+  }
+}
+
+@keyframes float-emerge-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  25% {
+    transform: translate(10px, 10px) scale(1.05);
+  }
+  50% {
+    transform: translate(-5px, 20px) scale(1.1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(8px, 12px) scale(1.05);
+  }
+}
+
+@keyframes float-emerge-4 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  25% {
+    transform: translate(-12px, 8px) scale(1.05);
+  }
+  50% {
+    transform: translate(-18px, 15px) scale(1.1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-8px, 10px) scale(1.05);
+  }
+}
+
+.animate-float-emerge-1 {
+  animation: float-emerge-1 6s ease-in-out infinite;
+}
+
+.animate-float-emerge-2 {
+  animation: float-emerge-2 7s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animate-float-emerge-3 {
+  animation: float-emerge-3 5.5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-float-emerge-4 {
+  animation: float-emerge-4 6.5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Particle inward animation - flowing to portal center */
+@keyframes particle-inward {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(
+      calc(50vw - 100%),
+      calc(50vh - 100%)
+    ) scale(0);
+    opacity: 0;
+  }
+}
+
+.animate-particle-inward {
+  animation: particle-inward 5s ease-in infinite;
+}
+
+/* Pulse slow - subtle glow pulse */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* Pipeline particle animation */
+@keyframes pipeline-particle {
+  0% {
+    left: 4rem;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 4rem);
+    opacity: 0;
+  }
+}
+
+.animate-pipeline-particle {
+  animation: pipeline-particle 3s ease-in-out infinite;
+}
+
+/* Fade in up animation for chat bubbles */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+  animation-iteration-count: infinite;
+  animation-duration: 4s;
+}
+
+/* Clock minute hand */
+@keyframes clock-minute {
+  0% {
+    transform: translateX(-50%) translateY(-100%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-100%) rotate(360deg);
+  }
+}
+
+.animate-clock-minute {
+  animation: clock-minute 10s linear infinite;
+  transform-origin: center bottom;
+}
+
+/* Clock hour hand */
+@keyframes clock-hour {
+  0% {
+    transform: translateX(-50%) translateY(-100%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-100%) rotate(360deg);
+  }
+}
+
+.animate-clock-hour {
+  animation: clock-hour 60s linear infinite;
+  transform-origin: center bottom;
+}
+
+/* Package travel animation */
+@keyframes package-travel {
+  0% {
+    left: 10%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  70% {
+    left: 65%;
+    opacity: 0;
+  }
+  100% {
+    left: 65%;
+    opacity: 0;
+  }
+}
+
+.animate-package-travel {
+  animation: package-travel 4s ease-in-out infinite;
+}
+
+/* Funnel flow animation */
+@keyframes funnel-flow {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-funnel-flow {
+  animation: funnel-flow 2s ease-in infinite;
+}
+
+/* Diagnostic flow animation */
+@keyframes diagnostic-flow {
+  0%, 100% {
+    opacity: 0;
+    height: 0;
+  }
+  50% {
+    opacity: 1;
+    height: 1rem;
+  }
+}
+
+.animate-diagnostic-flow {
+  animation: diagnostic-flow 2s ease-in-out infinite;
+}
+
+/* Ping slow - for active indicators */
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%, 100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Converge animation for CTA energy lines */
+@keyframes converge {
+  0% {
+    transform: rotate(var(--rotation, 0deg)) translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(var(--rotation, 0deg)) translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-converge {
+  animation: converge 3s ease-in-out infinite;
+}
+
+/* GPU optimizations for use cases page animations */
+.animate-float-emerge-1,
+.animate-float-emerge-2,
+.animate-float-emerge-3,
+.animate-float-emerge-4,
+.animate-particle-inward,
+.animate-pulse-slow,
+.animate-pipeline-particle,
+.animate-fade-in-up,
+.animate-clock-minute,
+.animate-clock-hour,
+.animate-package-travel,
+.animate-funnel-flow,
+.animate-diagnostic-flow,
+.animate-converge {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Reduced motion for use cases animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-emerge-1,
+  .animate-float-emerge-2,
+  .animate-float-emerge-3,
+  .animate-float-emerge-4,
+  .animate-particle-inward,
+  .animate-pulse-slow,
+  .animate-pipeline-particle,
+  .animate-fade-in-up,
+  .animate-clock-minute,
+  .animate-clock-hour,
+  .animate-package-travel,
+  .animate-funnel-flow,
+  .animate-diagnostic-flow,
+  .animate-converge {
+    animation: none !important;
+  }
+}
