@@ -1073,3 +1073,705 @@ select:focus-visible {
 .stagger-children.visible > *:nth-child(4) { transition-delay: 150ms; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(5) { transition-delay: 200ms; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(6) { transition-delay: 250ms; opacity: 1; transform: translateY(0); }
+
+/* =====================================================
+   VOICE UNIVERSE HERO ANIMATIONS
+   ===================================================== */
+
+/* Aurora background animations */
+@keyframes aurora-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translate(50px, -30px) scale(1.1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(20px, 40px) scale(0.95);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate(-30px, 20px) scale(1.05);
+    opacity: 0.45;
+  }
+}
+
+@keyframes aurora-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translate(-40px, 30px) scale(1.1);
+    opacity: 0.4;
+  }
+  66% {
+    transform: translate(30px, -20px) scale(0.9);
+    opacity: 0.25;
+  }
+}
+
+@keyframes aurora-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.15);
+    opacity: 0.45;
+  }
+}
+
+.animate-aurora-1 {
+  animation: aurora-1 20s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: aurora-2 25s ease-in-out infinite;
+}
+
+.animate-aurora-3 {
+  animation: aurora-3 30s ease-in-out infinite;
+}
+
+/* Twinkle effect for stars */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Voice bar animation */
+@keyframes voice-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-bar {
+  animation: voice-bar 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Very slow spin */
+@keyframes spin-very-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-very-slow {
+  animation: spin-very-slow 60s linear infinite;
+}
+
+/* Medium spin */
+@keyframes spin-medium {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-medium {
+  animation: spin-medium 40s linear infinite;
+}
+
+/* Reverse slow spin */
+@keyframes reverse-spin-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-reverse-spin-slow {
+  animation: reverse-spin-slow 45s linear infinite;
+}
+
+/* Pulse glow effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Floating orbit animations */
+@keyframes float-orbit-1 {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(15px, -10px);
+  }
+  50% {
+    transform: translate(0, -20px);
+  }
+  75% {
+    transform: translate(-15px, -10px);
+  }
+}
+
+@keyframes float-orbit-2 {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-10px, 15px);
+  }
+  50% {
+    transform: translate(-20px, 0);
+  }
+  75% {
+    transform: translate(-10px, -15px);
+  }
+}
+
+@keyframes float-orbit-3 {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(10px, 10px);
+  }
+  50% {
+    transform: translate(20px, 0);
+  }
+  75% {
+    transform: translate(10px, -10px);
+  }
+}
+
+@keyframes float-orbit-4 {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-10px, -15px);
+  }
+  50% {
+    transform: translate(0, -20px);
+  }
+  75% {
+    transform: translate(10px, -10px);
+  }
+}
+
+.animate-float-orbit-1 {
+  animation: float-orbit-1 8s ease-in-out infinite;
+}
+
+.animate-float-orbit-2 {
+  animation: float-orbit-2 10s ease-in-out infinite;
+}
+
+.animate-float-orbit-3 {
+  animation: float-orbit-3 9s ease-in-out infinite;
+}
+
+.animate-float-orbit-4 {
+  animation: float-orbit-4 11s ease-in-out infinite;
+}
+
+/* Gradient text shift */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 5s ease-in-out infinite;
+}
+
+/* Glass stat card */
+.glass-stat-card {
+  position: relative;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  background: rgba(12, 18, 32, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.glass-stat-card:hover {
+  border-color: rgba(6, 182, 212, 0.3);
+  transform: translateY(-4px);
+}
+
+.stat-bracket {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-left: 2px solid rgba(6, 182, 212, 0.4);
+  border-top: 2px solid rgba(6, 182, 212, 0.4);
+}
+
+.glass-stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid rgba(6, 182, 212, 0.4);
+  border-bottom: 2px solid rgba(6, 182, 212, 0.4);
+}
+
+/* =====================================================
+   FEATURES SECTION ANIMATIONS
+   ===================================================== */
+
+/* Shield scan effect */
+@keyframes shield-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(64px);
+    opacity: 0;
+  }
+}
+
+.animate-shield-scan {
+  animation: shield-scan 2s ease-in-out infinite;
+}
+
+/* Neural pulse */
+@keyframes neural-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-neural-pulse {
+  animation: neural-pulse 1.5s ease-in-out infinite;
+}
+
+/* Speed fill animation */
+@keyframes speed-fill {
+  0% {
+    stroke-dashoffset: 220;
+  }
+  100% {
+    stroke-dashoffset: 55;
+  }
+}
+
+.animate-speed-fill {
+  animation: speed-fill 2s ease-out forwards;
+}
+
+/* =====================================================
+   LIVE DEMO / COMMAND CENTER ANIMATIONS
+   ===================================================== */
+
+/* Floating particle */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translateY(-10px) translateX(5px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-5px) translateX(-5px);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translateY(-15px) translateX(3px);
+    opacity: 0.5;
+  }
+}
+
+.animate-float-particle {
+  animation: float-particle 4s ease-in-out infinite;
+}
+
+/* Radar sweep */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Ripple effect */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-ripple {
+  animation: ripple 1s ease-out forwards;
+}
+
+/* =====================================================
+   STATS SECTION ANIMATIONS
+   ===================================================== */
+
+/* Scan line effect */
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100% + 200px));
+    opacity: 0;
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 3s ease-in-out infinite;
+}
+
+/* Progress fill */
+@keyframes progress-fill {
+  0% {
+    stroke-dashoffset: 283;
+  }
+  100% {
+    stroke-dashoffset: 28;
+  }
+}
+
+.animate-progress-fill {
+  animation: progress-fill 2s ease-out forwards;
+}
+
+/* Stat pulse */
+@keyframes stat-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.3;
+  }
+}
+
+.animate-stat-pulse {
+  animation: stat-pulse 2s ease-in-out infinite;
+}
+
+/* Data stream */
+@keyframes data-stream {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.animate-data-stream {
+  animation: data-stream 5s linear infinite;
+}
+
+/* Float tag */
+@keyframes float-tag {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.animate-float-tag {
+  animation: float-tag 2s ease-in-out infinite;
+}
+
+/* Speed meter */
+@keyframes speed-meter {
+  0% {
+    stroke-dashoffset: 251;
+  }
+  100% {
+    stroke-dashoffset: 25;
+  }
+}
+
+.animate-speed-meter {
+  animation: speed-meter 2s ease-out forwards;
+}
+
+/* =====================================================
+   SECURITY SECTION ANIMATIONS
+   ===================================================== */
+
+/* Code rain */
+@keyframes code-rain {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-code-rain {
+  animation: code-rain 10s linear infinite;
+}
+
+/* Shield scan vertical */
+@keyframes shield-scan-vertical {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100% + 256px));
+    opacity: 0;
+  }
+}
+
+.animate-shield-scan-vertical {
+  animation: shield-scan-vertical 3s ease-in-out infinite;
+}
+
+/* Pulse ring */
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+/* Float badge */
+@keyframes float-badge {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-5px);
+  }
+}
+
+.animate-float-badge {
+  animation: float-badge 3s ease-in-out infinite;
+}
+
+/* Threat deflect */
+@keyframes threat-deflect {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  40% {
+    transform: translateX(100px) translateY(100px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(150px) translateY(80px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(200px) translateY(150px);
+    opacity: 0;
+  }
+}
+
+.animate-threat-deflect {
+  animation: threat-deflect 4s ease-out infinite;
+}
+
+/* Draw check */
+@keyframes draw-check {
+  0% {
+    stroke-dashoffset: 20;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-draw-check {
+  animation: draw-check 0.5s ease-out forwards;
+}
+
+/* =====================================================
+   FAQ SECTION ANIMATIONS
+   ===================================================== */
+
+/* Scroll binary */
+@keyframes scroll-binary {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-binary {
+  animation: scroll-binary 20s linear infinite;
+}
+
+/* Typewriter effect */
+@keyframes typewriter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-typewriter {
+  animation: typewriter 0.3s ease-out forwards;
+}
+
+/* =====================================================
+   ADDITIONAL UTILITY ANIMATIONS
+   ===================================================== */
+
+/* Background gradient radial */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-from), var(--tw-gradient-to));
+}
+
+/* GPU optimizations for new animations */
+.animate-aurora-1,
+.animate-aurora-2,
+.animate-aurora-3,
+.animate-twinkle,
+.animate-voice-bar,
+.animate-spin-very-slow,
+.animate-spin-medium,
+.animate-reverse-spin-slow,
+.animate-float-orbit-1,
+.animate-float-orbit-2,
+.animate-float-orbit-3,
+.animate-float-orbit-4,
+.animate-float-particle,
+.animate-radar-sweep,
+.animate-code-rain {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Reduced motion support for new animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-aurora-3,
+  .animate-twinkle,
+  .animate-voice-bar,
+  .animate-spin-very-slow,
+  .animate-spin-medium,
+  .animate-reverse-spin-slow,
+  .animate-float-orbit-1,
+  .animate-float-orbit-2,
+  .animate-float-orbit-3,
+  .animate-float-orbit-4,
+  .animate-float-particle,
+  .animate-radar-sweep,
+  .animate-code-rain,
+  .animate-pulse-glow,
+  .animate-gradient-shift,
+  .animate-shield-scan,
+  .animate-neural-pulse,
+  .animate-ripple,
+  .animate-scan-line,
+  .animate-data-stream,
+  .animate-float-tag,
+  .animate-shield-scan-vertical,
+  .animate-pulse-ring,
+  .animate-float-badge,
+  .animate-threat-deflect {
+    animation: none !important;
+  }
+}
