@@ -2653,3 +2653,311 @@ select option {
   background-size: 200% 100%;
   animation: trophy-shine 3s linear infinite;
 }
+
+
+/* =====================================================
+   HOMEPAGE REDESIGN - TASK 37 ANIMATIONS
+   ===================================================== */
+
+/* Floating conversation fragments */
+@keyframes float-fragment {
+  0%, 100% {
+    opacity: 0.1;
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    opacity: 0.15;
+    transform: translateY(-10px) translateX(5px);
+  }
+  50% {
+    opacity: 0.2;
+    transform: translateY(-5px) translateX(-5px);
+  }
+  75% {
+    opacity: 0.15;
+    transform: translateY(-15px) translateX(3px);
+  }
+}
+
+.animate-float-fragment {
+  animation: float-fragment 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Hero energy stream animations */
+@keyframes wave-flow-4 {
+  0%, 100% {
+    d: path("M530,175 Q430,250 330,175 Q230,100 130,175");
+    opacity: 0.5;
+  }
+  50% {
+    d: path("M530,175 Q430,200 330,175 Q230,150 130,175");
+    opacity: 0.3;
+  }
+}
+
+.animate-wave-flow-4 {
+  animation: wave-flow-2 4.5s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+/* Pulse ring animations for hero center */
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-ring-delay {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes pulse-core {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+.animate-pulse-ring-delay {
+  animation: pulse-ring-delay 4s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animate-pulse-core {
+  animation: pulse-core 3s ease-in-out infinite;
+}
+
+/* Counter-spin for orbital elements */
+@keyframes counter-spin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-counter-spin {
+  animation: counter-spin 30s linear infinite;
+}
+
+/* Pulse glow for ecosystem hub */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Voice bar animation for demo */
+@keyframes voice-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-bar {
+  animation: voice-bar 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Progress bar animation */
+@keyframes progress-fill {
+  from {
+    width: 0;
+  }
+}
+
+.animate-progress-fill {
+  animation: progress-fill 1s ease-out forwards;
+}
+
+/* Stream animations */
+@keyframes stream-human {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes stream-ai {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
+}
+
+.animate-stream-human {
+  animation: stream-human 6s ease-in-out infinite;
+}
+
+.animate-stream-ai {
+  animation: stream-ai 6s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+/* GPU optimizations for new animations */
+.animate-float-fragment,
+.animate-pulse-ring,
+.animate-pulse-ring-delay,
+.animate-pulse-core,
+.animate-counter-spin,
+.animate-pulse-glow,
+.animate-voice-bar,
+.animate-stream-human,
+.animate-stream-ai {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Improved slider styling */
+.slider-premium::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  height: 8px;
+}
+
+.slider-premium::-moz-range-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  height: 8px;
+}
+
+/* Badge animation for agent showcase */
+@keyframes badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+.animate-badge-pulse {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+/* Ring expand animation */
+@keyframes ring-expand {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.animate-ring-expand {
+  animation: ring-expand 2s ease-out infinite;
+}
+
+/* Security shield glow */
+@keyframes shield-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.5));
+  }
+}
+
+.animate-shield-glow {
+  animation: shield-glow 3s ease-in-out infinite;
+}
+
+/* Step number glow */
+@keyframes step-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(6, 182, 212, 0.1);
+  }
+}
+
+.animate-step-glow {
+  animation: step-glow 2s ease-in-out infinite;
+}
+
+/* Typing cursor blink */
+@keyframes cursor-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Stat count animation */
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-count-up {
+  animation: count-up 0.5s ease-out forwards;
+}
+
+/* Subtle background grid pulse */
+@keyframes grid-pulse {
+  0%, 100% {
+    opacity: 0.02;
+  }
+  50% {
+    opacity: 0.04;
+  }
+}
+
+.animate-grid-pulse {
+  animation: grid-pulse 8s ease-in-out infinite;
+}
