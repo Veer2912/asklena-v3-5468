@@ -48,13 +48,13 @@ export const Navigation = () => {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-soft-cyan/50 rounded-lg"
+          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 rounded-lg"
         >
           <div className="relative w-10 h-10">
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-soft-cyan to-soft-purple opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="absolute inset-[2px] rounded-[10px] bg-serene-dark flex items-center justify-center">
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-[2px] rounded-[10px] bg-[#08090a] flex items-center justify-center">
               <svg
-                className="w-5 h-5 text-soft-cyan"
+                className="w-5 h-5 text-cyan-400"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -69,32 +69,36 @@ export const Navigation = () => {
               </svg>
             </div>
           </div>
-          <span className="text-xl font-bold tracking-tight text-foreground">
-            Ask<span className="text-soft-cyan">Lena</span>
+          <span className="text-xl font-bold tracking-tight text-white">
+            Ask<span className="text-cyan-400">Lena</span>
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map((link) => {
             const isActive = location === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative text-sm font-medium transition-colors duration-300 py-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-soft-cyan/50 rounded ${
+                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-lg group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 ${
                   isActive
-                    ? "text-soft-cyan"
-                    : "text-foreground/70 hover:text-soft-cyan"
+                    ? "text-white"
+                    : "text-zinc-400 hover:text-white"
                 }`}
               >
-                {link.label}
-                {/* Clean hover underline animation */}
+                <span className="relative z-10">{link.label}</span>
+                {/* Background highlight for active */}
+                {isActive && (
+                  <span className="absolute inset-0 bg-white/[0.08] rounded-lg" />
+                )}
+                {/* Dot indicator */}
                 <span
-                  className={`absolute -bottom-0.5 left-0 h-0.5 bg-soft-cyan rounded-full transition-all duration-300 ${
+                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-cyan-400 transition-all duration-300 ${
                     isActive 
-                      ? "w-full opacity-100" 
-                      : "w-0 opacity-0 group-hover:w-full group-hover:opacity-100"
+                      ? "opacity-100 scale-100" 
+                      : "opacity-0 scale-0 group-hover:opacity-50 group-hover:scale-100"
                   }`}
                 />
               </Link>
@@ -104,15 +108,17 @@ export const Navigation = () => {
 
         {/* CTA Button */}
         <div className="hidden md:block">
-          <button className="bg-soft-cyan text-serene-dark px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-soft-cyan/50 focus-visible:ring-offset-2 focus-visible:ring-offset-serene-dark">
-            Get Started
+          <button className="group relative px-6 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-semibold overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/25">
+            <span className="relative z-10">Get Started</span>
+            {/* Shine effect */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
           </button>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden relative w-10 h-10 flex items-center justify-center text-foreground/70 hover:text-soft-cyan transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-soft-cyan/50 rounded-lg"
+          className="md:hidden relative w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 rounded-lg"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
         >
@@ -136,21 +142,21 @@ export const Navigation = () => {
         </button>
       </nav>
 
-      {/* Mobile Menu - Clean slide-in panel */}
+      {/* Mobile Menu */}
       <div
         className={`md:hidden absolute top-full left-0 right-0 overflow-hidden transition-all duration-300 ease-out ${
           isMobileMenuOpen ? "max-h-[400px]" : "max-h-0"
         }`}
       >
-        <div className="mobile-menu-panel px-6 py-6 flex flex-col gap-2">
+        <div className="mobile-menu-panel px-6 py-6 flex flex-col gap-2 border-t border-white/[0.05]">
           {NAV_LINKS.map((link, index) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`relative text-base font-medium py-3 px-4 rounded-xl transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-soft-cyan/50 ${
+              className={`relative text-base font-medium py-3 px-4 rounded-xl transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 ${
                 location === link.href
-                  ? "text-soft-cyan bg-soft-cyan/10"
-                  : "text-foreground/70 hover:text-soft-cyan hover:bg-white/5"
+                  ? "text-white bg-white/[0.08]"
+                  : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
               }`}
               style={{
                 transform: isMobileMenuOpen ? "translateX(0)" : "translateX(-20px)",
@@ -158,18 +164,24 @@ export const Navigation = () => {
                 transition: `all 0.3s ease-out ${index * 50}ms`,
               }}
             >
-              {link.label}
+              <span className="flex items-center gap-3">
+                {link.label}
+                {location === link.href && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                )}
+              </span>
             </Link>
           ))}
           <button
-            className="bg-soft-cyan text-serene-dark px-6 py-3.5 rounded-xl text-sm font-semibold mt-4 transition-all duration-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-soft-cyan/50"
+            className="group relative px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-semibold mt-4 overflow-hidden transition-all duration-300"
             style={{
               transform: isMobileMenuOpen ? "translateX(0)" : "translateX(-20px)",
               opacity: isMobileMenuOpen ? 1 : 0,
               transition: `all 0.3s ease-out ${NAV_LINKS.length * 50}ms`,
             }}
           >
-            Get Started
+            <span className="relative z-10">Get Started</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
           </button>
         </div>
       </div>

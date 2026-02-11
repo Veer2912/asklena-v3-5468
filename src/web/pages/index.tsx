@@ -11,57 +11,15 @@ import {
   Check,
   Play,
   ArrowRight,
-  ChevronDown,
+  Plus,
+  Minus,
+  Phone,
+  Clock,
+  Activity,
+  Lock,
+  Server,
+  Sparkles,
 } from "lucide-react";
-
-// Soft floating orb component
-const FloatingOrb = ({
-  size,
-  color,
-  x,
-  y,
-  delay = 0,
-}: {
-  size: number;
-  color: string;
-  x: number;
-  y: number;
-  delay?: number;
-}) => (
-  <div
-    className="absolute rounded-full blur-3xl opacity-30 animate-float-gentle"
-    style={{
-      width: size,
-      height: size,
-      left: `${x}%`,
-      top: `${y}%`,
-      background: color,
-      animationDelay: `${delay}s`,
-    }}
-  />
-);
-
-// Smooth voice waveform
-const VoiceWaveform = () => {
-  return (
-    <div className="flex items-center justify-center gap-1 h-16">
-      {[...Array(20)].map((_, i) => {
-        const height = 20 + Math.sin(i * 0.5) * 15 + Math.random() * 10;
-        return (
-          <div
-            key={i}
-            className="w-1 rounded-full bg-gradient-to-t from-soft-cyan to-soft-purple animate-wave-gentle"
-            style={{
-              height: `${height}%`,
-              animationDelay: `${i * 0.1}s`,
-              opacity: 0.6 + Math.sin(i * 0.3) * 0.4,
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-};
 
 // Animated counter hook
 const useAnimatedCounter = (target: number, duration = 2000, suffix = "") => {
@@ -97,61 +55,125 @@ const useAnimatedCounter = (target: number, duration = 2000, suffix = "") => {
   return { count, ref, suffix };
 };
 
-// Stat display component
-const StatDisplay = ({
-  value,
-  label,
-  suffix = "",
-  prefix = "",
-}: {
-  value: number;
-  label: string;
-  suffix?: string;
-  prefix?: string;
-}) => {
-  const { count, ref } = useAnimatedCounter(value);
+// Voice Waveform Component - elegant music visualizer style
+const VoiceWaveform = () => {
+  const bars = 18;
   return (
-    <div ref={ref} className="text-center">
-      <div className="text-4xl md:text-5xl font-bold gradient-text-soft mb-2">
-        {prefix}
-        {count}
-        {suffix}
-      </div>
-      <div className="text-foreground/50 text-sm">{label}</div>
+    <div className="relative flex items-center justify-center gap-[3px] h-20 px-8 py-4 rounded-2xl bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/[0.06]">
+      {[...Array(bars)].map((_, i) => {
+        const baseHeight = Math.sin((i / bars) * Math.PI) * 60 + 20;
+        return (
+          <div
+            key={i}
+            className="w-1 rounded-full bg-gradient-to-t from-cyan-500 via-blue-500 to-purple-500 animate-waveform"
+            style={{
+              height: `${baseHeight}%`,
+              animationDelay: `${i * 0.08}s`,
+              opacity: 0.7 + Math.sin((i / bars) * Math.PI) * 0.3,
+            }}
+          />
+        );
+      })}
     </div>
   );
 };
 
-// Feature card component
-const FeatureCard = ({
+// Stat Card with Icon
+const StatCard = ({
+  value,
+  label,
+  icon: Icon,
+}: {
+  value: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}) => (
+  <div className="flex items-center gap-4 px-5 py-4 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-cyan-500/20 transition-all duration-300 group">
+    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500/10 to-purple-500/10 flex items-center justify-center group-hover:from-cyan-500/20 group-hover:to-purple-500/20 transition-colors">
+      <Icon className="w-5 h-5 text-cyan-400" />
+    </div>
+    <div>
+      <div className="text-lg font-bold text-white">{value}</div>
+      <div className="text-xs text-zinc-500">{label}</div>
+    </div>
+  </div>
+);
+
+// Bento Feature Card
+const BentoCard = ({
   icon: Icon,
   title,
   description,
+  large = false,
+  color = "cyan",
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   description: string;
-}) => (
-  <div className="glass-card-soft rounded-2xl p-6 group">
-    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-soft-cyan/20 to-soft-purple/20 flex items-center justify-center mb-4 group-hover:from-soft-cyan/30 group-hover:to-soft-purple/30 transition-all duration-300">
-      <Icon className="w-6 h-6 text-soft-cyan" />
+  large?: boolean;
+  color?: "cyan" | "purple" | "blue";
+}) => {
+  const colorClasses = {
+    cyan: "from-cyan-500/20 to-cyan-500/5 group-hover:from-cyan-500/30 text-cyan-400",
+    purple: "from-purple-500/20 to-purple-500/5 group-hover:from-purple-500/30 text-purple-400",
+    blue: "from-blue-500/20 to-blue-500/5 group-hover:from-blue-500/30 text-blue-400",
+  };
+  
+  const glowColors = {
+    cyan: "shadow-cyan-500/20",
+    purple: "shadow-purple-500/20",
+    blue: "shadow-blue-500/20",
+  };
+
+  return (
+    <div
+      className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] to-[#080c14] border border-white/[0.06] p-6 transition-all duration-300 hover:border-white/[0.12] hover:shadow-xl ${glowColors[color]} ${
+        large ? "md:col-span-2 md:row-span-1" : ""
+      }`}
+    >
+      {/* Subtle grain texture */}
+      <div className="absolute inset-0 opacity-30" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+      }} />
+      
+      <div className="relative z-10">
+        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${colorClasses[color].split(' ').slice(0, 3).join(' ')} flex items-center justify-center mb-4 transition-all duration-300`}>
+          <Icon className={`w-6 h-6 ${colorClasses[color].split(' ').pop()}`} />
+        </div>
+        <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
+        <p className="text-zinc-400 text-sm leading-relaxed">{description}</p>
+      </div>
     </div>
-    <h3 className="text-lg font-semibold mb-2">{title}</h3>
-    <p className="text-foreground/60 text-sm leading-relaxed">{description}</p>
-  </div>
-);
+  );
+};
 
-// Integration logo component
-const IntegrationLogo = ({ name }: { name: string }) => (
-  <div className="glass-card-soft rounded-xl p-4 flex items-center justify-center h-20 group">
-    <span className="text-foreground/50 text-sm font-medium group-hover:text-soft-cyan transition-colors duration-300">
-      {name}
-    </span>
-  </div>
-);
+// Integration Marquee
+const IntegrationMarquee = ({ reverse = false }: { reverse?: boolean }) => {
+  const integrations = [
+    "Calendly", "Google Calendar", "Google Meet", "Zoom", "Google Drive",
+    "Gmail", "HubSpot", "Twilio", "Shopify", "Odoo",
+  ];
+  
+  return (
+    <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] group">
+      <div className={`flex gap-4 ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'} group-hover:[animation-play-state:paused]`}>
+        {[...integrations, ...integrations].map((name, i) => (
+          <div
+            key={i}
+            className="flex-shrink-0 px-6 py-3 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] hover:border-cyan-500/20 transition-all duration-300"
+          >
+            <span className="text-zinc-500 text-sm font-medium hover:text-zinc-300 transition-colors whitespace-nowrap">
+              {name}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
-// Industry pill button
-const IndustryPill = ({
+// Industry Tab Button
+const IndustryTab = ({
   name,
   active,
   onClick,
@@ -162,29 +184,45 @@ const IndustryPill = ({
 }) => (
   <button
     onClick={onClick}
-    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+    className={`px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${
       active
-        ? "bg-soft-cyan/20 text-soft-cyan border border-soft-cyan/30"
-        : "bg-white/5 text-foreground/50 border border-white/10 hover:border-soft-cyan/20 hover:text-foreground/70"
+        ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/20"
+        : "text-zinc-400 hover:text-white hover:bg-white/[0.05]"
     }`}
   >
     {name}
   </button>
 );
 
-// Security badge component
-const SecurityBadge = ({
-  name,
+// Stats Display - Large format
+const LargeStatDisplay = ({
+  value,
+  label,
   icon: Icon,
 }: {
-  name: string;
+  value: number;
+  label: string;
+  suffix?: string;
+  prefix?: string;
   icon: React.ComponentType<{ className?: string }>;
-}) => (
-  <div className="glass-card-soft rounded-xl p-4 flex items-center gap-3 group">
-    <div className="w-10 h-10 rounded-lg bg-soft-cyan/10 flex items-center justify-center group-hover:bg-soft-cyan/20 transition-colors duration-300">
-      <Icon className="w-5 h-5 text-soft-cyan" />
+}) => {
+  const { count, ref } = useAnimatedCounter(value);
+  return (
+    <div ref={ref} className="text-center">
+      <Icon className="w-8 h-8 text-cyan-400 mx-auto mb-3 opacity-60" />
+      <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">
+        {value === 99.9 ? "99.9" : count}
+        {value === 40 || value === 10 ? "+" : value === 99.9 ? "%" : value === 800 ? "ms" : "M+"}
+      </div>
+      <div className="text-zinc-500 text-sm">{label}</div>
     </div>
-    <span className="text-sm font-medium text-foreground/70">{name}</span>
+  );
+};
+
+// Security Badge
+const SecurityBadge = ({ name }: { name: string }) => (
+  <div className="px-4 py-2 rounded-lg bg-white/[0.03] border border-white/[0.06] text-zinc-400 text-sm font-medium hover:border-cyan-500/20 hover:text-zinc-300 transition-all duration-300">
+    {name}
   </div>
 );
 
@@ -200,26 +238,28 @@ const FAQItem = ({
   isOpen: boolean;
   onToggle: () => void;
 }) => (
-  <div className="border-b border-white/5 last:border-b-0">
+  <div className={`border-b border-white/[0.06] last:border-b-0 ${isOpen ? 'bg-white/[0.02]' : ''} transition-colors duration-300`}>
     <button
       onClick={onToggle}
-      className="w-full py-5 flex items-center justify-between text-left group"
+      className="w-full py-5 px-4 flex items-center justify-between text-left group"
     >
-      <span className="text-foreground/90 font-medium pr-4 group-hover:text-soft-cyan transition-colors duration-300">
+      <span className={`font-medium pr-4 transition-colors duration-300 ${isOpen ? 'text-cyan-400' : 'text-zinc-200 group-hover:text-white'}`}>
         {question}
       </span>
-      <ChevronDown
-        className={`w-5 h-5 text-foreground/40 transition-transform duration-300 flex-shrink-0 ${
-          isOpen ? "rotate-180" : ""
-        }`}
-      />
+      <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 ${isOpen ? 'bg-cyan-500/20' : 'bg-white/[0.05]'}`}>
+        {isOpen ? (
+          <Minus className="w-4 h-4 text-cyan-400" />
+        ) : (
+          <Plus className="w-4 h-4 text-zinc-400 group-hover:text-zinc-300" />
+        )}
+      </div>
     </button>
     <div
       className={`overflow-hidden transition-all duration-300 ease-out ${
         isOpen ? "max-h-48 pb-5" : "max-h-0"
       }`}
     >
-      <p className="text-foreground/60 text-sm leading-relaxed">{answer}</p>
+      <p className="text-zinc-400 text-sm leading-relaxed px-4 animate-fade-in">{answer}</p>
     </div>
   </div>
 );
@@ -273,165 +313,143 @@ export default function Home() {
     {
       icon: Languages,
       title: "Natural Speech",
-      description:
-        "Supports 40+ languages with native-level fluency and natural conversation flow.",
+      description: "Supports 40+ languages with native-level fluency and natural conversation flow that feels truly human.",
+      large: true,
+      color: "cyan" as const,
     },
     {
       icon: Brain,
       title: "Contextual Intelligence",
-      description:
-        "Understands context and intent to provide relevant, accurate responses.",
+      description: "Understands context and intent to provide relevant, accurate responses.",
+      color: "purple" as const,
     },
     {
       icon: Globe,
       title: "Global Reach",
-      description:
-        "Deploy worldwide with low-latency infrastructure across all regions.",
+      description: "Deploy worldwide with low-latency infrastructure across all regions.",
+      color: "blue" as const,
     },
     {
       icon: Zap,
       title: "Lightning Fast",
-      description:
-        "Sub-200ms response times for natural, real-time conversations.",
+      description: "Sub-200ms response times for natural, real-time conversations that never lag.",
+      large: true,
+      color: "purple" as const,
     },
     {
       icon: Shield,
       title: "Enterprise Security",
-      description:
-        "Bank-grade encryption with SOC 2, HIPAA, and GDPR compliance.",
+      description: "Bank-grade encryption with SOC 2, HIPAA, and GDPR compliance.",
+      color: "cyan" as const,
     },
     {
       icon: MessageSquare,
       title: "Omnichannel Ready",
-      description:
-        "Seamlessly integrate across phone, web, mobile, and messaging platforms.",
+      description: "Seamlessly integrate across phone, web, mobile, and messaging platforms.",
+      color: "blue" as const,
     },
   ];
 
-  const integrations = [
-    "Calendly",
-    "Google Calendar",
-    "Google Meet",
-    "Zoom",
-    "Google Drive",
-    "Gmail",
-    "HubSpot",
-    "Twilio",
-    "Shopify",
-    "Odoo",
-  ];
+  const industries = ["Healthcare", "Logistics", "Financial", "Education", "HR", "Ecommerce"];
 
-  const industries = [
-    "Healthcare",
-    "Logistics",
-    "Financial",
-    "Education",
-    "HR",
-    "Ecommerce",
-  ];
-
-  const securityBadges = [
-    { name: "ISO 27001", icon: Shield },
-    { name: "SOC 2", icon: Shield },
-    { name: "GDPR", icon: Shield },
-    { name: "HIPAA", icon: Shield },
-    { name: "CCPA", icon: Shield },
-    { name: "PCI DSS", icon: Shield },
-  ];
+  const securityBadges = ["ISO 27001", "SOC 2", "GDPR", "HIPAA", "CCPA", "PCI DSS"];
 
   const faqs = [
     {
       question: "What is AskLena and how does it work?",
-      answer:
-        "AskLena is an enterprise Voice AI platform that enables natural, human-like conversations at scale. Our AI agents use advanced natural language processing to understand context and respond naturally in 40+ languages.",
+      answer: "AskLena is an enterprise Voice AI platform that enables natural, human-like conversations at scale. Our AI agents use advanced natural language processing to understand context and respond naturally in 40+ languages.",
     },
     {
       question: "How quickly can I deploy AskLena?",
-      answer:
-        "Most organizations can deploy AskLena within 2-4 weeks. We provide comprehensive onboarding support, including integration assistance and workflow configuration.",
+      answer: "Most organizations can deploy AskLena within 2-4 weeks. We provide comprehensive onboarding support, including integration assistance and workflow configuration.",
     },
     {
       question: "What integrations does AskLena support?",
-      answer:
-        "AskLena integrates with major platforms including Salesforce, HubSpot, Zendesk, Calendly, Google Workspace, Microsoft 365, Zoom, Twilio, and more.",
+      answer: "AskLena integrates with major platforms including Salesforce, HubSpot, Zendesk, Calendly, Google Workspace, Microsoft 365, Zoom, Twilio, and more.",
     },
     {
       question: "Is AskLena compliant with data privacy regulations?",
-      answer:
-        "Yes, AskLena is fully compliant with GDPR, HIPAA, SOC 2, ISO 27001, CCPA, and PCI DSS with enterprise-grade security measures.",
+      answer: "Yes, AskLena is fully compliant with GDPR, HIPAA, SOC 2, ISO 27001, CCPA, and PCI DSS with enterprise-grade security measures.",
     },
     {
       question: "Can AskLena handle multiple languages?",
-      answer:
-        "AskLena supports over 40 languages with native-level fluency, including automatic language detection and seamless language switching.",
+      answer: "AskLena supports over 40 languages with native-level fluency, including automatic language detection and seamless language switching.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-serene-dark">
+    <div className="min-h-screen bg-[#08090a]">
       <Navigation />
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-serene-dark via-serene-purple to-serene-dark" />
-
-        {/* Floating orbs */}
-        <FloatingOrb size={400} color="#22d3ee" x={10} y={20} delay={0} />
-        <FloatingOrb size={300} color="#a78bfa" x={70} y={60} delay={5} />
-        <FloatingOrb size={250} color="#f472b6" x={80} y={10} delay={10} />
+        {/* Gradient mesh background */}
+        <div className="absolute inset-0">
+          <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full bg-cyan-500/10 blur-[120px] animate-float-slow" />
+          <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-purple-500/10 blur-[120px] animate-float-medium" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-blue-500/10 blur-[100px] animate-float-gentle" />
+        </div>
+        
+        {/* Grid pattern overlay */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+          backgroundSize: '60px 60px',
+        }} />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
+          {/* Badge */}
           <ScrollReveal>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-              <span className="gradient-text-soft">Voice AI</span> That
-              <br />
-              Sounds Human
-            </h1>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.08] mb-8 animate-pulse-subtle">
+              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <span className="text-sm text-zinc-300">Powered by Gemini 2.0</span>
+            </div>
           </ScrollReveal>
 
           <ScrollReveal delay={100}>
-            <p className="text-foreground/60 text-lg md:text-xl max-w-2xl mx-auto mb-8">
-              Enterprise-grade conversational AI that transforms customer
-              interactions with natural, intelligent voice agents.
-            </p>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-[1.1] tracking-tight">
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">Voice AI</span>
+              <span className="text-white"> That</span>
+              <br />
+              <span className="text-white">Sounds Human</span>
+            </h1>
           </ScrollReveal>
 
           <ScrollReveal delay={200}>
+            <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+              Enterprise-grade conversational AI that transforms customer interactions with natural, intelligent voice agents.
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal delay={300}>
             <div className="flex justify-center mb-12">
               <VoiceWaveform />
             </div>
           </ScrollReveal>
 
-          {/* Stats pills */}
-          <ScrollReveal delay={300}>
-            <div className="flex flex-wrap justify-center gap-4 mb-10">
-              <div className="glass-card-soft rounded-full px-5 py-2.5 text-sm">
-                <span className="text-soft-cyan font-semibold">99.9%</span>
-                <span className="text-foreground/50 ml-2">Uptime</span>
-              </div>
-              <div className="glass-card-soft rounded-full px-5 py-2.5 text-sm">
-                <span className="text-soft-cyan font-semibold">10K+</span>
-                <span className="text-foreground/50 ml-2">Concurrent Calls</span>
-              </div>
-              <div className="glass-card-soft rounded-full px-5 py-2.5 text-sm">
-                <span className="text-soft-cyan font-semibold">&lt;200ms</span>
-                <span className="text-foreground/50 ml-2">Response</span>
-              </div>
-            </div>
-          </ScrollReveal>
-
           {/* CTA buttons */}
           <ScrollReveal delay={400}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button className="btn-primary px-8 py-3.5 rounded-full text-sm font-semibold flex items-center gap-2">
-                Get Started
-                <ArrowRight className="w-4 h-4" />
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+              <button className="group relative px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold text-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-[1.02]">
+                <span className="relative z-10 flex items-center gap-2">
+                  Get Started
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+                {/* Shine effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
               </button>
-              <button className="btn-secondary px-8 py-3.5 rounded-full text-sm font-semibold flex items-center gap-2">
+              <button className="px-8 py-4 rounded-full border border-white/10 text-white font-semibold text-sm flex items-center gap-2 hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300">
                 <Play className="w-4 h-4" />
                 Watch Demo
               </button>
+            </div>
+          </ScrollReveal>
+
+          {/* Stats cards */}
+          <ScrollReveal delay={500}>
+            <div className="flex flex-wrap justify-center gap-4">
+              <StatCard value="99.9%" label="Uptime" icon={Activity} />
+              <StatCard value="10K+" label="Concurrent Calls" icon={Phone} />
+              <StatCard value="<200ms" label="Latency" icon={Clock} />
             </div>
           </ScrollReveal>
         </div>
@@ -441,22 +459,23 @@ export default function Home() {
       <section className="py-24 relative" id="features">
         <div className="max-w-6xl mx-auto px-6">
           <ScrollReveal className="text-center mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-soft-cyan/10 text-soft-cyan border border-soft-cyan/20 mb-6">
+            <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
               Features
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Everything You Need
             </h2>
-            <p className="text-foreground/60 max-w-2xl mx-auto">
-              Powerful capabilities designed to transform your customer
-              interactions
+            <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-purple-500 mx-auto rounded-full" />
+            <p className="text-zinc-400 max-w-2xl mx-auto mt-6">
+              Powerful capabilities designed to transform your customer interactions
             </p>
           </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Bento Grid */}
+          <div className="grid md:grid-cols-3 gap-4">
             {features.map((feature, index) => (
-              <ScrollReveal key={feature.title} delay={index * 100}>
-                <FeatureCard {...feature} />
+              <ScrollReveal key={feature.title} delay={index * 80}>
+                <BentoCard {...feature} />
               </ScrollReveal>
             ))}
           </div>
@@ -464,51 +483,45 @@ export default function Home() {
       </section>
 
       {/* Integrations Section */}
-      <section className="py-24 relative" id="integrations">
+      <section className="py-24 relative overflow-hidden" id="integrations">
         <div className="max-w-6xl mx-auto px-6">
-          <ScrollReveal className="text-center mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-soft-purple/10 text-soft-purple border border-soft-purple/20 mb-6">
+          <ScrollReveal className="text-center mb-12">
+            <span className="inline-block text-sm font-semibold text-purple-400 tracking-wider uppercase mb-4">
               Integrations
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Connect Your Tools
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Works With Your Stack
             </h2>
-            <p className="text-foreground/60 max-w-2xl mx-auto">
+            <p className="text-zinc-400 max-w-2xl mx-auto">
               Seamlessly integrate with the platforms you already use
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {integrations.map((name, index) => (
-              <ScrollReveal key={name} delay={index * 50}>
-                <IntegrationLogo name={name} />
-              </ScrollReveal>
-            ))}
+          <div className="space-y-4">
+            <IntegrationMarquee />
+            <IntegrationMarquee reverse />
           </div>
         </div>
       </section>
 
       {/* Live Demo Section */}
       <section className="py-24 relative">
-        <div className="max-w-4xl mx-auto px-6">
-          <ScrollReveal className="text-center mb-12">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-soft-pink/10 text-soft-pink border border-soft-pink/20 mb-6">
-              Live Demo
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Experience AskLena
-            </h2>
-            <p className="text-foreground/60 max-w-2xl mx-auto">
-              See how our AI handles real conversations
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={200}>
-            <div className="glass-card-soft rounded-3xl p-8 md:p-12">
-              {/* Industry selector */}
-              <div className="flex flex-wrap justify-center gap-2 mb-8">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left - Text Content */}
+            <ScrollReveal>
+              <span className="inline-block text-sm font-semibold text-pink-400 tracking-wider uppercase mb-4">
+                Live Demo
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                Experience AskLena
+              </h2>
+              <p className="text-zinc-400 mb-8 leading-relaxed">
+                See how our AI handles real conversations across different industries. Select an industry and watch Lena in action.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-8">
                 {industries.map((industry) => (
-                  <IndustryPill
+                  <IndustryTab
                     key={industry}
                     name={industry}
                     active={activeIndustry === industry}
@@ -516,39 +529,77 @@ export default function Home() {
                   />
                 ))}
               </div>
+            </ScrollReveal>
 
-              {/* Demo visualization */}
-              <div className="flex flex-col items-center">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-soft-cyan/20 to-soft-purple/20 flex items-center justify-center mb-6">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-soft-cyan to-soft-purple flex items-center justify-center">
-                    <MessageSquare className="w-8 h-8 text-serene-dark" />
+            {/* Right - Demo Interface */}
+            <ScrollReveal delay={200}>
+              <div className="relative">
+                {/* Phone mockup frame */}
+                <div className="relative mx-auto max-w-[320px] rounded-[40px] bg-gradient-to-b from-zinc-700 to-zinc-900 p-2 shadow-2xl">
+                  <div className="rounded-[32px] bg-[#0c1220] overflow-hidden">
+                    {/* Notch */}
+                    <div className="flex justify-center pt-2 pb-4">
+                      <div className="w-20 h-5 bg-black rounded-full" />
+                    </div>
+                    
+                    {/* Demo content */}
+                    <div className="px-6 pb-8">
+                      {/* Avatar with rings */}
+                      <div className="relative w-24 h-24 mx-auto mb-6">
+                        <div className="absolute inset-0 rounded-full border-2 border-cyan-500/20 animate-ping-slow" />
+                        <div className="absolute inset-2 rounded-full border border-cyan-500/30 animate-pulse" />
+                        <div className="absolute inset-4 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
+                          <MessageSquare className="w-8 h-8 text-cyan-400" />
+                        </div>
+                      </div>
+                      
+                      <p className="text-zinc-400 text-sm text-center mb-4">
+                        AI Agent ready for
+                      </p>
+                      <p className="text-white font-semibold text-center mb-6">
+                        {activeIndustry}
+                      </p>
+                      
+                      {/* Call button with ripple */}
+                      <button className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold text-sm flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-cyan-500/25 transition-all duration-300">
+                        <Phone className="w-4 h-4" />
+                        Start Demo Call
+                      </button>
+                      
+                      {/* Status indicators */}
+                      <div className="flex justify-center gap-4 mt-6">
+                        <div className="flex items-center gap-1.5">
+                          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                          <span className="text-xs text-zinc-500">Online</span>
+                        </div>
+                        <div className="text-xs text-zinc-500">187ms</div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <p className="text-foreground/50 text-sm mb-6">
-                  AI Agent ready for {activeIndustry}
-                </p>
-                <button className="btn-primary px-8 py-3 rounded-full text-sm font-semibold">
-                  Start Demo Call
-                </button>
               </div>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-24 relative">
-        <div className="max-w-6xl mx-auto px-6">
+      {/* Stats Section - Full width gradient */}
+      <section className="py-24 relative overflow-hidden">
+        {/* Gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0c1220] via-[#0f1628] to-[#0c1220]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent" />
+        
+        {/* Decorative shapes */}
+        <div className="absolute top-1/2 left-1/4 w-64 h-64 rounded-full bg-cyan-500/5 blur-[80px]" />
+        <div className="absolute top-1/2 right-1/4 w-64 h-64 rounded-full bg-purple-500/5 blur-[80px]" />
+        
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
           <ScrollReveal>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-              <StatDisplay value={40} suffix="+" label="Languages Supported" />
-              <StatDisplay value={800} suffix="ms" label="Response Time" />
-              <StatDisplay
-                value={99.9}
-                suffix="%"
-                label="Uptime Guarantee"
-              />
-              <StatDisplay value={10} suffix="M+" label="Conversations" />
+              <LargeStatDisplay value={40} label="Languages Supported" icon={Languages} />
+              <LargeStatDisplay value={800} label="Response Time" icon={Zap} />
+              <LargeStatDisplay value={99.9} label="Uptime Guarantee" icon={Activity} />
+              <LargeStatDisplay value={10} label="Conversations" icon={MessageSquare} />
             </div>
           </ScrollReveal>
         </div>
@@ -558,18 +609,38 @@ export default function Home() {
       <section className="py-24 relative">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left - Shield Visualization */}
             <ScrollReveal>
-              <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-soft-cyan/10 text-soft-cyan border border-soft-cyan/20 mb-6">
+              <div className="relative flex items-center justify-center">
+                <div className="relative w-64 h-64">
+                  {/* Animated gradient rings */}
+                  <div className="absolute inset-0 rounded-full border-2 border-cyan-500/10 animate-spin-slow" />
+                  <div className="absolute inset-4 rounded-full border border-purple-500/20 animate-reverse-spin" />
+                  <div className="absolute inset-8 rounded-full border border-blue-500/15" />
+                  
+                  {/* Central shield */}
+                  <div className="absolute inset-12 rounded-full bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-purple-500/20 flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-purple-500/30 flex items-center justify-center backdrop-blur-sm border border-white/10">
+                      <Lock className="w-10 h-10 text-cyan-400" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Right - Content */}
+            <ScrollReveal delay={200}>
+              <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
                 Security
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                 Enterprise-Grade Security
               </h2>
-              <p className="text-foreground/60 mb-8">
-                Your data is protected by industry-leading security measures
-                and compliance certifications.
+              <p className="text-zinc-400 mb-8 leading-relaxed">
+                Your data is protected by industry-leading security measures and compliance certifications.
               </p>
-              <ul className="space-y-3">
+              
+              <ul className="space-y-3 mb-8">
                 {[
                   "End-to-end encryption",
                   "Data residency options",
@@ -577,17 +648,18 @@ export default function Home() {
                   "Regular penetration testing",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-soft-cyan flex-shrink-0" />
-                    <span className="text-foreground/70">{item}</span>
+                    <div className="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                      <Check className="w-3 h-3 text-cyan-400" />
+                    </div>
+                    <span className="text-zinc-300">{item}</span>
                   </li>
                 ))}
               </ul>
-            </ScrollReveal>
-
-            <ScrollReveal delay={200}>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {securityBadges.map((badge, index) => (
-                  <SecurityBadge key={index} {...badge} />
+              
+              {/* Compliance badges */}
+              <div className="flex flex-wrap gap-2">
+                {securityBadges.map((badge) => (
+                  <SecurityBadge key={badge} name={badge} />
                 ))}
               </div>
             </ScrollReveal>
@@ -599,19 +671,19 @@ export default function Home() {
       <section className="py-24 relative" id="faq">
         <div className="max-w-3xl mx-auto px-6">
           <ScrollReveal className="text-center mb-12">
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-soft-purple/10 text-soft-purple border border-soft-purple/20 mb-6">
+            <span className="inline-block text-sm font-semibold text-purple-400 tracking-wider uppercase mb-4">
               FAQ
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Frequently Asked Questions
             </h2>
-            <p className="text-foreground/60">
+            <p className="text-zinc-400">
               Everything you need to know about AskLena
             </p>
           </ScrollReveal>
 
           <ScrollReveal delay={200}>
-            <div className="glass-card-soft rounded-2xl p-6 md:p-8">
+            <div className="rounded-2xl bg-gradient-to-br from-[#0c1220] to-[#080c14] border border-white/[0.06] overflow-hidden">
               {faqs.map((faq, index) => (
                 <FAQItem
                   key={index}
@@ -630,28 +702,35 @@ export default function Home() {
       <section className="py-24 relative">
         <div className="max-w-4xl mx-auto px-6">
           <ScrollReveal>
-            <div className="glass-card-soft rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
-              <FloatingOrb size={200} color="#22d3ee" x={0} y={0} delay={0} />
-              <FloatingOrb size={150} color="#a78bfa" x={80} y={60} delay={3} />
-
-              <div className="relative z-10">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <div className="relative rounded-3xl overflow-hidden">
+              {/* Gradient background */}
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10" />
+              <div className="absolute inset-0 bg-[#0c1220]" style={{ opacity: 0.8 }} />
+              
+              {/* Floating shapes */}
+              <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-cyan-500/10 blur-[60px]" />
+              <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-purple-500/10 blur-[60px]" />
+              
+              <div className="relative z-10 px-8 py-16 md:px-12 text-center border border-white/[0.06] rounded-3xl">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                   Ready to Transform Your
                   <br />
-                  <span className="gradient-text-soft">
+                  <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
                     Customer Experience?
                   </span>
                 </h2>
-                <p className="text-foreground/60 mb-8 max-w-xl mx-auto">
-                  Join thousands of companies using AskLena to deliver
-                  exceptional voice experiences.
+                <p className="text-zinc-400 mb-8 max-w-xl mx-auto">
+                  Join thousands of companies using AskLena to deliver exceptional voice experiences.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <button className="btn-primary px-8 py-3.5 rounded-full text-sm font-semibold flex items-center gap-2">
-                    Start Free Trial
-                    <ArrowRight className="w-4 h-4" />
+                  <button className="group relative px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold text-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25">
+                    <span className="relative z-10 flex items-center gap-2">
+                      Start Free Trial
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                   </button>
-                  <button className="btn-secondary px-8 py-3.5 rounded-full text-sm font-semibold">
+                  <button className="px-8 py-4 rounded-full border border-white/10 text-white font-semibold text-sm hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300">
                     Contact Sales
                   </button>
                 </div>
