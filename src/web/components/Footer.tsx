@@ -10,25 +10,23 @@ const FOOTER_LINKS = {
     { label: "Pricing", href: "/pricing" },
     { label: "Integrations", href: "/#integrations" },
   ],
-  Company: [
-    { label: "About Us", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Press Kit", href: "#" },
-    { label: "Contact", href: "#" },
-  ],
   Resources: [
     { label: "Documentation", href: "#" },
     { label: "API Reference", href: "#" },
     { label: "Help Center", href: "#" },
-    { label: "Status Page", href: "#" },
+    { label: "Blog", href: "#" },
     { label: "Community", href: "#" },
+  ],
+  Company: [
+    { label: "About Us", href: "#" },
+    { label: "Careers", href: "#" },
+    { label: "Press Kit", href: "#" },
+    { label: "Contact", href: "#" },
   ],
   Legal: [
     { label: "Privacy Policy", href: "#" },
     { label: "Terms of Service", href: "#" },
     { label: "Cookie Policy", href: "#" },
-    { label: "GDPR", href: "#" },
     { label: "Security", href: "#" },
   ],
 };
@@ -52,19 +50,19 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-serene-dark pt-20 pb-8 overflow-hidden">
+    <footer className="relative bg-[#080c14] pt-16 pb-8">
       {/* Subtle top border */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-soft-cyan/20 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      <div className="relative max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Newsletter Section */}
-        <div className="glass-card-soft rounded-2xl p-8 md:p-12 mb-16">
+        <div className="bg-[#0d1220] rounded-2xl p-8 md:p-10 mb-16 border border-white/5">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="text-center lg:text-left">
-              <h3 className="text-2xl md:text-3xl font-bold mb-2">
-                Stay ahead with <span className="gradient-text-soft">Voice AI</span>
+              <h3 className="text-2xl font-bold mb-2 text-foreground">
+                Stay ahead with <span className="text-soft-cyan">Voice AI</span>
               </h3>
-              <p className="text-foreground/60 max-w-md">
+              <p className="text-foreground/50 max-w-md text-sm">
                 Get the latest updates on AI voice technology, product features, and industry insights.
               </p>
             </div>
@@ -77,9 +75,9 @@ export const Footer = () => {
                   onFocus={() => setIsEmailFocused(true)}
                   onBlur={() => setIsEmailFocused(false)}
                   placeholder="your@email.com"
-                  className={`px-5 py-3 rounded-xl bg-serene-dark/50 border text-foreground placeholder:text-foreground/40 focus:outline-none transition-all duration-300 w-full sm:w-72 ${
+                  className={`px-4 py-3 rounded-xl bg-[#080c14] border text-foreground placeholder:text-foreground/30 focus:outline-none transition-all duration-300 w-full sm:w-64 text-sm ${
                     isEmailFocused
-                      ? "border-soft-cyan/50 shadow-[0_0_20px_rgba(34,211,238,0.1)]"
+                      ? "border-soft-cyan/40 shadow-[0_0_15px_rgba(34,211,238,0.1)]"
                       : "border-white/10 hover:border-white/20"
                   }`}
                   aria-label="Email address for newsletter"
@@ -87,17 +85,16 @@ export const Footer = () => {
               </div>
               <button
                 type="submit"
-                className="btn-primary px-8 py-3 rounded-xl text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2"
+                className="bg-soft-cyan text-[#080c14] px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.25)]"
               >
-                <Send className="w-4 h-4" />
                 Subscribe
               </button>
             </form>
           </div>
         </div>
 
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16">
+        {/* Main Footer Content - 4 Column Layout */}
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 lg:gap-12 mb-12">
           {/* Brand Column */}
           <div className="col-span-2">
             <Link
@@ -106,7 +103,7 @@ export const Footer = () => {
             >
               <div className="relative w-10 h-10">
                 <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-soft-cyan to-soft-purple opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute inset-[2px] rounded-[10px] bg-serene-dark flex items-center justify-center">
+                <div className="absolute inset-[2px] rounded-[10px] bg-[#080c14] flex items-center justify-center">
                   <svg
                     className="w-5 h-5 text-soft-cyan"
                     viewBox="0 0 24 24"
@@ -123,26 +120,24 @@ export const Footer = () => {
                   </svg>
                 </div>
               </div>
-              <span className="text-xl font-bold tracking-tight">
-                Ask<span className="gradient-text-cyan">Lena</span>
+              <span className="text-xl font-bold tracking-tight text-foreground">
+                Ask<span className="text-soft-cyan">Lena</span>
               </span>
             </Link>
-            <p className="text-foreground/50 text-sm mb-6 max-w-xs">
+            <p className="text-foreground/40 text-sm mb-6 max-w-xs leading-relaxed">
               Enterprise-grade Voice AI that sounds human. Powering the next generation of customer interactions.
             </p>
 
-            {/* Social Icons */}
+            {/* Social Icons - Simple circles with soft hover */}
             <div className="flex gap-3">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
-                  className="hex-social-pod group/social"
+                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-foreground/50 transition-all duration-300 hover:bg-soft-cyan/10 hover:border-soft-cyan/30 hover:text-soft-cyan hover:scale-105"
                   aria-label={social.label}
                 >
-                  <div className="hex-pod-inner">
-                    <social.icon className="w-4 h-4" />
-                  </div>
+                  <social.icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
@@ -157,7 +152,7 @@ export const Footer = () => {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="footer-link text-sm text-foreground/50 hover:text-soft-cyan transition-colors duration-200 focus:outline-none focus-visible:text-soft-cyan"
+                      className="text-sm text-foreground/40 hover:text-soft-cyan transition-colors duration-200 focus:outline-none focus-visible:text-soft-cyan"
                     >
                       {link.label}
                     </Link>
@@ -169,33 +164,34 @@ export const Footer = () => {
         </div>
 
         {/* Contact Info */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 mb-10 py-6 border-y border-white/5">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 mb-8 py-6 border-t border-white/5">
           <a
             href="mailto:hello@asklena.ai"
-            className="flex items-center gap-2 text-foreground/50 hover:text-soft-cyan transition-colors duration-200"
+            className="flex items-center gap-2 text-foreground/40 hover:text-soft-cyan transition-colors duration-200"
           >
             <Mail className="w-4 h-4" />
             <span className="text-sm">hello@asklena.ai</span>
           </a>
           <a
             href="tel:+1-888-ASK-LENA"
-            className="flex items-center gap-2 text-foreground/50 hover:text-soft-cyan transition-colors duration-200"
+            className="flex items-center gap-2 text-foreground/40 hover:text-soft-cyan transition-colors duration-200"
           >
             <Phone className="w-4 h-4" />
             <span className="text-sm">+1-888-ASK-LENA</span>
           </a>
-          <div className="flex items-center gap-2 text-foreground/50">
+          <div className="flex items-center gap-2 text-foreground/40">
             <MapPin className="w-4 h-4" />
             <span className="text-sm">San Francisco, CA</span>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-foreground/40 text-sm">
+        {/* Bottom Bar - Copyright */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-foreground/30 text-sm pt-4 border-t border-white/5">
           <div>© {new Date().getFullYear()} AskLena. All rights reserved.</div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-green-500" />
-            <span>All systems operational</span>
+          <div className="flex items-center gap-6 text-xs">
+            <Link href="#" className="hover:text-foreground/50 transition-colors">Privacy</Link>
+            <Link href="#" className="hover:text-foreground/50 transition-colors">Terms</Link>
+            <Link href="#" className="hover:text-foreground/50 transition-colors">Cookies</Link>
           </div>
         </div>
       </div>
