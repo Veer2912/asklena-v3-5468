@@ -2,30 +2,42 @@ import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
 import { useState, useEffect, useRef } from "react";
 import {
+  ArrowRight,
+  Play,
+  Clock,
+  Users,
+  TrendingUp,
+  Headphones,
+  Calendar,
+  ShoppingCart,
+  MessageCircle,
   Globe,
-  Brain,
   Zap,
   Shield,
-  MessageSquare,
-  Languages,
-  Check,
-  Play,
-  ArrowRight,
-  Plus,
-  Minus,
+  Heart,
   Phone,
-  Clock,
-  Activity,
-  Lock,
-  Mic,
-  Search,
+  Check,
+  ChevronDown,
+  Building2,
+  Briefcase,
+  GraduationCap,
+  Truck,
+  CreditCard,
+  Stethoscope,
   ChevronLeft,
   ChevronRight,
+  Lock,
+  FileCheck,
+  Eye,
   Server,
+  Sparkles,
 } from "lucide-react";
 
-// Animated counter hook
-const useAnimatedCounter = (target: number, duration = 2000) => {
+// =====================================================
+// UTILITY HOOKS & COMPONENTS
+// =====================================================
+
+const useAnimatedCounter = (target: number, duration = 2000, decimals = 0) => {
   const [count, setCount] = useState(0);
   const [hasAnimated, setHasAnimated] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -43,7 +55,7 @@ const useAnimatedCounter = (target: number, duration = 2000) => {
               setCount(target);
               clearInterval(timer);
             } else {
-              setCount(Math.floor(start));
+              setCount(decimals > 0 ? parseFloat(start.toFixed(decimals)) : Math.floor(start));
             }
           }, 16);
         }
@@ -53,12 +65,11 @@ const useAnimatedCounter = (target: number, duration = 2000) => {
 
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [target, duration, hasAnimated]);
+  }, [target, duration, hasAnimated, decimals]);
 
   return { count, ref };
 };
 
-// Scroll reveal wrapper
 const ScrollReveal = ({
   children,
   className = "",
@@ -99,184 +110,228 @@ const ScrollReveal = ({
 };
 
 // =====================================================
-// HERO - THE VOICE UNIVERSE
+// 1. OPENING CINEMATIC HERO
+// Human + AI in Perfect Harmony
 // =====================================================
 
-const VoiceUniverseHero = () => {
+const CinematicHero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Deep space background with aurora effect */}
-      <div className="absolute inset-0 bg-[#08090a]">
-        {/* Gradient aurora layers */}
-        <div className="absolute inset-0 opacity-40">
-          <div className="absolute top-0 left-1/4 w-[800px] h-[600px] bg-gradient-to-br from-cyan-500/20 via-blue-600/10 to-transparent rounded-full blur-[120px] animate-aurora-1" />
-          <div className="absolute top-1/3 right-1/4 w-[600px] h-[500px] bg-gradient-to-bl from-purple-600/20 via-pink-500/10 to-transparent rounded-full blur-[100px] animate-aurora-2" />
-          <div className="absolute bottom-1/4 left-1/3 w-[500px] h-[400px] bg-gradient-to-tr from-blue-500/15 via-cyan-400/10 to-transparent rounded-full blur-[80px] animate-aurora-3" />
-        </div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Deep atmospheric background */}
+      <div className="absolute inset-0 bg-[#050507]">
+        {/* Subtle radial gradient */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.03)_0%,transparent_70%)]" />
         
-        {/* Subtle noise texture */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-        }} />
-        
-        {/* Particle constellation */}
+        {/* Floating particles */}
         <div className="absolute inset-0">
-          {[...Array(40)].map((_, i) => (
+          {[...Array(30)].map((_, i) => (
             <div
               key={i}
-              className="absolute w-1 h-1 rounded-full bg-white/40 animate-twinkle"
+              className="absolute w-1 h-1 rounded-full bg-white/20 animate-float-particle"
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${3 + Math.random() * 4}s`,
+                animationDelay: `${Math.random() * 8}s`,
+                animationDuration: `${6 + Math.random() * 4}s`,
               }}
             />
           ))}
         </div>
       </div>
 
-      {/* Central Voice Sphere */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px]">
-        {/* Orbital rings */}
-        <div className="absolute inset-0 animate-spin-very-slow">
-          <div className="absolute inset-8 border border-dashed border-cyan-500/20 rounded-full" />
-        </div>
-        <div className="absolute inset-0 animate-reverse-spin-slow">
-          <div className="absolute inset-16 border border-dashed border-purple-500/20 rounded-full" />
-        </div>
-        <div className="absolute inset-0 animate-spin-medium">
-          <div className="absolute inset-24 border border-cyan-500/10 rounded-full" />
-        </div>
-        
-        {/* Central glowing sphere */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48">
-          {/* Outer glow */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/30 via-blue-500/20 to-purple-500/30 blur-xl animate-pulse-glow" />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-[70vh]">
           
-          {/* Core sphere with particle effect */}
-          <div className="absolute inset-4 rounded-full bg-gradient-to-br from-cyan-500/40 via-blue-600/30 to-purple-600/40 backdrop-blur-sm border border-white/10 overflow-hidden">
-            {/* Voice wave visualization inside sphere */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="flex items-end gap-[2px] h-16">
-                {[...Array(24)].map((_, i) => (
-                  <div
+          {/* Left: Human Voice Visualization */}
+          <ScrollReveal className="relative flex justify-center lg:justify-end">
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80">
+              {/* Warm organic waves - human voice */}
+              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200">
+                {/* Outer flowing wave */}
+                <path
+                  d="M100,20 Q140,50 100,100 Q60,150 100,180"
+                  fill="none"
+                  stroke="url(#humanGradient1)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="animate-wave-flow-1"
+                />
+                <path
+                  d="M80,30 Q120,60 80,100 Q40,140 80,170"
+                  fill="none"
+                  stroke="url(#humanGradient1)"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  className="animate-wave-flow-2"
+                  opacity="0.7"
+                />
+                <path
+                  d="M120,25 Q160,55 120,100 Q80,145 120,175"
+                  fill="none"
+                  stroke="url(#humanGradient2)"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  className="animate-wave-flow-3"
+                  opacity="0.5"
+                />
+                
+                {/* Core warm glow */}
+                <circle cx="100" cy="100" r="40" fill="url(#humanCore)" className="animate-pulse-warm" />
+                <circle cx="100" cy="100" r="25" fill="url(#humanCoreInner)" />
+                
+                <defs>
+                  <linearGradient id="humanGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#f97316" stopOpacity="0.8" />
+                    <stop offset="100%" stopColor="#fb923c" stopOpacity="0.3" />
+                  </linearGradient>
+                  <linearGradient id="humanGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.2" />
+                  </linearGradient>
+                  <radialGradient id="humanCore">
+                    <stop offset="0%" stopColor="#f97316" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
+                  </radialGradient>
+                  <radialGradient id="humanCoreInner">
+                    <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="#f97316" stopOpacity="0.2" />
+                  </radialGradient>
+                </defs>
+              </svg>
+              
+              {/* Human label */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-8">
+                <span className="text-xs uppercase tracking-[0.3em] text-amber-400/60 font-medium">Human</span>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Center: Harmony Point - where they meet */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden lg:block z-20">
+            <div className="relative w-32 h-32">
+              {/* Blending visualization */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-amber-500/10 via-purple-500/10 to-cyan-500/10 animate-pulse-harmony blur-xl" />
+              <div className="absolute inset-4 rounded-full border border-white/10 backdrop-blur-sm flex items-center justify-center">
+                <div className="text-center">
+                  <Sparkles className="w-6 h-6 text-white/60 mx-auto mb-1" />
+                  <span className="text-[10px] text-white/40 uppercase tracking-wider">Harmony</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: AI Voice Visualization */}
+          <ScrollReveal delay={200} className="relative flex justify-center lg:justify-start">
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80">
+              {/* Cool geometric patterns - AI voice */}
+              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200">
+                {/* Geometric precision lines */}
+                <polygon
+                  points="100,30 130,50 130,90 100,110 70,90 70,50"
+                  fill="none"
+                  stroke="url(#aiGradient1)"
+                  strokeWidth="1.5"
+                  className="animate-ai-rotate"
+                  style={{ transformOrigin: '100px 70px' }}
+                />
+                <polygon
+                  points="100,90 140,115 140,165 100,190 60,165 60,115"
+                  fill="none"
+                  stroke="url(#aiGradient2)"
+                  strokeWidth="1"
+                  opacity="0.6"
+                  className="animate-ai-rotate-reverse"
+                  style={{ transformOrigin: '100px 140px' }}
+                />
+                
+                {/* Connection nodes */}
+                {[[100, 30], [130, 50], [130, 90], [100, 110], [70, 90], [70, 50]].map(([x, y], i) => (
+                  <circle
                     key={i}
-                    className="w-[3px] rounded-full bg-gradient-to-t from-cyan-400 via-blue-400 to-purple-400 animate-voice-bar"
-                    style={{
-                      animationDelay: `${i * 0.05}s`,
-                      height: `${20 + Math.sin((i / 24) * Math.PI) * 80}%`,
-                    }}
+                    cx={x}
+                    cy={y}
+                    r="3"
+                    fill="#06b6d4"
+                    className="animate-pulse"
+                    style={{ animationDelay: `${i * 0.2}s` }}
                   />
                 ))}
+                
+                {/* Core cool glow */}
+                <circle cx="100" cy="100" r="35" fill="url(#aiCore)" className="animate-pulse-cool" />
+                <circle cx="100" cy="100" r="20" fill="url(#aiCoreInner)" />
+                
+                {/* Data flow lines */}
+                <line x1="100" y1="30" x2="100" y2="100" stroke="url(#aiGradient1)" strokeWidth="1" strokeDasharray="4 4" className="animate-data-flow" />
+                
+                <defs>
+                  <linearGradient id="aiGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.8" />
+                    <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.3" />
+                  </linearGradient>
+                  <linearGradient id="aiGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.2" />
+                  </linearGradient>
+                  <radialGradient id="aiCore">
+                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#06b6d4" stopOpacity="0" />
+                  </radialGradient>
+                  <radialGradient id="aiCoreInner">
+                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.2" />
+                  </radialGradient>
+                </defs>
+              </svg>
+              
+              {/* AI label */}
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-8">
+                <span className="text-xs uppercase tracking-[0.3em] text-cyan-400/60 font-medium">AI</span>
               </div>
             </div>
-            
-            {/* Inner glow */}
-            <div className="absolute inset-0 bg-gradient-radial from-white/10 via-transparent to-transparent" />
-          </div>
+          </ScrollReveal>
+        </div>
+
+        {/* Hero Text Content */}
+        <div className="text-center mt-8 lg:mt-0">
+          <ScrollReveal delay={300}>
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extralight tracking-tight text-white mb-4">
+              Human <span className="text-white/40">+</span> AI
+            </h1>
+          </ScrollReveal>
           
-          {/* Particle ring around sphere */}
-          <div className="absolute inset-0 animate-spin-slow">
-            {[...Array(12)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-2 h-2 rounded-full bg-cyan-400/60 blur-[1px]"
-                style={{
-                  left: `${50 + 45 * Math.cos((i / 12) * Math.PI * 2)}%`,
-                  top: `${50 + 45 * Math.sin((i / 12) * Math.PI * 2)}%`,
-                  transform: 'translate(-50%, -50%)',
-                }}
-              />
-            ))}
-          </div>
-        </div>
-        
-        {/* Floating icon orbs */}
-        <div className="absolute w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500/30 to-cyan-600/20 backdrop-blur-sm border border-cyan-500/30 flex items-center justify-center animate-float-orbit-1" style={{ left: '10%', top: '20%' }}>
-          <Mic className="w-5 h-5 text-cyan-400" />
-        </div>
-        <div className="absolute w-10 h-10 rounded-full bg-gradient-to-br from-purple-500/30 to-purple-600/20 backdrop-blur-sm border border-purple-500/30 flex items-center justify-center animate-float-orbit-2" style={{ right: '15%', top: '30%' }}>
-          <Globe className="w-4 h-4 text-purple-400" />
-        </div>
-        <div className="absolute w-11 h-11 rounded-full bg-gradient-to-br from-blue-500/30 to-blue-600/20 backdrop-blur-sm border border-blue-500/30 flex items-center justify-center animate-float-orbit-3" style={{ right: '10%', bottom: '25%' }}>
-          <Clock className="w-5 h-5 text-blue-400" />
-        </div>
-        <div className="absolute w-10 h-10 rounded-full bg-gradient-to-br from-pink-500/30 to-pink-600/20 backdrop-blur-sm border border-pink-500/30 flex items-center justify-center animate-float-orbit-4" style={{ left: '15%', bottom: '30%' }}>
-          <Shield className="w-4 h-4 text-pink-400" />
-        </div>
-      </div>
+          <ScrollReveal delay={400}>
+            <p className="text-2xl sm:text-3xl md:text-4xl font-light text-white/60 mb-8">
+              In Perfect Harmony
+            </p>
+          </ScrollReveal>
+          
+          <ScrollReveal delay={500}>
+            <p className="text-zinc-500 text-lg max-w-xl mx-auto mb-12">
+              Voice AI that doesn't replace human connection—it amplifies it.
+            </p>
+          </ScrollReveal>
 
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-        <ScrollReveal>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.06] mb-8 backdrop-blur-sm">
-            <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-sm text-zinc-400">Powered by Gemini 2.0</span>
-          </div>
-        </ScrollReveal>
-
-        {/* Massive headline with artistic treatment */}
-        <ScrollReveal delay={100}>
-          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tighter mb-8">
-            <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-shift">
-              Voice AI
-            </span>
-            <span className="block text-white/90 text-[0.7em] font-light tracking-tight">
-              That Sounds
-            </span>
-            <span className="block text-transparent text-[0.85em]" style={{
-              WebkitTextStroke: '1px rgba(255,255,255,0.3)',
-            }}>
-              Human.
-            </span>
-          </h1>
-        </ScrollReveal>
-
-        <ScrollReveal delay={200}>
-          <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
-            Enterprise-grade conversational AI that transforms customer interactions with natural, intelligent voice agents.
-          </p>
-        </ScrollReveal>
-
-        {/* CTA on glass platform */}
-        <ScrollReveal delay={300}>
-          <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.05] backdrop-blur-sm">
-            <button className="group relative px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold text-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-[1.02]">
-              <span className="relative z-10 flex items-center gap-2">
-                Get Started
+          {/* CTAs */}
+          <ScrollReveal delay={600}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button className="group px-8 py-4 bg-white text-[#050507] font-medium rounded-full flex items-center gap-3 hover:bg-white/90 transition-all duration-300">
+                Experience the Difference
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-            </button>
-            <button className="px-8 py-4 rounded-xl border border-white/10 text-white font-semibold text-sm flex items-center gap-2 hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300">
-              <Play className="w-4 h-4" />
-              Watch Demo
-            </button>
-          </div>
-        </ScrollReveal>
+              </button>
+              <button className="px-8 py-4 border border-white/10 text-white/80 font-medium rounded-full flex items-center gap-3 hover:bg-white/5 hover:border-white/20 transition-all duration-300">
+                <Play className="w-4 h-4" />
+                Watch Demo
+              </button>
+            </div>
+          </ScrollReveal>
+        </div>
 
-        {/* Floating stat cards - asymmetric */}
-        <ScrollReveal delay={400}>
-          <div className="flex flex-wrap justify-center gap-4 mt-16 max-w-3xl mx-auto">
-            <div className="glass-stat-card translate-y-4">
-              <div className="stat-bracket" />
-              <Activity className="w-4 h-4 text-cyan-400 mb-1" />
-              <div className="text-xl font-bold text-white">99.9%</div>
-              <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Uptime</div>
-            </div>
-            <div className="glass-stat-card -translate-y-2">
-              <div className="stat-bracket" />
-              <Phone className="w-4 h-4 text-purple-400 mb-1" />
-              <div className="text-xl font-bold text-white">10K+</div>
-              <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Concurrent</div>
-            </div>
-            <div className="glass-stat-card translate-y-6">
-              <div className="stat-bracket" />
-              <Zap className="w-4 h-4 text-pink-400 mb-1" />
-              <div className="text-xl font-bold text-white">&lt;200ms</div>
-              <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Latency</div>
-            </div>
+        {/* Scroll indicator */}
+        <ScrollReveal delay={800} className="absolute bottom-8 left-1/2 -translate-x-1/2">
+          <div className="flex flex-col items-center gap-2 text-zinc-600">
+            <span className="text-xs uppercase tracking-widest">Explore</span>
+            <ChevronDown className="w-5 h-5 animate-bounce" />
           </div>
         </ScrollReveal>
       </div>
@@ -285,963 +340,683 @@ const VoiceUniverseHero = () => {
 };
 
 // =====================================================
-// FEATURES - CAPABILITY CARDS WITH MASONRY LAYOUT
+// 2. THE PROBLEM WE SOLVE - Story Section
 // =====================================================
 
-const CapabilityCard = ({
-  icon: Icon,
-  title,
-  description,
-  visualType,
-  color,
-  size = "normal",
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  description: string;
-  visualType: "waveform" | "globe" | "speedometer" | "shield" | "brain" | "network";
-  color: "cyan" | "purple" | "pink" | "blue";
-  size?: "normal" | "large" | "tall";
-}) => {
-  const colorClasses = {
-    cyan: { border: "border-cyan-500/20 hover:border-cyan-500/40", glow: "shadow-cyan-500/10 hover:shadow-cyan-500/20", text: "text-cyan-400", bg: "from-cyan-500/20 to-cyan-500/5" },
-    purple: { border: "border-purple-500/20 hover:border-purple-500/40", glow: "shadow-purple-500/10 hover:shadow-purple-500/20", text: "text-purple-400", bg: "from-purple-500/20 to-purple-500/5" },
-    pink: { border: "border-pink-500/20 hover:border-pink-500/40", glow: "shadow-pink-500/10 hover:shadow-pink-500/20", text: "text-pink-400", bg: "from-pink-500/20 to-pink-500/5" },
-    blue: { border: "border-blue-500/20 hover:border-blue-500/40", glow: "shadow-blue-500/10 hover:shadow-blue-500/20", text: "text-blue-400", bg: "from-blue-500/20 to-blue-500/5" },
-  };
+const ProblemSolutionStory = () => {
+  const [activeView, setActiveView] = useState<'old' | 'new'>('old');
 
-  const sizeClasses = {
-    normal: "col-span-1 row-span-1",
-    large: "col-span-1 md:col-span-2 row-span-1",
-    tall: "col-span-1 row-span-1 md:row-span-2",
-  };
+  return (
+    <section className="py-32 relative overflow-hidden bg-[#050507]">
+      <div className="max-w-6xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-16">
+          <span className="text-xs uppercase tracking-[0.3em] text-cyan-400/60 mb-4 block">The Transformation</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            Customer Service, Reimagined
+          </h2>
+        </ScrollReveal>
 
-  const renderVisual = () => {
-    switch (visualType) {
-      case "waveform":
-        return (
-          <div className="flex items-center justify-center gap-[2px] h-12">
-            {[...Array(16)].map((_, i) => (
-              <div
-                key={i}
-                className={`w-1 rounded-full bg-gradient-to-t ${color === 'cyan' ? 'from-cyan-500 to-cyan-300' : color === 'purple' ? 'from-purple-500 to-purple-300' : 'from-blue-500 to-blue-300'} animate-voice-bar`}
-                style={{
-                  animationDelay: `${i * 0.08}s`,
-                  height: `${30 + Math.sin((i / 16) * Math.PI) * 70}%`,
-                }}
-              />
-            ))}
+        {/* Toggle Switch */}
+        <ScrollReveal delay={100} className="flex justify-center mb-12">
+          <div className="inline-flex bg-white/[0.03] border border-white/[0.06] rounded-full p-1">
+            <button
+              onClick={() => setActiveView('old')}
+              className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
+                activeView === 'old'
+                  ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                  : 'text-zinc-500 hover:text-white'
+              }`}
+            >
+              The Old Way
+            </button>
+            <button
+              onClick={() => setActiveView('new')}
+              className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
+                activeView === 'new'
+                  ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30'
+                  : 'text-zinc-500 hover:text-white'
+              }`}
+            >
+              With AskLena
+            </button>
           </div>
-        );
-      case "globe":
-        return (
-          <div className="relative w-16 h-16">
-            <div className="absolute inset-0 rounded-full border border-blue-500/30 animate-spin-slow" />
-            <div className="absolute inset-2 rounded-full border border-dashed border-cyan-500/20 animate-reverse-spin" />
-            <div className="absolute inset-4 rounded-full bg-gradient-to-br from-blue-500/30 to-cyan-500/20" />
-            {[...Array(5)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"
-                style={{
-                  left: `${30 + Math.random() * 40}%`,
-                  top: `${30 + Math.random() * 40}%`,
-                  animationDelay: `${i * 0.3}s`,
-                }}
-              />
-            ))}
-          </div>
-        );
-      case "speedometer":
-        return (
-          <div className="relative w-16 h-16">
-            <svg viewBox="0 0 100 100" className="w-full h-full">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(139,92,246,0.2)" strokeWidth="6" />
-              <circle cx="50" cy="50" r="40" fill="none" stroke="url(#speedGradient)" strokeWidth="6" strokeDasharray="220" strokeDashoffset="55" strokeLinecap="round" className="animate-speed-fill" />
-              <defs>
-                <linearGradient id="speedGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#06b6d4" />
-                  <stop offset="100%" stopColor="#8b5cf6" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Zap className="w-5 h-5 text-purple-400" />
+        </ScrollReveal>
+
+        {/* Comparison Content */}
+        <div className="relative">
+          {/* Old Way */}
+          <div className={`transition-all duration-500 ${activeView === 'old' ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'}`}>
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                {
+                  icon: Clock,
+                  title: "Endless Wait Times",
+                  description: "Customers stuck on hold for 15+ minutes, frustration building with every passing second.",
+                  stat: "15+ min",
+                  color: "red"
+                },
+                {
+                  icon: Users,
+                  title: "Overwhelmed Teams",
+                  description: "Support agents juggling multiple calls, unable to give each customer the attention they deserve.",
+                  stat: "300%",
+                  statLabel: "burnout rate",
+                  color: "red"
+                },
+                {
+                  icon: TrendingUp,
+                  title: "Rising Costs",
+                  description: "Scaling support means hiring more people, training, infrastructure—costs spiral out of control.",
+                  stat: "$25+",
+                  statLabel: "per interaction",
+                  color: "red"
+                }
+              ].map((item, i) => (
+                <ScrollReveal key={item.title} delay={i * 100}>
+                  <div className="p-8 rounded-2xl bg-red-500/[0.03] border border-red-500/10 hover:border-red-500/20 transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-6">
+                      <item.icon className="w-6 h-6 text-red-400" />
+                    </div>
+                    <h3 className="text-xl font-medium text-white mb-3">{item.title}</h3>
+                    <p className="text-zinc-500 text-sm leading-relaxed mb-6">{item.description}</p>
+                    <div className="pt-4 border-t border-red-500/10">
+                      <span className="text-2xl font-light text-red-400">{item.stat}</span>
+                      {item.statLabel && <span className="text-xs text-zinc-600 ml-2">{item.statLabel}</span>}
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
             </div>
           </div>
-        );
-      case "shield":
-        return (
-          <div className="relative w-16 h-16">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Shield className="w-10 h-10 text-cyan-500/30" />
-            </div>
-            <div className="absolute inset-0 flex items-center justify-center animate-pulse">
-              <Shield className="w-8 h-8 text-cyan-400" />
-            </div>
-            <div className="absolute inset-0 animate-shield-scan">
-              <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+
+          {/* New Way */}
+          <div className={`transition-all duration-500 ${activeView === 'new' ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'}`}>
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                {
+                  icon: Zap,
+                  title: "Instant Response",
+                  description: "Customers connected immediately, 24/7. No more waiting, no more frustration.",
+                  stat: "<1s",
+                  color: "cyan"
+                },
+                {
+                  icon: Heart,
+                  title: "Happy Teams",
+                  description: "AI handles routine queries, letting your team focus on complex, meaningful interactions.",
+                  stat: "85%",
+                  statLabel: "satisfaction",
+                  color: "cyan"
+                },
+                {
+                  icon: TrendingUp,
+                  title: "Dramatic Savings",
+                  description: "Handle 10x the volume at a fraction of the cost. Scale instantly, pay only for what you use.",
+                  stat: "$0.50",
+                  statLabel: "per minute",
+                  color: "cyan"
+                }
+              ].map((item, i) => (
+                <ScrollReveal key={item.title} delay={i * 100}>
+                  <div className="p-8 rounded-2xl bg-cyan-500/[0.03] border border-cyan-500/10 hover:border-cyan-500/20 transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-6">
+                      <item.icon className="w-6 h-6 text-cyan-400" />
+                    </div>
+                    <h3 className="text-xl font-medium text-white mb-3">{item.title}</h3>
+                    <p className="text-zinc-500 text-sm leading-relaxed mb-6">{item.description}</p>
+                    <div className="pt-4 border-t border-cyan-500/10">
+                      <span className="text-2xl font-light text-cyan-400">{item.stat}</span>
+                      {item.statLabel && <span className="text-xs text-zinc-600 ml-2">{item.statLabel}</span>}
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
             </div>
           </div>
-        );
-      case "brain":
-        return (
-          <div className="relative w-16 h-16">
-            <Brain className="w-full h-full text-purple-500/20" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-purple-400 animate-pulse" />
-            </div>
-            {[...Array(4)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-1.5 h-1.5 rounded-full bg-purple-400/60 animate-neural-pulse"
-                style={{
-                  left: `${20 + i * 20}%`,
-                  top: `${30 + (i % 2) * 40}%`,
-                  animationDelay: `${i * 0.2}s`,
-                }}
-              />
-            ))}
-          </div>
-        );
-      case "network":
-        return (
-          <div className="relative w-16 h-16">
-            {[...Array(6)].map((_, i) => {
-              const angle = (i / 6) * Math.PI * 2;
-              const x = 50 + 30 * Math.cos(angle);
-              const y = 50 + 30 * Math.sin(angle);
-              return (
-                <div
-                  key={i}
-                  className="absolute w-2 h-2 rounded-full bg-pink-400 animate-pulse"
-                  style={{
-                    left: `${x}%`,
-                    top: `${y}%`,
-                    transform: 'translate(-50%, -50%)',
-                    animationDelay: `${i * 0.15}s`,
-                  }}
-                />
-              );
-            })}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-pink-500" />
-            </div>
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100">
-              {[...Array(6)].map((_, i) => {
-                const angle = (i / 6) * Math.PI * 2;
-                const x = 50 + 30 * Math.cos(angle);
-                const y = 50 + 30 * Math.sin(angle);
-                return (
-                  <line key={i} x1="50" y1="50" x2={x} y2={y} stroke="rgba(236,72,153,0.3)" strokeWidth="1" />
-                );
-              })}
-            </svg>
-          </div>
-        );
-      default:
-        return <Icon className={`w-8 h-8 ${colorClasses[color].text}`} />;
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// =====================================================
+// 3. THE VOICE EXPERIENCE - Interactive Demo Journey
+// =====================================================
+
+const VoiceExperienceJourney = () => {
+  const [activeStep, setActiveStep] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  const steps = [
+    {
+      id: 0,
+      title: "Customer Calls",
+      description: "A customer dials in with a question about their order status.",
+      visual: "call",
+      transcript: '"Hi, I\'m calling about my order #45782..."'
+    },
+    {
+      id: 1,
+      title: "Lena Understands",
+      description: "Natural language processing identifies intent and retrieves context in milliseconds.",
+      visual: "process",
+      transcript: "Intent: Order Status | Customer: John D. | Order: #45782 | Status: In Transit"
+    },
+    {
+      id: 2,
+      title: "Instant Response",
+      description: "Lena responds naturally, with the exact information the customer needs.",
+      visual: "respond",
+      transcript: '"Hi John! Your order #45782 is currently in transit and will arrive tomorrow by 5 PM."'
+    },
+    {
+      id: 3,
+      title: "Action Taken",
+      description: "Automatically sends tracking link, updates CRM, logs interaction—seamlessly.",
+      visual: "action",
+      transcript: "✓ SMS sent with tracking link\n✓ CRM updated\n✓ Interaction logged"
     }
-  };
-
-  return (
-    <div
-      className={`${sizeClasses[size]} group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1220] to-[#080c14] border ${colorClasses[color].border} p-6 transition-all duration-500 hover:translate-y-[-8px] hover:shadow-2xl ${colorClasses[color].glow}`}
-    >
-      {/* Gradient overlay on hover */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${colorClasses[color].bg} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-      
-      {/* Content */}
-      <div className="relative z-10">
-        <div className="mb-4">
-          {renderVisual()}
-        </div>
-        <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
-        <p className="text-zinc-400 text-sm leading-relaxed">{description}</p>
-        
-        {/* Reveal detail on hover */}
-        <div className="mt-4 pt-4 border-t border-white/[0.05] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="flex items-center gap-2 text-xs text-zinc-500">
-            <div className={`w-1.5 h-1.5 rounded-full ${color === 'cyan' ? 'bg-cyan-400' : color === 'purple' ? 'bg-purple-400' : color === 'pink' ? 'bg-pink-400' : 'bg-blue-400'}`} />
-            <span>Learn more</span>
-            <ArrowRight className="w-3 h-3" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const FeaturesSection = () => {
-  const features = [
-    {
-      icon: Languages,
-      title: "Natural Speech",
-      description: "Supports 40+ languages with native-level fluency and natural conversation flow.",
-      visualType: "waveform" as const,
-      color: "cyan" as const,
-      size: "large" as const,
-    },
-    {
-      icon: Brain,
-      title: "Contextual Intelligence",
-      description: "Understands context and intent for relevant, accurate responses.",
-      visualType: "brain" as const,
-      color: "purple" as const,
-    },
-    {
-      icon: Globe,
-      title: "Global Reach",
-      description: "Deploy worldwide with low-latency infrastructure.",
-      visualType: "globe" as const,
-      color: "blue" as const,
-    },
-    {
-      icon: Zap,
-      title: "Lightning Fast",
-      description: "Sub-200ms response times for natural, real-time conversations.",
-      visualType: "speedometer" as const,
-      color: "purple" as const,
-      size: "large" as const,
-    },
-    {
-      icon: Shield,
-      title: "Enterprise Security",
-      description: "Bank-grade encryption with SOC 2, HIPAA compliance.",
-      visualType: "shield" as const,
-      color: "cyan" as const,
-    },
-    {
-      icon: MessageSquare,
-      title: "Omnichannel Ready",
-      description: "Integrate across phone, web, mobile platforms.",
-      visualType: "network" as const,
-      color: "pink" as const,
-    },
   ];
 
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const interval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [isAutoPlaying, steps.length]);
+
   return (
-    <section className="py-24 relative" id="features">
+    <section className="py-32 relative bg-gradient-to-b from-[#050507] via-[#070709] to-[#050507]">
       <div className="max-w-6xl mx-auto px-6">
         <ScrollReveal className="text-center mb-16">
-          <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
-            Capabilities
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Everything You Need
+          <span className="text-xs uppercase tracking-[0.3em] text-purple-400/60 mb-4 block">The Experience</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            See It In Action
           </h2>
-          <p className="text-zinc-400 max-w-2xl mx-auto">
-            Powerful capabilities designed to transform your customer interactions
+          <p className="text-zinc-500 max-w-2xl mx-auto">
+            Follow a real customer journey—from first ring to resolution in seconds.
           </p>
         </ScrollReveal>
 
-        {/* Staggered masonry grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-          {features.map((feature, index) => (
-            <ScrollReveal key={feature.title} delay={index * 100}>
-              <CapabilityCard {...feature} />
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// =====================================================
-// INTEGRATIONS - CONNECTED ECOSYSTEM
-// =====================================================
-
-const IntegrationsSection = () => {
-  const integrations = [
-    { name: "Calendly", desc: "Schedule meetings from calls" },
-    { name: "Google Calendar", desc: "Sync appointments" },
-    { name: "Google Meet", desc: "Join video calls" },
-    { name: "Zoom", desc: "Virtual meetings" },
-    { name: "Google Drive", desc: "Access documents" },
-    { name: "Gmail", desc: "Send emails" },
-    { name: "HubSpot", desc: "CRM integration" },
-    { name: "Twilio", desc: "Voice infrastructure" },
-    { name: "Shopify", desc: "E-commerce orders" },
-    { name: "Odoo", desc: "ERP system" },
-  ];
-
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-  return (
-    <section className="py-24 relative overflow-hidden" id="integrations">
-      {/* Subtle grid background */}
-      <div className="absolute inset-0 opacity-[0.02]" style={{
-        backgroundImage: `radial-gradient(circle at center, rgba(6,182,212,0.3) 1px, transparent 1px)`,
-        backgroundSize: '40px 40px',
-      }} />
-
-      <div className="max-w-6xl mx-auto px-6">
-        <ScrollReveal className="text-center mb-16">
-          <span className="inline-block text-sm font-semibold text-purple-400 tracking-wider uppercase mb-4">
-            Connected
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Your Ecosystem
-          </h2>
-          <p className="text-zinc-400 max-w-2xl mx-auto">
-            Seamlessly integrate with the platforms you already use
-          </p>
-        </ScrollReveal>
-
-        {/* Orbital constellation */}
+        {/* Journey Timeline */}
         <ScrollReveal delay={200}>
-          <div className="relative h-[500px] flex items-center justify-center">
-            {/* Connection lines SVG */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 600 500">
-              {integrations.map((_, i) => {
-                const angle = (i / integrations.length) * Math.PI * 2 - Math.PI / 2;
-                const radius = 180;
-                const x = 300 + radius * Math.cos(angle);
-                const y = 250 + radius * Math.sin(angle);
-                return (
-                  <g key={i}>
-                    <line
-                      x1="300"
-                      y1="250"
-                      x2={x}
-                      y2={y}
-                      stroke={hoveredIndex === i ? "rgba(6,182,212,0.5)" : "rgba(6,182,212,0.15)"}
-                      strokeWidth={hoveredIndex === i ? "2" : "1"}
-                      strokeDasharray={hoveredIndex === i ? "0" : "4 4"}
-                      className="transition-all duration-300"
-                    />
-                    {/* Animated dot on line */}
-                    <circle r="3" fill="#06b6d4" opacity={hoveredIndex === i ? "1" : "0.5"}>
-                      <animateMotion
-                        dur="2s"
-                        repeatCount="indefinite"
-                        path={`M300,250 L${x},${y}`}
-                      />
-                    </circle>
-                  </g>
-                );
-              })}
-            </svg>
-
-            {/* Central hub */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-              <div className="relative w-32 h-32">
-                {/* Rotating rings */}
-                <div className="absolute inset-0 rounded-full border-2 border-cyan-500/30 animate-spin-slow" />
-                <div className="absolute inset-3 rounded-full border border-purple-500/20 animate-reverse-spin" />
-                
-                {/* Core */}
-                <div className="absolute inset-6 rounded-full bg-gradient-to-br from-cyan-500/30 via-blue-600/20 to-purple-500/30 backdrop-blur-sm border border-white/10 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-lg font-bold text-white">LENA</div>
-                    <div className="text-[10px] text-cyan-400 animate-pulse">CONNECTED</div>
-                  </div>
-                </div>
-                
-                {/* Pulse effect */}
-                <div className="absolute inset-0 rounded-full border border-cyan-500/20 animate-ping-slow" />
-              </div>
+          <div className="relative mb-12">
+            {/* Progress Line */}
+            <div className="absolute top-6 left-0 right-0 h-0.5 bg-white/[0.05]">
+              <div 
+                className="h-full bg-gradient-to-r from-cyan-500 to-purple-500 transition-all duration-500"
+                style={{ width: `${(activeStep / (steps.length - 1)) * 100}%` }}
+              />
             </div>
 
-            {/* Integration pods */}
-            {integrations.map((integration, i) => {
-              const angle = (i / integrations.length) * Math.PI * 2 - Math.PI / 2;
-              const radius = 180;
-              const x = 50 + (radius / 3) * Math.cos(angle);
-              const y = 50 + (radius / 2.5) * Math.sin(angle);
-              
-              return (
-                <div
-                  key={i}
-                  className="absolute z-10 group cursor-pointer"
-                  style={{
-                    left: `${x}%`,
-                    top: `${y}%`,
-                    transform: 'translate(-50%, -50%)',
-                  }}
-                  onMouseEnter={() => setHoveredIndex(i)}
-                  onMouseLeave={() => setHoveredIndex(null)}
+            {/* Steps */}
+            <div className="relative flex justify-between">
+              {steps.map((step, i) => (
+                <button
+                  key={step.id}
+                  onClick={() => { setActiveStep(i); setIsAutoPlaying(false); }}
+                  className="flex flex-col items-center group"
                 >
-                  <div className={`relative w-14 h-14 rounded-xl bg-[#0c1220] border transition-all duration-300 flex items-center justify-center ${
-                    hoveredIndex === i
-                      ? 'border-cyan-500/50 shadow-lg shadow-cyan-500/20 scale-110'
-                      : 'border-white/[0.06] hover:border-white/[0.12]'
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                    i <= activeStep 
+                      ? 'bg-gradient-to-br from-cyan-500 to-purple-500 text-white' 
+                      : 'bg-white/[0.03] border border-white/[0.06] text-zinc-600'
                   }`}>
-                    <span className="text-xs font-medium text-zinc-400 group-hover:text-white transition-colors text-center leading-tight px-1">
-                      {integration.name.split(' ')[0]}
-                    </span>
-                    
-                    {/* Tooltip */}
-                    <div className={`absolute -bottom-12 left-1/2 -translate-x-1/2 px-3 py-2 rounded-lg bg-[#0c1220] border border-cyan-500/30 transition-all duration-300 whitespace-nowrap ${
-                      hoveredIndex === i ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
-                    }`}>
-                      <div className="text-xs font-medium text-white">{integration.name}</div>
-                      <div className="text-[10px] text-zinc-400">{integration.desc}</div>
-                    </div>
+                    <span className="text-sm font-medium">{i + 1}</span>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-};
-
-// =====================================================
-// LIVE DEMO - AI COMMAND CENTER
-// =====================================================
-
-const LiveDemoSection = () => {
-  const [activeIndustry, setActiveIndustry] = useState(2);
-  const industries = ["Healthcare", "Logistics", "Financial", "Education", "HR", "Ecommerce"];
-
-  const rotateIndustry = (direction: number) => {
-    setActiveIndustry((prev) => (prev + direction + industries.length) % industries.length);
-  };
-
-  return (
-    <section className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        <ScrollReveal className="text-center mb-12">
-          <span className="inline-block text-sm font-semibold text-pink-400 tracking-wider uppercase mb-4">
-            Experience
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            AI Command Center
-          </h2>
-        </ScrollReveal>
-
-        <ScrollReveal delay={200}>
-          <div className="relative max-w-4xl mx-auto">
-            {/* Main holographic screen */}
-            <div className="relative rounded-3xl bg-gradient-to-b from-[#0c1220] to-[#080c14] border border-white/[0.06] overflow-hidden">
-              {/* Scanlines overlay */}
-              <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{
-                backgroundImage: `repeating-linear-gradient(0deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 1px, transparent 1px, transparent 2px)`,
-              }} />
-              
-              {/* Corner brackets */}
-              <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-cyan-500/40" />
-              <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-cyan-500/40" />
-              <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-cyan-500/40" />
-              <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-cyan-500/40" />
-
-              <div className="p-8 md:p-12">
-                <div className="grid md:grid-cols-2 gap-8 items-center">
-                  {/* Left - Controls */}
-                  <div>
-                    {/* Industry selector carousel */}
-                    <div className="mb-8">
-                      <div className="text-xs text-zinc-500 uppercase tracking-wider mb-3">Select Industry</div>
-                      <div className="flex items-center gap-4">
-                        <button
-                          onClick={() => rotateIndustry(-1)}
-                          className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.06] flex items-center justify-center hover:bg-white/[0.06] hover:border-cyan-500/30 transition-all"
-                        >
-                          <ChevronLeft className="w-5 h-5 text-zinc-400" />
-                        </button>
-                        
-                        <div className="flex-1 relative h-12 overflow-hidden">
-                          <div className="flex items-center justify-center gap-4">
-                            {[-1, 0, 1].map((offset) => {
-                              const index = (activeIndustry + offset + industries.length) % industries.length;
-                              const isActive = offset === 0;
-                              return (
-                                <div
-                                  key={offset}
-                                  className={`transition-all duration-300 ${
-                                    isActive
-                                      ? 'text-lg font-semibold text-white'
-                                      : 'text-sm text-zinc-600'
-                                  }`}
-                                >
-                                  {industries[index]}
-                                </div>
-                              );
-                            })}
-                          </div>
-                          {/* Active indicator bar */}
-                          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-0.5 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full" />
-                        </div>
-
-                        <button
-                          onClick={() => rotateIndustry(1)}
-                          className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.06] flex items-center justify-center hover:bg-white/[0.06] hover:border-cyan-500/30 transition-all"
-                        >
-                          <ChevronRight className="w-5 h-5 text-zinc-400" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Status displays */}
-                    <div className="grid grid-cols-3 gap-3 mb-8">
-                      <div className="px-3 py-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                        <div className="text-[10px] text-zinc-500 uppercase">Status</div>
-                        <div className="text-sm text-green-400 flex items-center gap-1.5">
-                          <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                          READY
-                        </div>
-                      </div>
-                      <div className="px-3 py-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                        <div className="text-[10px] text-zinc-500 uppercase">Latency</div>
-                        <div className="text-sm text-cyan-400">187ms</div>
-                      </div>
-                      <div className="px-3 py-2 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                        <div className="text-[10px] text-zinc-500 uppercase">Language</div>
-                        <div className="text-sm text-white">EN-US</div>
-                      </div>
-                    </div>
-
-                    {/* Call button */}
-                    <button className="w-full group relative py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25">
-                      <span className="relative z-10 flex items-center justify-center gap-2">
-                        <Phone className="w-5 h-5" />
-                        Start Demo Call
-                      </span>
-                      {/* Ripple effect on hover */}
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <div className="w-full h-full bg-white/10 animate-ripple" />
-                      </div>
-                    </button>
-                  </div>
-
-                  {/* Right - AI Avatar visualization */}
-                  <div className="flex justify-center">
-                    <div className="relative w-48 h-64">
-                      {/* Avatar silhouette made of particles */}
-                      <div className="absolute inset-0 flex flex-col items-center">
-                        {/* Head */}
-                        <div className="relative w-20 h-20 rounded-full">
-                          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 backdrop-blur-sm border border-white/10" />
-                          {/* Neural network pattern in head */}
-                          <svg className="absolute inset-0 w-full h-full p-3" viewBox="0 0 100 100">
-                            {[...Array(8)].map((_, i) => {
-                              const x = 20 + Math.random() * 60;
-                              const y = 20 + Math.random() * 60;
-                              return (
-                                <g key={i}>
-                                  <circle cx={x} cy={y} r="3" fill="rgba(6,182,212,0.6)" className="animate-pulse" style={{ animationDelay: `${i * 0.2}s` }} />
-                                  <line x1="50" y1="50" x2={x} y2={y} stroke="rgba(6,182,212,0.2)" strokeWidth="1" />
-                                </g>
-                              );
-                            })}
-                          </svg>
-                        </div>
-                        
-                        {/* Body/torso area with waveform */}
-                        <div className="relative w-32 h-32 mt-4">
-                          <div className="absolute inset-0 rounded-t-full bg-gradient-to-b from-cyan-500/10 to-transparent border-t border-l border-r border-white/[0.05]" />
-                          {/* Voice waveform where mouth would be */}
-                          <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-[1px]">
-                            {[...Array(12)].map((_, i) => (
-                              <div
-                                key={i}
-                                className="w-1 rounded-full bg-cyan-400 animate-voice-bar"
-                                style={{
-                                  animationDelay: `${i * 0.05}s`,
-                                  height: `${8 + Math.sin((i / 12) * Math.PI) * 16}px`,
-                                }}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                      
-                      {/* Floating particles */}
-                      {[...Array(20)].map((_, i) => (
-                        <div
-                          key={i}
-                          className="absolute w-1 h-1 rounded-full bg-cyan-400/40 animate-float-particle"
-                          style={{
-                            left: `${20 + Math.random() * 60}%`,
-                            top: `${10 + Math.random() * 80}%`,
-                            animationDelay: `${Math.random() * 3}s`,
-                            animationDuration: `${3 + Math.random() * 2}s`,
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Radar sweep background effect */}
-              <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px]">
-                  <div className="absolute inset-0 rounded-full animate-radar-sweep" style={{
-                    background: 'conic-gradient(from 0deg, transparent 0deg, rgba(6,182,212,0.3) 30deg, transparent 60deg)',
-                  }} />
-                </div>
-              </div>
+                  <span className={`mt-3 text-xs uppercase tracking-wider transition-colors ${
+                    i === activeStep ? 'text-white' : 'text-zinc-600'
+                  }`}>
+                    {step.title}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </ScrollReveal>
-      </div>
-    </section>
-  );
-};
 
-// =====================================================
-// STATS - MISSION CONTROL DASHBOARD
-// =====================================================
+        {/* Active Step Content */}
+        <ScrollReveal delay={300}>
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* Visualization */}
+            <div className="relative h-80 rounded-2xl bg-white/[0.02] border border-white/[0.06] overflow-hidden">
+              {/* Call visualization */}
+              {activeStep === 0 && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="relative">
+                    <div className="w-24 h-24 rounded-full bg-green-500/20 animate-ping-slow" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <Phone className="w-10 h-10 text-green-400" />
+                    </div>
+                  </div>
+                </div>
+              )}
 
-const StatHologram = ({
-  value,
-  suffix,
-  label,
-  visual,
-}: {
-  value: number;
-  suffix: string;
-  label: string;
-  visual: React.ReactNode;
-}) => {
-  const { count, ref } = useAnimatedCounter(value, 2000);
+              {/* Processing visualization */}
+              {activeStep === 1 && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="relative w-32 h-32">
+                    {/* Neural network nodes */}
+                    <svg className="w-full h-full" viewBox="0 0 100 100">
+                      {[[50, 20], [20, 50], [80, 50], [35, 80], [65, 80]].map(([x, y], i) => (
+                        <g key={i}>
+                          <circle cx={x} cy={y} r="6" fill="rgba(139,92,246,0.3)" className="animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />
+                          <circle cx={x} cy={y} r="3" fill="#8b5cf6" />
+                          <line x1="50" y1="50" x2={x} y2={y} stroke="rgba(139,92,246,0.3)" strokeWidth="1" />
+                        </g>
+                      ))}
+                      <circle cx="50" cy="50" r="8" fill="#8b5cf6" className="animate-pulse" />
+                    </svg>
+                    <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs text-purple-400">Processing...</div>
+                  </div>
+                </div>
+              )}
 
-  return (
-    <div ref={ref} className="relative group">
-      {/* Holographic display unit */}
-      <div className="relative p-6 rounded-2xl bg-gradient-to-b from-[#0c1220] to-[#080c14] border border-white/[0.06] overflow-hidden transition-all duration-300 group-hover:border-cyan-500/30">
-        {/* Corner brackets */}
-        <div className="absolute top-2 left-2 w-4 h-4 border-l border-t border-cyan-500/40" />
-        <div className="absolute top-2 right-2 w-4 h-4 border-r border-t border-cyan-500/40" />
-        <div className="absolute bottom-2 left-2 w-4 h-4 border-l border-b border-cyan-500/40" />
-        <div className="absolute bottom-2 right-2 w-4 h-4 border-r border-b border-cyan-500/40" />
-
-        {/* Scanline effect */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent animate-scan-line" />
-        </div>
-
-        {/* Visual */}
-        <div className="flex justify-center mb-4">
-          {visual}
-        </div>
-
-        {/* Number */}
-        <div className="text-center">
-          <div className="text-4xl md:text-5xl font-bold text-white mb-1 font-mono">
-            {value === 99.9 ? "99.9" : count}
-            <span className="text-cyan-400">{suffix}</span>
-          </div>
-          <div className="text-xs text-zinc-500 uppercase tracking-wider">{label}</div>
-        </div>
-
-        {/* Progress ring behind */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-          <svg className="w-32 h-32" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(6,182,212,0.3)" strokeWidth="2" />
-            <circle
-              cx="50"
-              cy="50"
-              r="45"
-              fill="none"
-              stroke="#06b6d4"
-              strokeWidth="2"
-              strokeDasharray="283"
-              strokeDashoffset="28"
-              className="animate-progress-fill"
-            />
-          </svg>
-        </div>
-
-        {/* Pulse effect */}
-        <div className="absolute inset-0 rounded-2xl border border-cyan-500/20 animate-stat-pulse opacity-0 group-hover:opacity-100" />
-      </div>
-
-      {/* Binary/hex data stream background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden opacity-20 pointer-events-none">
-        <div className="absolute left-1/2 top-0 text-[8px] text-cyan-500/30 font-mono whitespace-nowrap animate-data-stream">
-          01001010 11010101 00101010
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const StatsSection = () => {
-  return (
-    <section className="py-24 relative overflow-hidden">
-      {/* Unique section shape with clip-path */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0c1220] via-[#0f1628] to-[#0c1220]" style={{
-        clipPath: 'polygon(0 5%, 100% 0, 100% 95%, 0 100%)',
-      }} />
-      
-      {/* Connection lines between stats */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-20">
-        <line x1="25%" y1="50%" x2="40%" y2="50%" stroke="#06b6d4" strokeWidth="1" strokeDasharray="4 4" />
-        <line x1="40%" y1="50%" x2="60%" y2="50%" stroke="#06b6d4" strokeWidth="1" strokeDasharray="4 4" />
-        <line x1="60%" y1="50%" x2="75%" y2="50%" stroke="#06b6d4" strokeWidth="1" strokeDasharray="4 4" />
-      </svg>
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <ScrollReveal className="text-center mb-12">
-          <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
-            Performance
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
-            Mission Control
-          </h2>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <ScrollReveal delay={0}>
-            <StatHologram
-              value={40}
-              suffix="+"
-              label="Languages"
-              visual={
-                <div className="relative w-12 h-12">
-                  <Globe className="w-full h-full text-cyan-500/30" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    {['EN', 'JP', 'ES', 'DE'].map((lang, i) => (
+              {/* Response visualization */}
+              {activeStep === 2 && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="flex items-center gap-1">
+                    {[...Array(16)].map((_, i) => (
                       <div
-                        key={lang}
-                        className="absolute text-[8px] text-cyan-400 animate-float-tag"
+                        key={i}
+                        className="w-1.5 rounded-full bg-cyan-400 animate-voice-bar"
                         style={{
-                          left: `${30 + i * 15}%`,
-                          top: `${20 + (i % 2) * 50}%`,
-                          animationDelay: `${i * 0.3}s`,
+                          height: `${20 + Math.sin((i / 16) * Math.PI) * 40}px`,
+                          animationDelay: `${i * 0.05}s`
                         }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Action visualization */}
+              {activeStep === 3 && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="space-y-4">
+                    {['SMS Sent', 'CRM Updated', 'Logged'].map((action, i) => (
+                      <div 
+                        key={action}
+                        className="flex items-center gap-3 px-6 py-3 rounded-lg bg-green-500/10 border border-green-500/20 animate-fade-in-up"
+                        style={{ animationDelay: `${i * 0.2}s` }}
                       >
-                        {lang}
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-white">{action}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-              }
-            />
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <StatHologram
-              value={800}
-              suffix="ms"
-              label="Response Time"
-              visual={
-                <div className="relative w-12 h-12">
-                  <svg viewBox="0 0 100 100" className="w-full h-full">
-                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(139,92,246,0.2)" strokeWidth="8" />
-                    <circle cx="50" cy="50" r="40" fill="none" stroke="#8b5cf6" strokeWidth="8" strokeDasharray="251" strokeDashoffset="25" strokeLinecap="round" className="animate-speed-meter" />
-                  </svg>
-                  <Zap className="absolute inset-0 m-auto w-5 h-5 text-purple-400" />
-                </div>
-              }
-            />
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
-            <StatHologram
-              value={99.9}
-              suffix="%"
-              label="Uptime"
-              visual={
-                <div className="relative w-12 h-12 flex items-center justify-center gap-1">
-                  {[...Array(4)].map((_, i) => (
-                    <div key={i} className="flex flex-col gap-1">
-                      {[...Array(3)].map((_, j) => (
-                        <div
-                          key={j}
-                          className="w-2 h-2 rounded-sm bg-green-500 animate-pulse"
-                          style={{ animationDelay: `${(i + j) * 0.1}s` }}
-                        />
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              }
-            />
-          </ScrollReveal>
-          <ScrollReveal delay={300}>
-            <StatHologram
-              value={10}
-              suffix="M+"
-              label="Conversations"
-              visual={
-                <div className="relative w-12 h-12">
-                  <MessageSquare className="w-full h-full text-pink-500/30" />
-                  <div className="absolute top-1 right-1 w-3 h-3 rounded-full bg-pink-500 flex items-center justify-center">
-                    <div className="text-[6px] text-white font-bold">∞</div>
-                  </div>
-                </div>
-              }
-            />
-          </ScrollReveal>
-        </div>
+              )}
+
+              {/* Latency display */}
+              <div className="absolute bottom-4 right-4 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.06]">
+                <span className="text-xs text-zinc-500">Latency: </span>
+                <span className="text-xs text-cyan-400 font-mono">187ms</span>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div>
+              <h3 className="text-2xl font-medium text-white mb-4">{steps[activeStep].title}</h3>
+              <p className="text-zinc-400 mb-6">{steps[activeStep].description}</p>
+              
+              {/* Transcript */}
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] font-mono text-sm">
+                <div className="text-zinc-500 text-xs mb-2">// Transcript</div>
+                <div className="text-cyan-400 whitespace-pre-line">{steps[activeStep].transcript}</div>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
 };
 
 // =====================================================
-// SECURITY - CYBER FORTRESS
+// 4. GLOBAL IMPACT - World Map Visualization
 // =====================================================
 
-const SecuritySection = () => {
+const GlobalImpactSection = () => {
+  const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
+  const conversationsCounter = useAnimatedCounter(2847, 3000);
+
+  const regions = [
+    { name: "North America", x: 25, y: 35, calls: "2.4M", languages: ["English", "Spanish", "French"] },
+    { name: "Europe", x: 52, y: 30, calls: "1.8M", languages: ["German", "French", "Italian", "Spanish"] },
+    { name: "Asia Pacific", x: 75, y: 45, calls: "3.2M", languages: ["Japanese", "Mandarin", "Korean", "Hindi"] },
+    { name: "Latin America", x: 30, y: 65, calls: "890K", languages: ["Spanish", "Portuguese"] },
+    { name: "Middle East", x: 58, y: 45, calls: "420K", languages: ["Arabic", "Hebrew", "Turkish"] },
+  ];
+
+  const languages = [
+    "English", "Spanish", "Mandarin", "Japanese", "German", "French", "Portuguese", "Korean",
+    "Arabic", "Hindi", "Italian", "Dutch", "Russian", "Polish", "Turkish", "Vietnamese",
+    "Thai", "Indonesian", "Greek", "Czech"
+  ];
+
+  return (
+    <section className="py-32 relative overflow-hidden bg-[#050507]">
+      <div className="max-w-7xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-16">
+          <span className="text-xs uppercase tracking-[0.3em] text-cyan-400/60 mb-4 block">Global Reach</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            Conversations Worldwide
+          </h2>
+        </ScrollReveal>
+
+        {/* Map Visualization */}
+        <ScrollReveal delay={200}>
+          <div className="relative h-[500px] rounded-3xl bg-white/[0.01] border border-white/[0.04] overflow-hidden">
+            {/* Simplified world map using dots */}
+            <div className="absolute inset-0">
+              {/* Grid pattern */}
+              <div className="absolute inset-0 opacity-[0.02]" style={{
+                backgroundImage: `radial-gradient(circle at center, rgba(6,182,212,0.5) 1px, transparent 1px)`,
+                backgroundSize: '30px 30px',
+              }} />
+              
+              {/* Region nodes */}
+              {regions.map((region) => (
+                <div
+                  key={region.name}
+                  className="absolute group cursor-pointer"
+                  style={{ left: `${region.x}%`, top: `${region.y}%`, transform: 'translate(-50%, -50%)' }}
+                  onMouseEnter={() => setHoveredRegion(region.name)}
+                  onMouseLeave={() => setHoveredRegion(null)}
+                >
+                  {/* Pulse effect */}
+                  <div className="absolute inset-0 w-16 h-16 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
+                    <div className="absolute inset-0 rounded-full bg-cyan-500/20 animate-ping-slow" />
+                  </div>
+                  
+                  {/* Node */}
+                  <div className={`relative w-4 h-4 rounded-full transition-all duration-300 ${
+                    hoveredRegion === region.name 
+                      ? 'bg-cyan-400 scale-150 shadow-lg shadow-cyan-500/50' 
+                      : 'bg-cyan-500/60'
+                  }`} />
+                  
+                  {/* Tooltip */}
+                  <div className={`absolute left-1/2 -translate-x-1/2 bottom-full mb-4 px-4 py-3 rounded-xl bg-[#0a0a0f] border border-cyan-500/20 transition-all duration-300 whitespace-nowrap z-20 ${
+                    hoveredRegion === region.name ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
+                  }`}>
+                    <div className="text-white font-medium mb-1">{region.name}</div>
+                    <div className="text-cyan-400 text-sm">{region.calls} calls/month</div>
+                    <div className="text-zinc-500 text-xs mt-1">{region.languages.slice(0, 2).join(", ")}...</div>
+                  </div>
+                </div>
+              ))}
+
+              {/* Connection lines between regions */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                {regions.map((r1, i) => 
+                  regions.slice(i + 1).map((r2, j) => (
+                    <line
+                      key={`${i}-${j}`}
+                      x1={`${r1.x}%`}
+                      y1={`${r1.y}%`}
+                      x2={`${r2.x}%`}
+                      y2={`${r2.y}%`}
+                      stroke="rgba(6,182,212,0.1)"
+                      strokeWidth="1"
+                      strokeDasharray="4 4"
+                    />
+                  ))
+                )}
+              </svg>
+            </div>
+
+            {/* Live counter */}
+            <div className="absolute bottom-6 left-6 px-6 py-4 rounded-xl bg-black/50 backdrop-blur-sm border border-white/[0.06]">
+              <div className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Conversations happening now</div>
+              <div className="text-3xl font-light text-cyan-400" ref={conversationsCounter.ref}>
+                {conversationsCounter.count.toLocaleString()}
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* Language Cloud */}
+        <ScrollReveal delay={400}>
+          <div className="mt-12 text-center">
+            <div className="text-sm text-zinc-500 mb-6">Supporting 40+ languages including:</div>
+            <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+              {languages.map((lang, i) => (
+                <span
+                  key={lang}
+                  className="px-4 py-2 rounded-full bg-white/[0.02] border border-white/[0.04] text-sm text-zinc-400 hover:border-cyan-500/30 hover:text-white transition-all duration-300"
+                  style={{ animationDelay: `${i * 50}ms` }}
+                >
+                  {lang}
+                </span>
+              ))}
+              <span className="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm text-cyan-400">
+                +20 more
+              </span>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
+
+// =====================================================
+// 5. THE ECOSYSTEM - Business Integration Visualization
+// =====================================================
+
+const EcosystemSection = () => {
+  const [activeDepartment, setActiveDepartment] = useState<string | null>(null);
+
+  const departments = [
+    { 
+      id: 'sales',
+      name: 'Sales', 
+      icon: Briefcase, 
+      color: 'cyan',
+      integrations: ['Salesforce', 'HubSpot', 'Calendly'],
+      useCase: 'Qualify leads, schedule demos, follow up automatically'
+    },
+    { 
+      id: 'support',
+      name: 'Support', 
+      icon: Headphones, 
+      color: 'purple',
+      integrations: ['Zendesk', 'Intercom', 'Freshdesk'],
+      useCase: 'Handle tickets, answer FAQs, escalate intelligently'
+    },
+    { 
+      id: 'hr',
+      name: 'HR', 
+      icon: Users, 
+      color: 'pink',
+      integrations: ['Workday', 'BambooHR', 'Greenhouse'],
+      useCase: 'Screen candidates, schedule interviews, onboard new hires'
+    },
+    { 
+      id: 'operations',
+      name: 'Operations', 
+      icon: Truck, 
+      color: 'blue',
+      integrations: ['Shopify', 'Odoo', 'SAP'],
+      useCase: 'Track orders, manage inventory, coordinate logistics'
+    },
+  ];
+
+  return (
+    <section className="py-32 relative bg-gradient-to-b from-[#050507] via-[#060608] to-[#050507]">
+      <div className="max-w-6xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-16">
+          <span className="text-xs uppercase tracking-[0.3em] text-purple-400/60 mb-4 block">Integration</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            Your Business Ecosystem
+          </h2>
+          <p className="text-zinc-500 max-w-2xl mx-auto">
+            AskLena connects every department to the tools they already use.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal delay={200}>
+          <div className="relative">
+            {/* Central Hub */}
+            <div className="flex justify-center mb-16">
+              <div className="relative w-32 h-32">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 animate-pulse-glow" />
+                <div className="absolute inset-2 rounded-full bg-[#0a0a0f] border border-white/10 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="text-lg font-semibold text-white">LENA</div>
+                    <div className="text-[10px] text-cyan-400 uppercase tracking-wider">Core</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Department Cards */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {departments.map((dept, i) => {
+                const isActive = activeDepartment === dept.id;
+                const colorClasses = {
+                  cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', text: 'text-cyan-400' },
+                  purple: { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-400' },
+                  pink: { bg: 'bg-pink-500/10', border: 'border-pink-500/30', text: 'text-pink-400' },
+                  blue: { bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-400' },
+                }[dept.color];
+
+                return (
+                  <ScrollReveal key={dept.id} delay={i * 100}>
+                    <div
+                      className={`relative p-6 rounded-2xl bg-white/[0.02] border transition-all duration-300 cursor-pointer ${
+                        isActive ? `${colorClasses.border} ${colorClasses.bg}` : 'border-white/[0.04] hover:border-white/[0.08]'
+                      }`}
+                      onMouseEnter={() => setActiveDepartment(dept.id)}
+                      onMouseLeave={() => setActiveDepartment(null)}
+                    >
+                      {/* Connection line to center */}
+                      <div className={`absolute -top-8 left-1/2 w-px h-8 transition-colors duration-300 ${
+                        isActive ? colorClasses.bg.replace('/10', '/50') : 'bg-white/[0.06]'
+                      }`} />
+
+                      <div className={`w-12 h-12 rounded-xl ${colorClasses.bg} flex items-center justify-center mb-4`}>
+                        <dept.icon className={`w-6 h-6 ${colorClasses.text}`} />
+                      </div>
+
+                      <h3 className="text-lg font-medium text-white mb-2">{dept.name}</h3>
+                      <p className="text-sm text-zinc-500 mb-4">{dept.useCase}</p>
+
+                      {/* Integrations */}
+                      <div className="flex flex-wrap gap-2">
+                        {dept.integrations.map((int) => (
+                          <span key={int} className="px-2 py-1 rounded-md bg-white/[0.03] text-xs text-zinc-400">
+                            {int}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
+
+// =====================================================
+// 6. TRUST CENTER - Vault Visualization
+// =====================================================
+
+const TrustCenterSection = () => {
   const certifications = [
-    { name: "ISO 27001", color: "cyan" },
-    { name: "SOC 2", color: "purple" },
-    { name: "GDPR", color: "blue" },
-    { name: "HIPAA", color: "cyan" },
-    { name: "CCPA", color: "purple" },
-    { name: "PCI DSS", color: "blue" },
+    { name: "ISO 27001", description: "Information Security Management" },
+    { name: "SOC 2", description: "Service Organization Control" },
+    { name: "GDPR", description: "EU Data Protection" },
+    { name: "HIPAA", description: "Healthcare Privacy" },
+    { name: "CCPA", description: "California Consumer Privacy" },
+    { name: "PCI DSS", description: "Payment Card Security" },
   ];
 
   const securityFeatures = [
-    "End-to-end encryption",
-    "Data residency options",
-    "Comprehensive audit logging",
-    "Regular penetration testing",
-    "Zero-trust architecture",
-    "Real-time threat detection",
+    { icon: Lock, text: "End-to-end encryption" },
+    { icon: Server, text: "Data residency options" },
+    { icon: Eye, text: "Audit logging" },
+    { icon: Shield, text: "Zero-trust architecture" },
   ];
 
   return (
-    <section className="py-24 relative overflow-hidden">
-      {/* Subtle code rain background */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute text-[10px] text-cyan-500 font-mono animate-code-rain"
-            style={{
-              left: `${i * 5}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${5 + Math.random() * 5}s`,
-            }}
-          >
-            {Array(30).fill(0).map(() => Math.round(Math.random())).join('')}
-          </div>
-        ))}
-      </div>
-
+    <section className="py-32 relative overflow-hidden bg-[#050507]">
       <div className="max-w-6xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-16">
+          <span className="text-xs uppercase tracking-[0.3em] text-cyan-400/60 mb-4 block">Security</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            Trust Center
+          </h2>
+          <p className="text-zinc-500 max-w-2xl mx-auto">
+            Enterprise-grade security that protects your data and your customers.
+          </p>
+        </ScrollReveal>
+
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left - Shield Fortress Visualization */}
+          {/* Vault Visualization */}
           <ScrollReveal>
-            <div className="relative flex items-center justify-center h-[400px]">
-              {/* Central shield */}
-              <div className="relative w-64 h-64">
-                {/* Layered hexagonal segments */}
-                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200">
-                  {/* Outer hexagon ring - rotating */}
-                  <g className="animate-spin-very-slow" style={{ transformOrigin: '100px 100px' }}>
-                    {[...Array(6)].map((_, i) => {
-                      const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
-                      const x = 100 + 80 * Math.cos(angle);
-                      const y = 100 + 80 * Math.sin(angle);
-                      return (
-                        <polygon
-                          key={i}
-                          points={`${x},${y - 15} ${x + 13},${y - 7.5} ${x + 13},${y + 7.5} ${x},${y + 15} ${x - 13},${y + 7.5} ${x - 13},${y - 7.5}`}
-                          fill="rgba(6,182,212,0.1)"
-                          stroke="rgba(6,182,212,0.3)"
-                          strokeWidth="1"
-                        />
-                      );
-                    })}
-                  </g>
-                  
-                  {/* Inner hexagon - counter rotating */}
-                  <g className="animate-reverse-spin-slow" style={{ transformOrigin: '100px 100px' }}>
-                    {[...Array(6)].map((_, i) => {
-                      const angle = (i / 6) * Math.PI * 2;
-                      const x = 100 + 50 * Math.cos(angle);
-                      const y = 100 + 50 * Math.sin(angle);
-                      return (
-                        <polygon
-                          key={i}
-                          points={`${x},${y - 10} ${x + 8.7},${y - 5} ${x + 8.7},${y + 5} ${x},${y + 10} ${x - 8.7},${y + 5} ${x - 8.7},${y - 5}`}
-                          fill="rgba(139,92,246,0.1)"
-                          stroke="rgba(139,92,246,0.3)"
-                          strokeWidth="1"
-                        />
-                      );
-                    })}
-                  </g>
-
-                  {/* Central shield icon */}
-                  <g transform="translate(100, 100)">
-                    <Shield className="w-16 h-16" style={{ transform: 'translate(-32px, -32px)' }} fill="rgba(6,182,212,0.2)" stroke="#06b6d4" strokeWidth="1" />
-                  </g>
-                </svg>
-
-                {/* Scanning line effect */}
-                <div className="absolute inset-0 overflow-hidden rounded-full">
-                  <div className="w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent animate-shield-scan-vertical" />
+            <div className="relative h-[400px] flex items-center justify-center">
+              {/* Vault door frame */}
+              <div className="relative w-64 h-80 rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] border border-white/[0.08] overflow-hidden">
+                {/* Vault opening effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-transparent" />
+                
+                {/* Certifications inside */}
+                <div className="absolute inset-4 flex flex-wrap gap-3 justify-center items-center p-4">
+                  {certifications.map((cert, i) => (
+                    <div
+                      key={cert.name}
+                      className="w-20 h-20 rounded-xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-white/[0.06] flex items-center justify-center text-center p-2 hover:scale-110 transition-transform duration-300 cursor-default group"
+                      style={{ animationDelay: `${i * 100}ms` }}
+                    >
+                      <div>
+                        <FileCheck className="w-5 h-5 text-cyan-400 mx-auto mb-1" />
+                        <span className="text-[10px] text-white font-medium">{cert.name}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
-                {/* Pulse rings */}
-                <div className="absolute inset-8 rounded-full border border-cyan-500/20 animate-pulse-ring" />
-                <div className="absolute inset-16 rounded-full border border-purple-500/20 animate-pulse-ring" style={{ animationDelay: '0.5s' }} />
-
-                {/* Security score */}
-                <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-white/10">
-                  <span className="text-xs text-zinc-400">Security Score: </span>
-                  <span className="text-sm font-bold text-cyan-400">A+</span>
+                {/* Lock mechanism */}
+                <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-32 bg-gradient-to-b from-zinc-700 via-zinc-600 to-zinc-700 rounded-l-sm">
+                  <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  <div className="absolute top-2/4 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-green-400 animate-pulse" style={{ animationDelay: '0.3s' }} />
+                  <div className="absolute top-3/4 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-green-400 animate-pulse" style={{ animationDelay: '0.6s' }} />
                 </div>
               </div>
 
-              {/* Orbiting certification badges */}
-              {certifications.map((cert, i) => {
-                const angle = (i / certifications.length) * Math.PI * 2 - Math.PI / 2;
-                const x = 50 + 42 * Math.cos(angle);
-                const y = 50 + 42 * Math.sin(angle);
-                return (
-                  <div
-                    key={cert.name}
-                    className="absolute w-16 h-16 rounded-xl bg-gradient-to-br from-[#0c1220] to-[#080c14] border border-white/[0.06] flex items-center justify-center text-center animate-float-badge"
-                    style={{
-                      left: `${x}%`,
-                      top: `${y}%`,
-                      transform: 'translate(-50%, -50%)',
-                      animationDelay: `${i * 0.2}s`,
-                    }}
-                  >
-                    <span className="text-[10px] font-medium text-zinc-400">{cert.name}</span>
-                  </div>
-                );
-              })}
-
-              {/* Threat deflection animation */}
-              {[...Array(3)].map((_, i) => (
-                <div
-                  key={i}
-                  className="absolute w-2 h-2 rounded-full bg-red-500/60 animate-threat-deflect"
-                  style={{
-                    animationDelay: `${i * 2}s`,
-                    left: `${10 + i * 30}%`,
-                    top: '20%',
-                  }}
-                />
-              ))}
+              {/* Security score */}
+              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full bg-green-500/10 border border-green-500/30">
+                <span className="text-green-400 font-medium">Security Score: A+</span>
+              </div>
             </div>
           </ScrollReveal>
 
-          {/* Right - Content */}
+          {/* Security Features */}
           <ScrollReveal delay={200}>
-            <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
-              Trust & Security
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Cyber Fortress
-            </h2>
-            <p className="text-zinc-400 mb-8 leading-relaxed">
-              Your data is protected by multiple layers of enterprise-grade security, ensuring complete peace of mind.
-            </p>
-
-            {/* Security features with animated checkmarks */}
-            <ul className="space-y-3">
+            <div className="space-y-6">
+              <h3 className="text-2xl font-medium text-white mb-8">Enterprise Protection</h3>
+              
               {securityFeatures.map((feature, i) => (
-                <li key={feature} className="flex items-center gap-3 group">
-                  <div className="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center relative overflow-hidden">
-                    <Check className="w-3 h-3 text-cyan-400 animate-draw-check" style={{ animationDelay: `${i * 0.1}s` }} />
+                <div 
+                  key={feature.text}
+                  className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-cyan-500/20 transition-all duration-300"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-cyan-400" />
                   </div>
-                  <span className="text-zinc-300 group-hover:text-white transition-colors">{feature}</span>
-                </li>
+                  <span className="text-white">{feature.text}</span>
+                  <Check className="w-5 h-5 text-green-400 ml-auto" />
+                </div>
               ))}
-            </ul>
+            </div>
           </ScrollReveal>
         </div>
       </div>
@@ -1250,231 +1025,210 @@ const SecuritySection = () => {
 };
 
 // =====================================================
-// FAQ - KNOWLEDGE TERMINAL
+// 7. SUCCESS STORIES - Transformation Stories
 // =====================================================
 
-const FAQSection = () => {
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("all");
+const SuccessStoriesSection = () => {
+  const [activeStory, setActiveStory] = useState(0);
 
-  const categories = ["all", "general", "technical", "pricing", "security"];
-
-  const faqs = [
+  const stories = [
     {
-      question: "What is AskLena and how does it work?",
-      answer: "AskLena is an enterprise Voice AI platform that enables natural, human-like conversations at scale. Our AI agents use advanced natural language processing to understand context and respond naturally in 40+ languages.",
-      category: "general",
+      company: "HealthFirst Clinic",
+      industry: "Healthcare",
+      icon: Stethoscope,
+      quote: "AskLena transformed how we handle patient inquiries. Our team now focuses on care, not calls.",
+      before: { metric: "15 min", label: "avg wait time" },
+      after: { metric: "<30 sec", label: "avg wait time" },
+      result: "95% patient satisfaction"
     },
     {
-      question: "How quickly can I deploy AskLena?",
-      answer: "Most organizations can deploy AskLena within 2-4 weeks. We provide comprehensive onboarding support, including integration assistance and workflow configuration.",
-      category: "technical",
+      company: "FastShip Logistics",
+      industry: "Logistics",
+      icon: Truck,
+      quote: "We went from drowning in tracking calls to having AI handle 80% automatically.",
+      before: { metric: "500+", label: "daily calls/agent" },
+      after: { metric: "100", label: "daily calls/agent" },
+      result: "60% cost reduction"
     },
     {
-      question: "What integrations does AskLena support?",
-      answer: "AskLena integrates with major platforms including Salesforce, HubSpot, Zendesk, Calendly, Google Workspace, Microsoft 365, Zoom, Twilio, and more.",
-      category: "technical",
-    },
-    {
-      question: "Is AskLena compliant with data privacy regulations?",
-      answer: "Yes, AskLena is fully compliant with GDPR, HIPAA, SOC 2, ISO 27001, CCPA, and PCI DSS with enterprise-grade security measures.",
-      category: "security",
-    },
-    {
-      question: "What are the pricing options?",
-      answer: "We offer flexible pricing starting at $0.50/minute with volume discounts. Enterprise plans include custom pricing based on your specific needs.",
-      category: "pricing",
+      company: "EduPath University",
+      industry: "Education",
+      icon: GraduationCap,
+      quote: "International students can now get answers in their native language, 24/7.",
+      before: { metric: "5", label: "languages supported" },
+      after: { metric: "40+", label: "languages supported" },
+      result: "3x enrollment growth"
     },
   ];
 
-  const filteredFaqs = faqs.filter(faq => 
-    (activeCategory === "all" || faq.category === activeCategory) &&
-    (searchQuery === "" || faq.question.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
-
   return (
-    <section className="py-24 relative" id="faq">
-      <div className="max-w-4xl mx-auto px-6">
-        <ScrollReveal className="text-center mb-12">
-          <span className="inline-block text-sm font-semibold text-purple-400 tracking-wider uppercase mb-4">
-            Support
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Knowledge Terminal
+    <section className="py-32 relative bg-gradient-to-b from-[#050507] via-[#060608] to-[#050507]">
+      <div className="max-w-6xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-16">
+          <span className="text-xs uppercase tracking-[0.3em] text-purple-400/60 mb-4 block">Results</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            Transformation Stories
           </h2>
         </ScrollReveal>
 
         <ScrollReveal delay={200}>
-          {/* Terminal container */}
-          <div className="rounded-2xl bg-gradient-to-br from-[#0c1220] to-[#080c14] border border-white/[0.06] overflow-hidden">
-            {/* Terminal header */}
-            <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between bg-black/20">
-              <div className="flex items-center gap-3">
-                <div className="flex gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/60" />
-                </div>
-                <span className="text-xs font-mono text-zinc-500">LENA KNOWLEDGE BASE v2.0</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[10px] text-zinc-500">ONLINE</span>
-              </div>
-            </div>
+          {/* Navigation */}
+          <div className="flex justify-center gap-2 mb-12">
+            {stories.map((story, i) => (
+              <button
+                key={story.company}
+                onClick={() => setActiveStory(i)}
+                className={`px-4 py-2 rounded-full text-sm transition-all duration-300 ${
+                  activeStory === i
+                    ? 'bg-white text-[#050507]'
+                    : 'bg-white/[0.03] text-zinc-400 hover:text-white'
+                }`}
+              >
+                {story.industry}
+              </button>
+            ))}
+          </div>
 
-            {/* Search bar */}
-            <div className="p-4 border-b border-white/[0.06]">
-              <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-500 font-mono text-sm">&gt; search:</span>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Type your question..."
-                  className="w-full pl-24 pr-4 py-3 bg-black/30 border border-white/[0.06] rounded-lg text-white placeholder:text-zinc-600 focus:outline-none focus:border-cyan-500/40 font-mono text-sm"
-                />
-                <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
-              </div>
-            </div>
-
-            {/* Category tabs */}
-            <div className="px-4 py-3 border-b border-white/[0.06] flex gap-2 overflow-x-auto">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-3 py-1.5 rounded text-xs font-mono uppercase transition-all ${
-                    activeCategory === cat
-                      ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30'
-                      : 'text-zinc-500 hover:text-zinc-300 border border-transparent'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* FAQ items */}
-            <div className="relative">
-              {/* Scrolling binary background */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.02]">
-                <div className="absolute top-0 left-4 text-[10px] text-cyan-500 font-mono whitespace-nowrap animate-scroll-binary">
-                  01001100 01000101 01001110 01000001 00100000 01000001 01001001
-                </div>
-              </div>
-
-              {filteredFaqs.map((faq, index) => (
-                <div
-                  key={index}
-                  className={`border-b border-white/[0.04] last:border-b-0 ${
-                    openFAQ === index ? 'bg-white/[0.02]' : ''
-                  } transition-colors duration-300`}
-                >
-                  <button
-                    onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
-                    className="w-full py-4 px-4 flex items-start justify-between text-left group"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="text-cyan-500 font-mono text-sm shrink-0">&gt;</span>
+          {/* Story Card */}
+          <div className="relative">
+            {stories.map((story, i) => (
+              <div
+                key={story.company}
+                className={`transition-all duration-500 ${
+                  activeStory === i ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
+                }`}
+              >
+                <div className="grid lg:grid-cols-2 gap-8 items-center">
+                  {/* Quote side */}
+                  <div className="p-8 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                        <story.icon className="w-6 h-6 text-purple-400" />
+                      </div>
                       <div>
-                        <span className="text-xs text-zinc-600 font-mono">query: </span>
-                        <span className={`font-medium transition-colors ${
-                          openFAQ === index ? 'text-cyan-400' : 'text-zinc-200 group-hover:text-white'
-                        }`}>
-                          '{faq.question}'
-                        </span>
+                        <div className="text-white font-medium">{story.company}</div>
+                        <div className="text-sm text-zinc-500">{story.industry}</div>
                       </div>
                     </div>
-                    <div className={`w-6 h-6 rounded flex items-center justify-center transition-all ${
-                      openFAQ === index ? 'bg-cyan-500/20 rotate-180' : 'bg-white/[0.05]'
-                    }`}>
-                      {openFAQ === index ? (
-                        <Minus className="w-4 h-4 text-cyan-400" />
-                      ) : (
-                        <Plus className="w-4 h-4 text-zinc-400" />
-                      )}
+                    
+                    <blockquote className="text-xl text-white/80 mb-6 leading-relaxed">
+                      "{story.quote}"
+                    </blockquote>
+                    
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20">
+                      <TrendingUp className="w-4 h-4 text-green-400" />
+                      <span className="text-green-400 font-medium">{story.result}</span>
                     </div>
-                  </button>
-                  <div
-                    className={`overflow-hidden transition-all duration-500 ${
-                      openFAQ === index ? 'max-h-48' : 'max-h-0'
-                    }`}
-                  >
-                    <div className="px-4 pb-4 pl-8">
-                      <div className="flex items-start gap-3">
-                        <span className="text-purple-500 font-mono text-sm shrink-0">&lt;</span>
-                        <div>
-                          <span className="text-xs text-zinc-600 font-mono">response: </span>
-                          <p className="text-zinc-400 text-sm leading-relaxed inline animate-typewriter">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
+                  </div>
+
+                  {/* Metrics side */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-6 rounded-2xl bg-red-500/[0.03] border border-red-500/10 text-center">
+                      <div className="text-xs text-red-400/60 uppercase tracking-wider mb-2">Before</div>
+                      <div className="text-3xl font-light text-red-400 mb-1">{story.before.metric}</div>
+                      <div className="text-sm text-zinc-500">{story.before.label}</div>
+                    </div>
+                    <div className="p-6 rounded-2xl bg-cyan-500/[0.03] border border-cyan-500/10 text-center">
+                      <div className="text-xs text-cyan-400/60 uppercase tracking-wider mb-2">After</div>
+                      <div className="text-3xl font-light text-cyan-400 mb-1">{story.after.metric}</div>
+                      <div className="text-sm text-zinc-500">{story.after.label}</div>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-};
 
-// =====================================================
-// CTA SECTION
-// =====================================================
-
-const CTASection = () => {
-  return (
-    <section className="py-24 relative">
-      <div className="max-w-4xl mx-auto px-6">
-        <ScrollReveal>
-          <div className="relative rounded-3xl overflow-hidden">
-            {/* Gradient background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-purple-500/10 to-pink-500/10" />
-            <div className="absolute inset-0 bg-[#0c1220]" style={{ opacity: 0.85 }} />
-
-            {/* Floating particles */}
-            {[...Array(20)].map((_, i) => (
-              <div
+          {/* Carousel dots */}
+          <div className="flex justify-center gap-2 mt-8">
+            {stories.map((_, i) => (
+              <button
                 key={i}
-                className="absolute w-1 h-1 rounded-full bg-cyan-400/30 animate-float-particle"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 5}s`,
-                  animationDuration: `${5 + Math.random() * 5}s`,
-                }}
+                onClick={() => setActiveStory(i)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  activeStory === i ? 'bg-white w-8' : 'bg-white/20 hover:bg-white/40'
+                }`}
               />
             ))}
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
 
-            <div className="relative z-10 px-8 py-16 md:px-16 text-center border border-white/[0.06] rounded-3xl">
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-                Ready to Transform Your
-                <br />
-                <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                  Customer Experience?
-                </span>
-              </h2>
-              <p className="text-zinc-400 mb-8 max-w-xl mx-auto">
-                Join thousands of companies using AskLena to deliver exceptional voice experiences.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button className="group relative px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-[1.02]">
-                  <span className="relative z-10 flex items-center gap-2">
-                    Start Free Trial
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                </button>
-                <button className="px-8 py-4 rounded-xl border border-white/10 text-white font-semibold hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300">
-                  Contact Sales
-                </button>
+// =====================================================
+// 8. PRICING PREVIEW - ROI Calculator Teaser
+// =====================================================
+
+const PricingPreviewSection = () => {
+  const [minutes, setMinutes] = useState(10000);
+  const savingsCounter = useAnimatedCounter(Math.round(minutes * 0.75 * 0.5), 1500);
+
+  const humanCost = minutes * 0.75; // $0.75 per minute (human agent)
+  const aiCost = minutes * 0.50; // $0.50 per minute (AI)
+  const savings = humanCost - aiCost;
+
+  return (
+    <section className="py-32 relative overflow-hidden bg-[#050507]">
+      <div className="max-w-4xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-16">
+          <span className="text-xs uppercase tracking-[0.3em] text-cyan-400/60 mb-4 block">Value</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            See Your Savings
+          </h2>
+          <p className="text-zinc-500 max-w-xl mx-auto">
+            Simple, transparent pricing at $0.50 per minute. No hidden fees.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal delay={200}>
+          <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06]">
+            {/* Slider */}
+            <div className="mb-8">
+              <label className="text-sm text-zinc-400 mb-4 block">Monthly call minutes</label>
+              <div className="relative">
+                <input
+                  type="range"
+                  min="1000"
+                  max="100000"
+                  step="1000"
+                  value={minutes}
+                  onChange={(e) => setMinutes(parseInt(e.target.value))}
+                  className="w-full h-2 bg-white/[0.06] rounded-full appearance-none cursor-pointer slider-premium"
+                />
+                <div className="mt-4 text-center">
+                  <span className="text-3xl font-light text-white">{minutes.toLocaleString()}</span>
+                  <span className="text-zinc-500 ml-2">minutes/month</span>
+                </div>
               </div>
+            </div>
+
+            {/* Cost comparison */}
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              <div className="p-4 rounded-xl bg-red-500/[0.03] border border-red-500/10 text-center">
+                <div className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Human Agents</div>
+                <div className="text-2xl font-light text-red-400">${humanCost.toLocaleString()}</div>
+              </div>
+              <div className="p-4 rounded-xl bg-cyan-500/[0.03] border border-cyan-500/10 text-center">
+                <div className="text-xs text-zinc-500 uppercase tracking-wider mb-2">With AskLena</div>
+                <div className="text-2xl font-light text-cyan-400">${aiCost.toLocaleString()}</div>
+              </div>
+              <div className="p-4 rounded-xl bg-green-500/[0.05] border border-green-500/20 text-center">
+                <div className="text-xs text-green-400/60 uppercase tracking-wider mb-2">You Save</div>
+                <div className="text-2xl font-bold text-green-400">${savings.toLocaleString()}</div>
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="text-center">
+              <a 
+                href="/pricing" 
+                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#050507] font-medium rounded-full hover:bg-white/90 transition-all duration-300"
+              >
+                View Full Pricing
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </ScrollReveal>
@@ -1484,21 +1238,103 @@ const CTASection = () => {
 };
 
 // =====================================================
-// MAIN PAGE
+// 9. FINAL CTA - Begin Your Journey
 // =====================================================
 
-export default function Home() {
+const FinalCTASection = () => {
   return (
-    <div className="min-h-screen bg-[#08090a]">
+    <section className="py-32 relative overflow-hidden">
+      {/* Atmospheric background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050507] via-[#070709] to-[#050507]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.05)_0%,transparent_60%)]" />
+      </div>
+
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        <ScrollReveal>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
+            Begin Your Journey
+          </h2>
+          <p className="text-xl text-zinc-400 mb-12 max-w-2xl mx-auto">
+            Join thousands of businesses transforming customer conversations with AI.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal delay={200}>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button className="group px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-medium rounded-full flex items-center gap-3 hover:shadow-xl hover:shadow-purple-500/20 transition-all duration-300">
+              <Play className="w-5 h-5" />
+              Try It Now
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <button className="px-8 py-4 border border-white/10 text-white font-medium rounded-full flex items-center gap-3 hover:bg-white/5 hover:border-white/20 transition-all duration-300">
+              <MessageCircle className="w-5 h-5" />
+              Talk to Us
+            </button>
+          </div>
+        </ScrollReveal>
+
+        {/* Trust badges */}
+        <ScrollReveal delay={400}>
+          <div className="mt-16 flex flex-wrap items-center justify-center gap-8 text-zinc-600">
+            <div className="flex items-center gap-2">
+              <Shield className="w-4 h-4" />
+              <span className="text-sm">SOC 2 Compliant</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Lock className="w-4 h-4" />
+              <span className="text-sm">HIPAA Ready</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Globe className="w-4 h-4" />
+              <span className="text-sm">40+ Languages</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Zap className="w-4 h-4" />
+              <span className="text-sm">99.9% Uptime</span>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
+
+// =====================================================
+// MAIN PAGE COMPONENT
+// =====================================================
+
+export default function Index() {
+  return (
+    <div className="min-h-screen bg-[#050507]">
       <Navigation />
-      <VoiceUniverseHero />
-      <FeaturesSection />
-      <IntegrationsSection />
-      <LiveDemoSection />
-      <StatsSection />
-      <SecuritySection />
-      <FAQSection />
-      <CTASection />
+      
+      {/* 1. Opening Cinematic Hero */}
+      <CinematicHero />
+      
+      {/* 2. The Problem We Solve */}
+      <ProblemSolutionStory />
+      
+      {/* 3. The Voice Experience */}
+      <VoiceExperienceJourney />
+      
+      {/* 4. Global Impact */}
+      <GlobalImpactSection />
+      
+      {/* 5. The Ecosystem */}
+      <EcosystemSection />
+      
+      {/* 6. Trust Center */}
+      <TrustCenterSection />
+      
+      {/* 7. Success Stories */}
+      <SuccessStoriesSection />
+      
+      {/* 8. Pricing Preview */}
+      <PricingPreviewSection />
+      
+      {/* 9. Final CTA */}
+      <FinalCTASection />
+      
       <Footer />
     </div>
   );

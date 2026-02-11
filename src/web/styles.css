@@ -2343,3 +2343,195 @@ select:focus {
     animation: none !important;
   }
 }
+
+/* =====================================================
+   TASK 32 - NEW HOMEPAGE ANIMATIONS
+   Human + AI Harmony Theme
+   ===================================================== */
+
+/* Floating particles for hero background */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translate(20px, -30px) scale(1.1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(-10px, -50px) scale(0.9);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translate(-30px, -20px) scale(1.05);
+    opacity: 0.25;
+  }
+}
+
+.animate-float-particle {
+  animation: float-particle 8s ease-in-out infinite;
+}
+
+/* Human voice wave flow animations */
+@keyframes wave-flow-1 {
+  0%, 100% {
+    d: path("M100,20 Q140,50 100,100 Q60,150 100,180");
+    stroke-dashoffset: 0;
+  }
+  50% {
+    d: path("M100,25 Q150,60 100,100 Q50,140 100,175");
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes wave-flow-2 {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(5px) scale(1.05);
+    opacity: 0.5;
+  }
+}
+
+@keyframes wave-flow-3 {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(-5px);
+    opacity: 0.3;
+  }
+}
+
+.animate-wave-flow-1 {
+  animation: wave-flow-2 3s ease-in-out infinite;
+}
+
+.animate-wave-flow-2 {
+  animation: wave-flow-2 4s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animate-wave-flow-3 {
+  animation: wave-flow-3 3.5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Warm pulse for human visualization */
+@keyframes pulse-warm {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-warm {
+  animation: pulse-warm 4s ease-in-out infinite;
+}
+
+/* Cool pulse for AI visualization */
+@keyframes pulse-cool {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.08);
+  }
+}
+
+.animate-pulse-cool {
+  animation: pulse-cool 3s ease-in-out infinite;
+}
+
+/* AI geometric rotation */
+@keyframes ai-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ai-rotate-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-ai-rotate {
+  animation: ai-rotate 20s linear infinite;
+}
+
+.animate-ai-rotate-reverse {
+  animation: ai-rotate-reverse 25s linear infinite;
+}
+
+/* Data flow animation */
+@keyframes data-flow {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-data-flow {
+  stroke-dasharray: 8 4;
+  animation: data-flow 2s linear infinite;
+}
+
+/* Harmony pulse - center meeting point */
+@keyframes pulse-harmony {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  33% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+  66% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-harmony {
+  animation: pulse-harmony 5s ease-in-out infinite;
+}
+
+/* Fade in up for action items */
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+/* GPU optimizations for new animations */
+.animate-float-particle,
+.animate-wave-flow-1,
+.animate-wave-flow-2,
+.animate-wave-flow-3,
+.animate-pulse-warm,
+.animate-pulse-cool,
+.animate-ai-rotate,
+.animate-ai-rotate-reverse,
+.animate-data-flow,
+.animate-pulse-harmony {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
