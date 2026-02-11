@@ -15,20 +15,39 @@ import {
   TrendingUp,
   Star,
   Zap,
-  BarChart3,
   MessageSquare,
   Moon,
   Package,
   Sparkles,
-  Timer,
-  DollarSign,
-  Users,
+  Sun,
+  Sunrise,
+  Sunset,
+  Globe,
+  Languages,
+  Shield,
+  Award,
+  Trophy,
+  Target,
+  Heart,
+  Building2,
+  Briefcase,
+  GraduationCap,
+  Truck,
+  CreditCard,
+  Stethoscope,
+  Play,
+  Pause,
+  Volume2,
+  Mic,
   Bot,
-  Activity,
-  Rocket,
+  CircleDot,
+  ChevronDown,
 } from "lucide-react";
 
-// Animated counter hook
+// =====================================================
+// UTILITY HOOKS & COMPONENTS
+// =====================================================
+
 const useAnimatedCounter = (target: number, duration = 2000) => {
   const [count, setCount] = useState(0);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -62,7 +81,6 @@ const useAnimatedCounter = (target: number, duration = 2000) => {
   return { count, ref };
 };
 
-// Scroll reveal wrapper
 const ScrollReveal = ({
   children,
   className = "",
@@ -103,164 +121,173 @@ const ScrollReveal = ({
 };
 
 // =====================================================
-// HERO - TRANSFORMATION PORTAL
+// HERO - "IMAGINE THE POSSIBILITIES"
+// Day-to-night timeline showing AI handling everything
 // =====================================================
 
-const TransformationPortalHero = () => {
+const PossibilitiesHero = () => {
+  const [timeProgress, setTimeProgress] = useState(0);
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeProgress((prev) => (prev + 0.5) % 100);
+    }, 100);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Time-based gradient (dawn to dusk)
+  const skyGradient = `linear-gradient(to bottom, 
+    ${timeProgress < 25 ? 'rgb(45, 55, 72)' : timeProgress < 50 ? 'rgb(56, 189, 248)' : timeProgress < 75 ? 'rgb(251, 146, 60)' : 'rgb(30, 41, 59)'} 0%,
+    ${timeProgress < 25 ? 'rgb(251, 191, 36)' : timeProgress < 50 ? 'rgb(147, 197, 253)' : timeProgress < 75 ? 'rgb(217, 70, 239)' : 'rgb(15, 23, 42)'} 50%,
+    ${timeProgress < 25 ? 'rgb(30, 41, 59)' : timeProgress < 50 ? 'rgb(219, 234, 254)' : timeProgress < 75 ? 'rgb(30, 41, 59)' : 'rgb(3, 7, 18)'} 100%
+  )`;
+
+  const scenarios = [
+    { time: "7:00 AM", icon: Calendar, label: "Appointment Booking", desc: "Dr. Chen's office" },
+    { time: "10:30 AM", icon: Headphones, label: "Support Call", desc: "Order inquiry" },
+    { time: "2:00 PM", icon: UserCheck, label: "Lead Qualification", desc: "Enterprise prospect" },
+    { time: "6:00 PM", icon: Package, label: "Order Update", desc: "Delivery tracking" },
+    { time: "11:00 PM", icon: Moon, label: "After-Hours", desc: "Emergency support" },
+  ];
+
+  const currentScenario = Math.floor((timeProgress / 100) * scenarios.length) % scenarios.length;
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Deep void background */}
-      <div className="absolute inset-0 bg-[#06080a]">
-        {/* Radial gradient from portal center */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.08)_0%,transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.05)_0%,transparent_60%)]" />
-      </div>
-
-      {/* Portal Ring System */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] pointer-events-none">
-        {/* Outermost ring - slow rotation */}
-        <div className="absolute inset-0 animate-spin-very-slow">
-          <div 
-            className="absolute inset-0 rounded-full border border-cyan-500/10"
-            style={{ borderStyle: 'dashed', borderWidth: '1px' }}
-          />
-        </div>
-        
-        {/* Second ring - opposite rotation */}
-        <div className="absolute inset-12 animate-reverse-spin-slow">
-          <div className="absolute inset-0 rounded-full border-2 border-purple-500/15" />
-          {/* Orbiting dots on this ring */}
-          {[0, 60, 120, 180, 240, 300].map((deg, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 rounded-full bg-purple-400/60"
-              style={{
-                left: '50%',
-                top: '0',
-                transform: `rotate(${deg}deg) translateY(-50%) translateX(-50%)`,
-                transformOrigin: '0 calc(50% + 250px)',
-              }}
-            />
-          ))}
-        </div>
-        
-        {/* Third ring - with glow */}
-        <div className="absolute inset-24 animate-spin-medium">
-          <div className="absolute inset-0 rounded-full border border-cyan-400/20 shadow-[0_0_30px_rgba(6,182,212,0.15)]" />
-        </div>
-        
-        {/* Fourth ring - pulse */}
-        <div className="absolute inset-36">
-          <div className="absolute inset-0 rounded-full border border-white/10 animate-pulse-slow" />
-        </div>
-        
-        {/* Inner glow core */}
-        <div className="absolute inset-48">
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-purple-500/10 blur-2xl animate-pulse-glow" />
-        </div>
-
-        {/* Portal center - voice transformation visualization */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32">
-          {/* Central energy core */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/30 to-purple-500/30 blur-xl animate-pulse" />
-          
-          {/* Voice wave transforming to action icons */}
-          <div className="absolute inset-2 rounded-full bg-[#0a0c10]/80 border border-white/10 overflow-hidden flex items-center justify-center">
-            {/* Animated voice bars in center */}
-            <div className="flex items-end gap-[3px] h-10">
-              {[...Array(8)].map((_, i) => (
-                <div
-                  key={i}
-                  className="w-1 rounded-full bg-gradient-to-t from-cyan-400 to-purple-400 animate-voice-bar"
-                  style={{
-                    animationDelay: `${i * 0.08}s`,
-                    height: `${30 + Math.sin((i / 8) * Math.PI) * 70}%`,
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Floating action icons emerging from portal */}
-        <div className="absolute w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 backdrop-blur-sm border border-cyan-500/20 flex items-center justify-center animate-float-emerge-1" style={{ left: '20%', top: '25%' }}>
-          <Calendar className="w-5 h-5 text-cyan-400" />
-        </div>
-        <div className="absolute w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-600/10 backdrop-blur-sm border border-purple-500/20 flex items-center justify-center animate-float-emerge-2" style={{ right: '22%', top: '30%' }}>
-          <Package className="w-4 h-4 text-purple-400" />
-        </div>
-        <div className="absolute w-11 h-11 rounded-xl bg-gradient-to-br from-pink-500/20 to-pink-600/10 backdrop-blur-sm border border-pink-500/20 flex items-center justify-center animate-float-emerge-3" style={{ right: '18%', bottom: '28%' }}>
-          <UserCheck className="w-5 h-5 text-pink-400" />
-        </div>
-        <div className="absolute w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 backdrop-blur-sm border border-blue-500/20 flex items-center justify-center animate-float-emerge-4" style={{ left: '18%', bottom: '32%' }}>
-          <Headphones className="w-5 h-5 text-blue-400" />
-        </div>
-      </div>
-
-      {/* Particle flow into portal */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+      {/* Animated sky background */}
+      <div 
+        className="absolute inset-0 transition-all duration-1000"
+        style={{ background: skyGradient }}
+      />
+      
+      {/* Stars (visible at night) */}
+      <div className={`absolute inset-0 transition-opacity duration-1000 ${timeProgress > 70 || timeProgress < 25 ? 'opacity-100' : 'opacity-0'}`}>
+        {[...Array(50)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 rounded-full bg-cyan-400/40 animate-particle-inward"
+            className="absolute w-1 h-1 rounded-full bg-white animate-twinkle"
             style={{
               left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${4 + Math.random() * 3}s`,
+              top: `${Math.random() * 60}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              opacity: 0.6,
             }}
           />
         ))}
       </div>
 
-      {/* Content */}
+      {/* Sun/Moon */}
+      <div 
+        className="absolute w-20 h-20 rounded-full transition-all duration-500"
+        style={{
+          background: timeProgress > 70 || timeProgress < 25 
+            ? 'radial-gradient(circle, #f8fafc 0%, #94a3b8 100%)' 
+            : 'radial-gradient(circle, #fbbf24 0%, #f97316 100%)',
+          boxShadow: timeProgress > 70 || timeProgress < 25 
+            ? '0 0 60px rgba(248, 250, 252, 0.3)' 
+            : '0 0 80px rgba(251, 191, 36, 0.5)',
+          left: `${20 + timeProgress * 0.6}%`,
+          top: `${30 + Math.sin(timeProgress / 100 * Math.PI) * -20}%`,
+        }}
+      />
+
+      {/* Dark overlay for readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/80" />
+
+      {/* Timeline Track */}
+      <div className="absolute bottom-32 left-0 right-0 px-8 md:px-16">
+        <div className="relative max-w-5xl mx-auto">
+          {/* Track line */}
+          <div className="absolute top-6 left-0 right-0 h-0.5 bg-white/10" />
+          <div 
+            className="absolute top-6 left-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-400 transition-all duration-300"
+            style={{ width: `${timeProgress}%` }}
+          />
+          
+          {/* Scenario markers */}
+          <div className="flex justify-between">
+            {scenarios.map((scenario, i) => {
+              const isActive = i === currentScenario;
+              const isPast = i < currentScenario;
+              const Icon = scenario.icon;
+              
+              return (
+                <div 
+                  key={scenario.time}
+                  className={`relative flex flex-col items-center transition-all duration-500 ${isActive ? 'scale-110' : ''}`}
+                >
+                  {/* Node */}
+                  <div 
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 ${
+                      isActive 
+                        ? 'bg-gradient-to-br from-cyan-500 to-purple-500 shadow-lg shadow-cyan-500/30' 
+                        : isPast 
+                          ? 'bg-cyan-500/20 border border-cyan-500/30' 
+                          : 'bg-white/5 border border-white/10'
+                    }`}
+                  >
+                    <Icon className={`w-5 h-5 ${isActive ? 'text-white' : isPast ? 'text-cyan-400' : 'text-zinc-500'}`} />
+                  </div>
+                  
+                  {/* Time label */}
+                  <span className={`text-xs mt-3 font-medium ${isActive ? 'text-white' : 'text-zinc-500'}`}>
+                    {scenario.time}
+                  </span>
+                  
+                  {/* Active popup */}
+                  {isActive && (
+                    <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-48 p-4 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 animate-fade-in">
+                      <div className="text-sm font-semibold text-white">{scenario.label}</div>
+                      <div className="text-xs text-zinc-400 mt-1">{scenario.desc}</div>
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full">
+                        <div className="w-0 h-0 border-l-8 border-r-8 border-t-8 border-transparent border-t-white/10" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Main content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <ScrollReveal>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.06] mb-8 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.08] border border-white/[0.12] mb-8 backdrop-blur-sm">
             <Sparkles className="w-4 h-4 text-cyan-400" />
-            <span className="text-sm text-zinc-400">Use Cases</span>
+            <span className="text-sm text-white/80">One AI. Endless Possibilities.</span>
           </div>
         </ScrollReveal>
 
-        {/* Artistic headline split */}
         <ScrollReveal delay={100}>
-          <h1 className="mb-8">
-            <span className="block text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-[0.9]">
-              Transform
-            </span>
-            <span className="block text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-white/60 mt-2" style={{ WebkitTextStroke: '0.5px rgba(255,255,255,0.2)' }}>
-              Your Business
-            </span>
-            <span className="block text-3xl md:text-4xl lg:text-5xl font-semibold text-cyan-400 mt-2">
-              With Voice AI
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-6">
+            <span className="block text-white/90">Imagine</span>
+            <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              The Possibilities
             </span>
           </h1>
         </ScrollReveal>
 
         <ScrollReveal delay={200}>
-          <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Discover how Lena transforms every customer interaction into an opportunity for growth, efficiency, and exceptional experiences.
+          <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10">
+            From dawn to dusk, Lena handles every customer interaction seamlessly. 
+            Watch how AI transforms your entire day.
           </p>
         </ScrollReveal>
 
-        {/* Quick stat pills floating */}
+        {/* Time indicator */}
         <ScrollReveal delay={300}>
-          <div className="flex flex-wrap justify-center gap-3">
-            {[
-              { icon: Zap, value: "2M+", label: "Calls/month" },
-              { icon: Users, value: "500+", label: "Businesses" },
-              { icon: TrendingUp, value: "95%", label: "Satisfaction" },
-            ].map((stat, i) => (
-              <div
-                key={stat.label}
-                className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/[0.03] border border-white/[0.06] backdrop-blur-sm hover:border-cyan-500/20 transition-all duration-300"
-                style={{ animationDelay: `${i * 100}ms` }}
-              >
-                <stat.icon className="w-4 h-4 text-cyan-400" />
-                <span className="text-lg font-bold text-white">{stat.value}</span>
-                <span className="text-sm text-zinc-500">{stat.label}</span>
-              </div>
-            ))}
+          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-black/40 backdrop-blur-sm border border-white/10">
+            {timeProgress < 25 && <Sunrise className="w-5 h-5 text-amber-400" />}
+            {timeProgress >= 25 && timeProgress < 50 && <Sun className="w-5 h-5 text-yellow-400" />}
+            {timeProgress >= 50 && timeProgress < 75 && <Sunset className="w-5 h-5 text-orange-400" />}
+            {timeProgress >= 75 && <Moon className="w-5 h-5 text-slate-300" />}
+            <span className="text-white font-mono">
+              {scenarios[currentScenario]?.time || "12:00 PM"}
+            </span>
+            <span className="text-zinc-400">•</span>
+            <span className="text-cyan-400">{scenarios[currentScenario]?.label}</span>
           </div>
         </ScrollReveal>
       </div>
@@ -269,462 +296,573 @@ const TransformationPortalHero = () => {
 };
 
 // =====================================================
-// SOLUTION MODULE - Rich Visual Cards
+// SCENARIO EXPLORER - Interactive scenario builder
 // =====================================================
 
-interface SolutionModuleProps {
-  icon: React.ComponentType<{ className?: string }>;
+interface Scenario {
+  id: string;
   title: string;
-  description: string;
-  benefits: string[];
-  metric: string;
-  metricLabel: string;
-  color: "cyan" | "purple" | "pink" | "blue";
-  visualType: "support" | "calendar" | "package" | "funnel" | "diagnostic" | "clock";
-  reverse?: boolean;
+  icon: React.ComponentType<{ className?: string }>;
+  conversation: { role: 'customer' | 'ai'; text: string }[];
+  metrics: { label: string; value: string }[];
+  integrations: string[];
+  flow: string[];
 }
 
-const SolutionModule = ({
-  icon: Icon,
-  title,
-  description,
-  benefits,
-  metric,
-  metricLabel,
-  color,
-  visualType,
-  reverse = false,
-}: SolutionModuleProps) => {
-  const colorMap = {
-    cyan: {
-      border: "border-cyan-500/20 hover:border-cyan-500/40",
-      glow: "shadow-cyan-500/20",
-      bg: "from-cyan-500/10 to-cyan-600/5",
-      text: "text-cyan-400",
-      pill: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
-    },
-    purple: {
-      border: "border-purple-500/20 hover:border-purple-500/40",
-      glow: "shadow-purple-500/20",
-      bg: "from-purple-500/10 to-purple-600/5",
-      text: "text-purple-400",
-      pill: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-    },
-    pink: {
-      border: "border-pink-500/20 hover:border-pink-500/40",
-      glow: "shadow-pink-500/20",
-      bg: "from-pink-500/10 to-pink-600/5",
-      text: "text-pink-400",
-      pill: "bg-pink-500/10 text-pink-400 border-pink-500/20",
-    },
-    blue: {
-      border: "border-blue-500/20 hover:border-blue-500/40",
-      glow: "shadow-blue-500/20",
-      bg: "from-blue-500/10 to-blue-600/5",
-      text: "text-blue-400",
-      pill: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-    },
-  };
+const scenarios: Scenario[] = [
+  {
+    id: 'support',
+    title: 'Handle customer support',
+    icon: Headphones,
+    conversation: [
+      { role: 'customer', text: "Hi, I need help with my recent order." },
+      { role: 'ai', text: "Of course! I found your order #4829. It shipped yesterday and will arrive by Friday. Would you like tracking details?" },
+      { role: 'customer', text: "Yes please, and can I change the delivery address?" },
+      { role: 'ai', text: "I've sent the tracking link to your email. For the address change, I've updated it to your new location. You're all set!" },
+    ],
+    metrics: [
+      { label: 'Resolution Rate', value: '94%' },
+      { label: 'Avg Handle Time', value: '2.3 min' },
+      { label: 'CSAT Score', value: '4.8/5' },
+    ],
+    integrations: ['Shopify', 'Zendesk', 'Twilio'],
+    flow: ['Call Received', 'Intent Detected', 'Data Retrieved', 'Issue Resolved'],
+  },
+  {
+    id: 'appointments',
+    title: 'Book appointments automatically',
+    icon: Calendar,
+    conversation: [
+      { role: 'customer', text: "I'd like to schedule a dental checkup." },
+      { role: 'ai', text: "I'd be happy to help! Dr. Martinez has availability this Thursday at 2 PM or Friday at 10 AM. Which works better?" },
+      { role: 'customer', text: "Thursday at 2 works perfectly." },
+      { role: 'ai', text: "Wonderful! You're confirmed for Thursday, March 14th at 2 PM with Dr. Martinez. I'll send a confirmation text with all the details." },
+    ],
+    metrics: [
+      { label: 'Booking Rate', value: '95%' },
+      { label: 'No-Show Rate', value: '8%' },
+      { label: 'Time Saved', value: '40 hrs/wk' },
+    ],
+    integrations: ['Calendly', 'Google Calendar', 'Zoom'],
+    flow: ['Availability Checked', 'Slot Reserved', 'Confirmation Sent', 'Reminder Scheduled'],
+  },
+  {
+    id: 'orders',
+    title: 'Manage orders and deliveries',
+    icon: Package,
+    conversation: [
+      { role: 'customer', text: "Where's my package? I ordered it 3 days ago." },
+      { role: 'ai', text: "Let me check that for you, Maria. Your order is currently in transit and 20 minutes away. Would you like me to notify you when it arrives?" },
+      { role: 'customer', text: "Yes, that would be great!" },
+      { role: 'ai', text: "Perfect! I've set up a delivery notification for you. You'll receive a text when the driver is 5 minutes away." },
+    ],
+    metrics: [
+      { label: 'Inquiries Handled', value: '10K/day' },
+      { label: 'Live Updates', value: '100%' },
+      { label: 'Escalation Rate', value: '3%' },
+    ],
+    integrations: ['Shopify', 'FedEx', 'UPS'],
+    flow: ['Order Located', 'Status Retrieved', 'ETA Calculated', 'Updates Enabled'],
+  },
+  {
+    id: 'leads',
+    title: 'Qualify leads 24/7',
+    icon: UserCheck,
+    conversation: [
+      { role: 'customer', text: "I'm interested in your enterprise plan." },
+      { role: 'ai', text: "Great choice! To recommend the best solution, could you tell me about your team size and main use case?" },
+      { role: 'customer', text: "We're a 200-person company looking for customer support automation." },
+      { role: 'ai', text: "Perfect fit! Based on your needs, I'm connecting you with Sarah, our enterprise specialist. She'll reach out within the hour with a customized proposal." },
+    ],
+    metrics: [
+      { label: 'Qualified Rate', value: '45%' },
+      { label: 'Response Time', value: '<30 sec' },
+      { label: 'Pipeline Value', value: '+320%' },
+    ],
+    integrations: ['HubSpot', 'Salesforce', 'Slack'],
+    flow: ['Lead Captured', 'Questions Asked', 'Score Calculated', 'Sales Notified'],
+  },
+  {
+    id: 'technical',
+    title: 'Provide technical help',
+    icon: Headphones,
+    conversation: [
+      { role: 'customer', text: "My internet isn't working after the storm." },
+      { role: 'ai', text: "I'm sorry to hear that! Let me check your connection... I see your modem is offline. Could you try unplugging it for 30 seconds?" },
+      { role: 'customer', text: "Done. Now the lights are blinking." },
+      { role: 'ai', text: "Excellent! It's reconnecting now. In about 2 minutes you should be back online. I'll stay on to confirm everything works." },
+    ],
+    metrics: [
+      { label: 'First Call Fix', value: '67%' },
+      { label: 'Diagnostic Time', value: '90 sec' },
+      { label: 'Tech Dispatch', value: '-40%' },
+    ],
+    integrations: ['ServiceNow', 'Jira', 'PagerDuty'],
+    flow: ['Issue Identified', 'Diagnostics Run', 'Solution Applied', 'Fix Confirmed'],
+  },
+  {
+    id: 'afterhours',
+    title: 'Never miss an after-hours call',
+    icon: Moon,
+    conversation: [
+      { role: 'customer', text: "Is anyone there? I have a billing emergency!" },
+      { role: 'ai', text: "Hi! Even though it's 2 AM, I'm here to help. What's the billing issue you're experiencing?" },
+      { role: 'customer', text: "I was charged twice for my subscription!" },
+      { role: 'ai', text: "I see the duplicate charge. I've processed a refund immediately - you'll see it in 2-3 business days. Is there anything else I can help with tonight?" },
+    ],
+    metrics: [
+      { label: 'Coverage', value: '24/7/365' },
+      { label: 'Night Calls', value: '100%' },
+      { label: 'Wait Time', value: '0 sec' },
+    ],
+    integrations: ['Stripe', 'Twilio', 'Email'],
+    flow: ['Call Answered', 'Priority Assessed', 'Action Taken', 'Follow-up Scheduled'],
+  },
+];
 
-  const styles = colorMap[color];
+const ScenarioExplorer = () => {
+  const [selectedScenario, setSelectedScenario] = useState<string | null>(null);
+  const [conversationIndex, setConversationIndex] = useState(0);
+  const activeScenario = scenarios.find(s => s.id === selectedScenario);
 
-  // Custom visual for each use case type
-  const renderVisual = () => {
-    switch (visualType) {
-      case "support":
-        // Conversation flow visualization
-        return (
-          <div className="relative w-full h-full flex items-center justify-center">
-            {/* Chat bubbles animating */}
-            <div className="space-y-3 w-48">
-              <div className="flex justify-start animate-fade-in-up" style={{ animationDelay: '0s' }}>
-                <div className="px-4 py-2 rounded-2xl rounded-bl-none bg-white/5 border border-white/10 text-sm text-zinc-400">
-                  How can I help you?
-                </div>
-              </div>
-              <div className="flex justify-end animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                <div className="px-4 py-2 rounded-2xl rounded-br-none bg-cyan-500/20 border border-cyan-500/30 text-sm text-cyan-300">
-                  I need to check my order...
-                </div>
-              </div>
-              <div className="flex justify-start animate-fade-in-up" style={{ animationDelay: '1s' }}>
-                <div className="px-4 py-2 rounded-2xl rounded-bl-none bg-white/5 border border-white/10 text-sm text-zinc-400 flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-400" />
-                  Found it! Order #12847...
-                </div>
-              </div>
-            </div>
-            {/* Waveform overlay */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-end gap-1 h-8 opacity-40">
-              {[...Array(12)].map((_, i) => (
-                <div
-                  key={i}
-                  className="w-1 rounded-full bg-cyan-400 animate-voice-bar"
-                  style={{ animationDelay: `${i * 0.1}s`, height: `${20 + Math.random() * 80}%` }}
-                />
-              ))}
-            </div>
-          </div>
-        );
-
-      case "calendar":
-        // Calendar with dates lighting up
-        return (
-          <div className="relative w-full h-full flex items-center justify-center">
-            <div className="grid grid-cols-7 gap-1 w-52">
-              {/* Week header */}
-              {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => (
-                <div key={i} className="text-[10px] text-zinc-600 text-center py-1">{day}</div>
-              ))}
-              {/* Calendar days */}
-              {[...Array(31)].map((_, i) => {
-                const isHighlighted = [5, 12, 15, 22, 28].includes(i);
-                const isToday = i === 15;
-                return (
-                  <div
-                    key={i}
-                    className={`
-                      w-6 h-6 rounded-md flex items-center justify-center text-xs transition-all duration-500
-                      ${isToday ? 'bg-purple-500 text-white shadow-lg shadow-purple-500/50 animate-pulse' : ''}
-                      ${isHighlighted && !isToday ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' : ''}
-                      ${!isHighlighted && !isToday ? 'text-zinc-600' : ''}
-                    `}
-                    style={{ animationDelay: isHighlighted ? `${i * 0.1}s` : '0s' }}
-                  >
-                    {i + 1}
-                  </div>
-                );
-              })}
-            </div>
-            {/* Clock hands animation */}
-            <div className="absolute top-6 right-6 w-12 h-12 rounded-full border border-purple-500/30 flex items-center justify-center">
-              <div className="relative w-full h-full">
-                <div className="absolute left-1/2 top-1/2 w-0.5 h-3 bg-purple-400 origin-bottom -translate-x-1/2 -translate-y-full animate-clock-minute" />
-                <div className="absolute left-1/2 top-1/2 w-0.5 h-2 bg-white/60 origin-bottom -translate-x-1/2 -translate-y-full animate-clock-hour" />
-                <div className="absolute left-1/2 top-1/2 w-1.5 h-1.5 rounded-full bg-purple-400 -translate-x-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-          </div>
-        );
-
-      case "package":
-        // Package journey with tracking dots
-        return (
-          <div className="relative w-full h-full flex items-center justify-center">
-            {/* Journey path */}
-            <div className="absolute inset-x-8 top-1/2 h-0.5 bg-gradient-to-r from-pink-500/20 via-pink-500/40 to-pink-500/20" />
-            {/* Journey nodes */}
-            <div className="flex items-center justify-between w-full px-4">
-              {['Ordered', 'Shipped', 'In Transit', 'Delivered'].map((step, i) => (
-                <div key={step} className="flex flex-col items-center z-10">
-                  <div 
-                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${
-                      i <= 2 ? 'bg-pink-500/30 border border-pink-500/50 shadow-lg shadow-pink-500/30' : 'bg-white/5 border border-white/10'
-                    }`}
-                    style={{ animationDelay: `${i * 0.3}s` }}
-                  >
-                    {i <= 2 ? (
-                      <Check className="w-4 h-4 text-pink-400" />
-                    ) : (
-                      <Package className="w-4 h-4 text-zinc-600" />
-                    )}
-                  </div>
-                  <span className="text-[10px] text-zinc-500 mt-2">{step}</span>
-                </div>
-              ))}
-            </div>
-            {/* Moving package icon */}
-            <div className="absolute top-1/2 -translate-y-1/2 animate-package-travel">
-              <Package className="w-6 h-6 text-pink-400" />
-            </div>
-          </div>
-        );
-
-      case "funnel":
-        // Lead funnel visualization
-        return (
-          <div className="relative w-full h-full flex items-center justify-center">
-            <div className="relative">
-              {/* Funnel layers */}
-              {[
-                { width: 'w-48', label: 'Leads', count: '1,000', color: 'border-cyan-500/30 bg-cyan-500/5' },
-                { width: 'w-40', label: 'Qualified', count: '450', color: 'border-cyan-500/40 bg-cyan-500/10' },
-                { width: 'w-32', label: 'Hot', count: '180', color: 'border-cyan-500/50 bg-cyan-500/15' },
-                { width: 'w-24', label: 'Closed', count: '72', color: 'border-cyan-500/60 bg-cyan-500/20' },
-              ].map((layer, i) => (
-                <div
-                  key={layer.label}
-                  className={`${layer.width} h-10 ${layer.color} border rounded-lg mb-2 mx-auto flex items-center justify-between px-3 transition-all duration-500 hover:scale-105`}
-                  style={{ animationDelay: `${i * 0.2}s` }}
-                >
-                  <span className="text-xs text-zinc-400">{layer.label}</span>
-                  <span className="text-xs font-semibold text-cyan-400">{layer.count}</span>
-                </div>
-              ))}
-              {/* Animated dots flowing down */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                {[...Array(5)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="absolute w-1.5 h-1.5 rounded-full bg-cyan-400/60 animate-funnel-flow"
-                    style={{
-                      left: `${30 + Math.random() * 40}%`,
-                      animationDelay: `${i * 0.4}s`,
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-
-      case "diagnostic":
-        // Troubleshooting flowchart
-        return (
-          <div className="relative w-full h-full flex items-center justify-center">
-            <div className="relative">
-              {/* Start node */}
-              <div className="w-20 h-8 rounded-lg bg-blue-500/20 border border-blue-500/30 flex items-center justify-center mb-4 mx-auto">
-                <span className="text-xs text-blue-400">Issue</span>
-              </div>
-              {/* Arrow down */}
-              <div className="w-0.5 h-4 bg-blue-500/30 mx-auto" />
-              {/* Decision diamond */}
-              <div className="w-24 h-24 mx-auto relative">
-                <div className="absolute inset-0 rotate-45 bg-blue-500/10 border border-blue-500/30" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-[10px] text-blue-300 text-center">Check<br/>Config?</span>
-                </div>
-              </div>
-              {/* Branch paths */}
-              <div className="flex justify-center gap-16 mt-4">
-                <div className="text-center">
-                  <div className="w-0.5 h-4 bg-green-500/30 mx-auto" />
-                  <div className="w-16 h-8 rounded-lg bg-green-500/20 border border-green-500/30 flex items-center justify-center">
-                    <Check className="w-4 h-4 text-green-400" />
-                  </div>
-                  <span className="text-[10px] text-zinc-500 mt-1">Resolved</span>
-                </div>
-                <div className="text-center">
-                  <div className="w-0.5 h-4 bg-yellow-500/30 mx-auto" />
-                  <div className="w-16 h-8 rounded-lg bg-yellow-500/20 border border-yellow-500/30 flex items-center justify-center">
-                    <ArrowRight className="w-4 h-4 text-yellow-400" />
-                  </div>
-                  <span className="text-[10px] text-zinc-500 mt-1">Escalate</span>
-                </div>
-              </div>
-              {/* Animated path highlight */}
-              <div className="absolute top-8 left-1/2 w-0.5 h-4 bg-blue-400 animate-diagnostic-flow -translate-x-1/2" />
-            </div>
-          </div>
-        );
-
-      case "clock":
-        // 24-hour clock with active segments
-        return (
-          <div className="relative w-full h-full flex items-center justify-center">
-            <div className="relative w-40 h-40">
-              {/* Clock face */}
-              <div className="absolute inset-0 rounded-full border-2 border-white/10" />
-              {/* Hour segments */}
-              {[...Array(24)].map((_, i) => {
-                const angle = (i * 15) - 90;
-                const isActive = true; // 24/7
-                return (
-                  <div
-                    key={i}
-                    className={`absolute w-2 h-6 rounded-full origin-bottom transition-all duration-300 ${
-                      isActive ? 'bg-gradient-to-t from-blue-500 to-cyan-400 shadow-lg shadow-cyan-500/30' : 'bg-white/10'
-                    }`}
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                      transform: `translateX(-50%) rotate(${angle}deg) translateY(-60px)`,
-                      animationDelay: `${i * 0.05}s`,
-                    }}
-                  />
-                );
-              })}
-              {/* Center */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-blue-500/30 to-cyan-500/30 flex items-center justify-center">
-                <span className="text-lg font-bold text-white">24/7</span>
-              </div>
-              {/* Glowing indicator */}
-              <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/50 animate-pulse" />
-            </div>
-          </div>
-        );
-
-      default:
-        return null;
+  useEffect(() => {
+    if (activeScenario && conversationIndex < activeScenario.conversation.length) {
+      const timer = setTimeout(() => {
+        setConversationIndex(prev => prev + 1);
+      }, 1500);
+      return () => clearTimeout(timer);
     }
+  }, [selectedScenario, conversationIndex, activeScenario]);
+
+  const handleSelectScenario = (id: string) => {
+    setSelectedScenario(id);
+    setConversationIndex(0);
   };
 
   return (
-    <div className={`grid lg:grid-cols-2 gap-8 lg:gap-12 items-center ${reverse ? '' : ''}`}>
-      {/* Content Side */}
-      <div className={`${reverse ? 'lg:order-2' : 'lg:order-1'} space-y-6`}>
-        {/* Icon badge */}
-        <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${styles.bg} border ${styles.border}`}>
-          <Icon className={`w-8 h-8 ${styles.text}`} />
-        </div>
-
-        {/* Title */}
-        <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
-          {title}
-        </h3>
-
-        {/* Description */}
-        <p className="text-zinc-400 text-lg leading-relaxed">
-          {description}
-        </p>
-
-        {/* Benefits as glowing pills */}
-        <div className="flex flex-wrap gap-2">
-          {benefits.map((benefit) => (
-            <span
-              key={benefit}
-              className={`px-4 py-2 rounded-full text-sm font-medium border ${styles.pill} transition-all duration-300 hover:scale-105`}
-            >
-              {benefit}
-            </span>
-          ))}
-        </div>
-
-        {/* Metric callout */}
-        <div className={`inline-flex items-center gap-4 px-6 py-4 rounded-2xl bg-gradient-to-r ${styles.bg} border ${styles.border} backdrop-blur-sm`}>
-          <div className={`text-4xl font-black ${styles.text}`}>
-            {metric}
-          </div>
-          <div className="text-sm text-zinc-400 leading-tight">
-            {metricLabel}
-          </div>
-        </div>
+    <section className="py-32 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-[#06080a]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.05)_0%,transparent_50%)]" />
       </div>
 
-      {/* Visual Side */}
-      <div className={`${reverse ? 'lg:order-1' : 'lg:order-2'}`}>
-        <div 
-          className={`relative aspect-square max-w-[450px] mx-auto rounded-3xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border ${styles.border} overflow-hidden transition-all duration-500 hover:shadow-2xl ${styles.glow}`}
-          style={{ 
-            clipPath: 'polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)'
-          }}
-        >
-          {/* Background grid */}
-          <div className="absolute inset-0 opacity-[0.03]" style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-            backgroundSize: '32px 32px',
-          }} />
-          
-          {/* Corner accent */}
-          <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl ${styles.bg} opacity-50`} />
-          
-          {/* Visual content */}
-          <div className="relative z-10 w-full h-full p-6">
-            {renderVisual()}
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-16">
+          <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
+            Explore Use Cases
+          </span>
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-4">
+            What do you want to achieve?
+          </h2>
+          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+            Select a scenario and watch how Lena transforms your operations
+          </p>
+        </ScrollReveal>
+
+        {/* Scenario selector dropdown */}
+        <ScrollReveal delay={100} className="max-w-md mx-auto mb-12">
+          <div className="relative">
+            <div className="flex items-center gap-3 p-1 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+              <span className="pl-4 text-zinc-400">I want to...</span>
+              <select
+                value={selectedScenario || ''}
+                onChange={(e) => handleSelectScenario(e.target.value)}
+                className="flex-1 px-4 py-3 bg-transparent text-white rounded-xl appearance-none cursor-pointer focus:outline-none font-medium"
+              >
+                <option value="" disabled>Select a use case</option>
+                {scenarios.map(s => (
+                  <option key={s.id} value={s.id} className="bg-[#0a0c10] text-white">
+                    {s.title}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-5 h-5 text-zinc-400 mr-4 pointer-events-none" />
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
+
+        {/* Scenario quick select pills */}
+        <ScrollReveal delay={150} className="flex flex-wrap justify-center gap-3 mb-16">
+          {scenarios.map((s) => {
+            const Icon = s.icon;
+            const isActive = selectedScenario === s.id;
+            return (
+              <button
+                key={s.id}
+                onClick={() => handleSelectScenario(s.id)}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full transition-all duration-300 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/40 text-white'
+                    : 'bg-white/[0.03] border border-white/[0.06] text-zinc-400 hover:border-white/[0.12] hover:text-white'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-cyan-400' : ''}`} />
+                <span className="text-sm font-medium">{s.title.replace(/^[a-z]/, c => c.toUpperCase())}</span>
+              </button>
+            );
+          })}
+        </ScrollReveal>
+
+        {/* Dynamic scenario display */}
+        {activeScenario && (
+          <div className="grid lg:grid-cols-2 gap-8 animate-fade-in">
+            {/* Conversation simulation */}
+            <div className="rounded-3xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border border-white/[0.06] p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
+                  <MessageSquare className="w-5 h-5 text-cyan-400" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white">Live Conversation</h3>
+                  <p className="text-xs text-zinc-500">Watch AI in action</p>
+                </div>
+              </div>
+
+              <div className="space-y-4 min-h-[280px]">
+                {activeScenario.conversation.slice(0, conversationIndex).map((msg, i) => (
+                  <div
+                    key={i}
+                    className={`flex ${msg.role === 'customer' ? 'justify-end' : 'justify-start'} animate-fade-in`}
+                    style={{ animationDelay: `${i * 100}ms` }}
+                  >
+                    <div
+                      className={`max-w-[80%] px-4 py-3 rounded-2xl ${
+                        msg.role === 'customer'
+                          ? 'bg-cyan-500/20 border border-cyan-500/30 rounded-br-none'
+                          : 'bg-white/[0.05] border border-white/[0.08] rounded-bl-none'
+                      }`}
+                    >
+                      <p className={`text-sm ${msg.role === 'customer' ? 'text-cyan-100' : 'text-zinc-300'}`}>
+                        {msg.text}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+                
+                {conversationIndex < activeScenario.conversation.length && (
+                  <div className="flex justify-start">
+                    <div className="px-4 py-3 rounded-2xl bg-white/[0.05] border border-white/[0.08] rounded-bl-none">
+                      <div className="flex gap-1">
+                        <div className="w-2 h-2 rounded-full bg-cyan-400/60 animate-bounce" style={{ animationDelay: '0ms' }} />
+                        <div className="w-2 h-2 rounded-full bg-cyan-400/60 animate-bounce" style={{ animationDelay: '150ms' }} />
+                        <div className="w-2 h-2 rounded-full bg-cyan-400/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Voice waveform */}
+              <div className="mt-6 pt-6 border-t border-white/[0.06]">
+                <div className="flex items-center justify-center gap-1 h-8">
+                  {[...Array(20)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="w-1 rounded-full bg-gradient-to-t from-cyan-500 to-purple-500 animate-voice-bar"
+                      style={{
+                        height: `${20 + Math.sin((i / 20) * Math.PI * 2) * 60}%`,
+                        animationDelay: `${i * 0.05}s`,
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Metrics & Info panel */}
+            <div className="space-y-6">
+              {/* Metrics */}
+              <div className="rounded-2xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border border-white/[0.06] p-6">
+                <h4 className="text-sm font-semibold text-cyan-400 uppercase tracking-wider mb-4">Performance Metrics</h4>
+                <div className="grid grid-cols-3 gap-4">
+                  {activeScenario.metrics.map((m, i) => (
+                    <div key={m.label} className="text-center">
+                      <div className="text-2xl md:text-3xl font-bold text-white">{m.value}</div>
+                      <div className="text-xs text-zinc-500 mt-1">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Workflow */}
+              <div className="rounded-2xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border border-white/[0.06] p-6">
+                <h4 className="text-sm font-semibold text-purple-400 uppercase tracking-wider mb-4">How It Works</h4>
+                <div className="flex items-center justify-between">
+                  {activeScenario.flow.map((step, i) => (
+                    <div key={step} className="flex items-center">
+                      <div className="flex flex-col items-center">
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold ${
+                          i < conversationIndex ? 'bg-purple-500/30 text-purple-300 border border-purple-500/40' : 'bg-white/5 text-zinc-500 border border-white/10'
+                        }`}>
+                          {i + 1}
+                        </div>
+                        <span className="text-[10px] text-zinc-500 mt-2 text-center max-w-16">{step}</span>
+                      </div>
+                      {i < activeScenario.flow.length - 1 && (
+                        <div className={`w-8 h-0.5 mx-1 ${i < conversationIndex - 1 ? 'bg-purple-500/40' : 'bg-white/10'}`} />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Integrations */}
+              <div className="rounded-2xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border border-white/[0.06] p-6">
+                <h4 className="text-sm font-semibold text-pink-400 uppercase tracking-wider mb-4">Integrations Used</h4>
+                <div className="flex flex-wrap gap-2">
+                  {activeScenario.integrations.map((int) => (
+                    <span key={int} className="px-3 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-sm text-pink-300">
+                      {int}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Placeholder when no scenario selected */}
+        {!activeScenario && (
+          <div className="text-center py-20">
+            <div className="w-20 h-20 mx-auto rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mb-6">
+              <Sparkles className="w-8 h-8 text-zinc-600" />
+            </div>
+            <p className="text-zinc-500 text-lg">Select a use case above to see it in action</p>
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 };
 
 // =====================================================
-// PROCESS PIPELINE - 3D Looking
+// CONVERSATION THEATER - Immersive conversation view
 // =====================================================
 
-const ProcessPipeline = () => {
-  const [activeStage, setActiveStage] = useState(0);
-  
-  const stages = [
-    { icon: Phone, label: "Voice Input", desc: "Call received" },
-    { icon: Bot, label: "AI Processing", desc: "Intent analysis" },
-    { icon: MessageSquare, label: "Response", desc: "Natural reply" },
-    { icon: Check, label: "Action", desc: "Task executed" },
+const ConversationTheater = () => {
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [currentLine, setCurrentLine] = useState(0);
+  const [selectedConvo, setSelectedConvo] = useState(0);
+
+  const conversations = [
+    {
+      title: "Healthcare Appointment",
+      lines: [
+        { role: 'customer', text: "Hi, I need to reschedule my appointment with Dr. Patel.", time: "0:02" },
+        { role: 'ai', text: "Of course! I see you have an appointment on March 15th at 3 PM. When would you like to reschedule?", time: "0:05", sentiment: "Helpful", language: "EN-US" },
+        { role: 'customer', text: "Can I move it to the following Monday?", time: "0:09" },
+        { role: 'ai', text: "Monday March 18th at 3 PM is available. I've updated your appointment. You'll receive a confirmation text shortly.", time: "0:12", sentiment: "Positive", language: "EN-US" },
+      ]
+    },
+    {
+      title: "E-commerce Support",
+      lines: [
+        { role: 'customer', text: "My order hasn't arrived and it's been 5 days.", time: "0:02" },
+        { role: 'ai', text: "I apologize for the delay. Let me check your order... I see it's stuck at the local facility. I'm expediting it now.", time: "0:06", sentiment: "Apologetic", language: "EN-US" },
+        { role: 'customer', text: "Will I get a refund for the shipping?", time: "0:10" },
+        { role: 'ai', text: "Absolutely! I've credited $12.99 shipping back to your card. Your package will arrive tomorrow.", time: "0:13", sentiment: "Reassuring", language: "EN-US" },
+      ]
+    },
+    {
+      title: "Lead Qualification",
+      lines: [
+        { role: 'customer', text: "Estoy interesado en su plan empresarial.", time: "0:02" },
+        { role: 'ai', text: "¡Excelente elección! ¿Podría decirme el tamaño de su equipo y su caso de uso principal?", time: "0:05", sentiment: "Engaging", language: "ES" },
+        { role: 'customer', text: "Somos 150 personas y necesitamos automatización de soporte.", time: "0:09" },
+        { role: 'ai', text: "Perfecto. Conectaré con Miguel, nuestro especialista en empresas, quien le enviará una propuesta personalizada.", time: "0:13", sentiment: "Professional", language: "ES" },
+      ]
+    },
   ];
 
-  // Auto-advance stages
+  const activeConvo = conversations[selectedConvo];
+
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveStage((prev) => (prev + 1) % stages.length);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, []);
+    if (isPlaying && currentLine < activeConvo.lines.length) {
+      const timer = setTimeout(() => {
+        setCurrentLine(prev => prev + 1);
+      }, 2500);
+      return () => clearTimeout(timer);
+    }
+  }, [isPlaying, currentLine, activeConvo.lines.length]);
+
+  const handleConvoChange = (index: number) => {
+    setSelectedConvo(index);
+    setCurrentLine(0);
+    setIsPlaying(true);
+  };
 
   return (
-    <section className="py-32 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.08)_0%,transparent_50%)]" />
-      
-      <div className="max-w-6xl mx-auto px-6">
-        <ScrollReveal className="text-center mb-16">
-          <span className="inline-block text-sm font-semibold text-purple-400 tracking-wider uppercase mb-4">
-            How It Works
+    <section className="py-32 relative overflow-hidden bg-[#050608]">
+      {/* Dramatic lighting */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-cyan-500/5 blur-[100px]" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-purple-500/5 blur-[100px]" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-12">
+          <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
+            The Conversation Theater
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Process Pipeline
+            Watch AI Handle Real Conversations
           </h2>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-            Watch voice transform into action through our intelligent processing chain
-          </p>
         </ScrollReveal>
 
-        <ScrollReveal delay={200}>
-          <div className="relative">
-            {/* Pipeline container with 3D effect */}
-            <div className="relative p-8 md:p-12 rounded-3xl bg-gradient-to-br from-[#0c0f15] to-[#08090c] border border-white/[0.06]" style={{
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.03)',
-            }}>
-              {/* Flowing connection line */}
-              <div className="absolute top-1/2 left-16 right-16 h-1 -translate-y-1/2 bg-gradient-to-r from-purple-500/20 via-cyan-500/30 to-purple-500/20 rounded-full hidden md:block" />
-              
-              {/* Animated particle along the line */}
-              <div className="absolute top-1/2 left-16 w-4 h-4 -translate-y-1/2 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/50 animate-pipeline-particle hidden md:block" />
+        {/* Conversation type selector */}
+        <ScrollReveal delay={100} className="flex justify-center gap-4 mb-12">
+          {conversations.map((c, i) => (
+            <button
+              key={c.title}
+              onClick={() => handleConvoChange(i)}
+              className={`px-5 py-2 rounded-full transition-all duration-300 ${
+                selectedConvo === i
+                  ? 'bg-white/10 border border-white/20 text-white'
+                  : 'text-zinc-500 hover:text-white'
+              }`}
+            >
+              {c.title}
+            </button>
+          ))}
+        </ScrollReveal>
 
-              {/* Stages */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
-                {stages.map((stage, i) => (
-                  <button
-                    key={stage.label}
-                    onClick={() => setActiveStage(i)}
-                    className={`group flex flex-col items-center text-center transition-all duration-500 ${
-                      activeStage === i ? 'scale-110' : 'opacity-60 hover:opacity-80'
-                    }`}
-                  >
-                    {/* Chamber/Node */}
-                    <div className={`relative w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-500 ${
-                      activeStage === i
-                        ? 'bg-gradient-to-br from-cyan-500/30 to-purple-500/30 border-2 border-cyan-500/50 shadow-xl shadow-cyan-500/30'
-                        : 'bg-white/[0.03] border border-white/[0.08] group-hover:border-white/[0.15]'
-                    }`}>
-                      <stage.icon className={`w-8 h-8 transition-colors ${
-                        activeStage === i ? 'text-cyan-400' : 'text-zinc-500 group-hover:text-zinc-400'
-                      }`} />
+        {/* Theater display */}
+        <ScrollReveal delay={200}>
+          <div className="grid lg:grid-cols-5 gap-8">
+            {/* Customer phone mockup */}
+            <div className="lg:col-span-2">
+              <div className="relative mx-auto w-64 md:w-72">
+                {/* Phone frame */}
+                <div className="relative rounded-[40px] bg-gradient-to-b from-zinc-800 to-zinc-900 p-2 shadow-2xl">
+                  <div className="rounded-[32px] bg-[#0a0c10] overflow-hidden">
+                    {/* Phone header */}
+                    <div className="flex items-center justify-between px-6 py-3 bg-[#0c0e12] border-b border-white/5">
+                      <span className="text-xs text-zinc-500">Customer View</span>
+                      <Phone className="w-4 h-4 text-green-400" />
+                    </div>
+                    
+                    {/* Conversation */}
+                    <div className="p-4 min-h-[350px] space-y-3">
+                      {activeConvo.lines.slice(0, currentLine).map((line, i) => (
+                        <div
+                          key={i}
+                          className={`flex ${line.role === 'customer' ? 'justify-end' : 'justify-start'} animate-fade-in`}
+                        >
+                          <div
+                            className={`max-w-[85%] px-3 py-2 rounded-2xl text-sm ${
+                              line.role === 'customer'
+                                ? 'bg-blue-500 text-white rounded-br-sm'
+                                : 'bg-zinc-800 text-zinc-200 rounded-bl-sm'
+                            }`}
+                          >
+                            {line.text}
+                          </div>
+                        </div>
+                      ))}
                       
-                      {/* Pulse effect when active */}
-                      {activeStage === i && (
-                        <>
-                          <div className="absolute inset-0 rounded-2xl border-2 border-cyan-400/50 animate-ping-slow" />
-                          <div className="absolute inset-0 rounded-2xl bg-cyan-400/10 animate-pulse" />
-                        </>
+                      {currentLine < activeConvo.lines.length && isPlaying && (
+                        <div className="flex items-center gap-2 text-xs text-zinc-500">
+                          <div className="w-1 h-1 rounded-full bg-cyan-400 animate-pulse" />
+                          <span>Agent is typing...</span>
+                        </div>
                       )}
                     </div>
-
-                    {/* Label */}
-                    <div className="mt-4">
-                      <div className={`text-sm font-semibold transition-colors ${
-                        activeStage === i ? 'text-white' : 'text-zinc-500'
-                      }`}>
-                        {stage.label}
-                      </div>
-                      <div className={`text-xs mt-1 transition-colors ${
-                        activeStage === i ? 'text-cyan-400' : 'text-zinc-600'
-                      }`}>
-                        {stage.desc}
+                    
+                    {/* Phone footer */}
+                    <div className="px-4 py-3 bg-[#0c0e12] border-t border-white/5">
+                      <div className="flex items-center gap-2">
+                        <Mic className="w-5 h-5 text-zinc-600" />
+                        <div className="flex-1 h-8 rounded-full bg-zinc-800" />
                       </div>
                     </div>
+                  </div>
+                </div>
+                {/* Phone notch */}
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-6 rounded-full bg-black" />
+              </div>
+            </div>
+
+            {/* AI Processing visualization */}
+            <div className="lg:col-span-3">
+              <div className="h-full rounded-3xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border border-white/[0.06] p-6 md:p-8">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center">
+                      <Bot className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">AI Processing</h3>
+                      <p className="text-xs text-green-400 flex items-center gap-1">
+                        <CircleDot className="w-3 h-3" /> Live
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <button
+                    onClick={() => setIsPlaying(!isPlaying)}
+                    className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
+                  >
+                    {isPlaying ? <Pause className="w-4 h-4 text-white" /> : <Play className="w-4 h-4 text-white" />}
                   </button>
-                ))}
+                </div>
+
+                {/* Real-time metrics */}
+                <div className="grid grid-cols-3 gap-4 mb-6">
+                  {currentLine > 0 && (
+                    <>
+                      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Sentiment</div>
+                        <div className="text-sm font-medium text-green-400 mt-1">
+                          {activeConvo.lines[currentLine - 1]?.sentiment || 'Analyzing...'}
+                        </div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Language</div>
+                        <div className="text-sm font-medium text-cyan-400 mt-1">
+                          {activeConvo.lines[currentLine - 1]?.language || 'Detecting...'}
+                        </div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+                        <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Latency</div>
+                        <div className="text-sm font-medium text-purple-400 mt-1">187ms</div>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* Waveform visualization */}
+                <div className="h-24 rounded-xl bg-white/[0.02] border border-white/[0.04] flex items-center justify-center overflow-hidden">
+                  <div className="flex items-center gap-0.5 h-full p-4">
+                    {[...Array(60)].map((_, i) => (
+                      <div
+                        key={i}
+                        className="w-1 rounded-full bg-gradient-to-t from-cyan-500/50 to-purple-500/50 animate-voice-bar"
+                        style={{
+                          height: `${15 + Math.sin((i / 60) * Math.PI * 4 + Date.now() / 200) * 35 + Math.random() * 20}%`,
+                          animationDelay: `${i * 0.02}s`,
+                          opacity: isPlaying ? 1 : 0.3,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Transcript */}
+                <div className="mt-6 p-4 rounded-xl bg-black/30 border border-white/5">
+                  <div className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2">Live Transcript</div>
+                  <div className="space-y-2 max-h-32 overflow-y-auto">
+                    {activeConvo.lines.slice(0, currentLine).map((line, i) => (
+                      <div key={i} className="flex items-start gap-2 text-sm">
+                        <span className={`text-xs px-2 py-0.5 rounded ${
+                          line.role === 'customer' ? 'bg-blue-500/20 text-blue-300' : 'bg-purple-500/20 text-purple-300'
+                        }`}>
+                          {line.role === 'customer' ? 'USER' : 'LENA'}
+                        </span>
+                        <span className="text-zinc-400">{line.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -735,372 +873,485 @@ const ProcessPipeline = () => {
 };
 
 // =====================================================
-// IMPACT DASHBOARD - Mission Control Style
+// RESULTS GALLERY - Trophy/medal style achievements
 // =====================================================
 
-const ImpactDashboard = () => {
-  const metrics = [
+const ResultsGallery = () => {
+  const achievements = [
     {
-      label: "Wait Time",
-      before: "8 min",
-      after: "0 sec",
-      improvement: "100%",
-      icon: Timer,
-      visual: "hourglass",
+      icon: TrendingUp,
+      value: "60%",
+      label: "Cost Reduction",
+      description: "Average reduction in operational costs for our clients",
+      color: "cyan",
+      visual: "graph"
     },
     {
-      label: "Resolution Rate",
-      before: "65%",
-      after: "92%",
-      improvement: "+42%",
-      icon: Check,
-      visual: "progress",
+      icon: Globe,
+      value: "24/7",
+      label: "Coverage",
+      description: "Round-the-clock availability across all time zones",
+      color: "purple",
+      visual: "globe"
     },
     {
-      label: "Cost Per Call",
-      before: "$12",
-      after: "$2",
-      improvement: "-83%",
-      icon: DollarSign,
-      visual: "savings",
+      icon: Languages,
+      value: "40+",
+      label: "Languages",
+      description: "Native-level conversations in over 40 languages",
+      color: "pink",
+      visual: "speech"
     },
     {
-      label: "Satisfaction",
-      before: "3.2★",
-      after: "4.8★",
-      improvement: "+50%",
-      icon: Star,
-      visual: "stars",
+      icon: Shield,
+      value: "99.9%",
+      label: "Uptime",
+      description: "Enterprise-grade reliability and security",
+      color: "blue",
+      visual: "chain"
     },
   ];
 
+  const colorMap = {
+    cyan: { border: 'border-cyan-500/30', bg: 'from-cyan-500/20 to-cyan-500/5', text: 'text-cyan-400', glow: 'shadow-cyan-500/20' },
+    purple: { border: 'border-purple-500/30', bg: 'from-purple-500/20 to-purple-500/5', text: 'text-purple-400', glow: 'shadow-purple-500/20' },
+    pink: { border: 'border-pink-500/30', bg: 'from-pink-500/20 to-pink-500/5', text: 'text-pink-400', glow: 'shadow-pink-500/20' },
+    blue: { border: 'border-blue-500/30', bg: 'from-blue-500/20 to-blue-500/5', text: 'text-blue-400', glow: 'shadow-blue-500/20' },
+  };
+
   return (
     <section className="py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(6,182,212,0.08)_0%,transparent_50%)]" />
-      
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="absolute inset-0 bg-[#06080a]" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         <ScrollReveal className="text-center mb-16">
-          <span className="inline-block text-sm font-semibold text-pink-400 tracking-wider uppercase mb-4">
-            Impact
+          <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
+            Proven Results
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Before & After Dashboard
+            The Results Speak for Themselves
           </h2>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-            Real metrics from businesses that transformed with Lena
+            Every number has a story of transformation behind it
           </p>
         </ScrollReveal>
 
-        <ScrollReveal delay={200}>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {metrics.map((metric, i) => {
-              const { count, ref } = useAnimatedCounter(parseInt(metric.improvement.replace(/[^0-9]/g, '')));
+        {/* Horizontal scrolling gallery */}
+        <div className="relative">
+          <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide">
+            {achievements.map((achievement, i) => {
+              const Icon = achievement.icon;
+              const colors = colorMap[achievement.color as keyof typeof colorMap];
               
               return (
-                <div
-                  key={metric.label}
-                  ref={ref}
-                  className="group relative p-6 rounded-2xl bg-gradient-to-br from-[#0c0f15] to-[#08090c] border border-white/[0.06] hover:border-cyan-500/20 transition-all duration-500"
-                  style={{ animationDelay: `${i * 100}ms` }}
-                >
-                  {/* Header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center">
-                      <metric.icon className="w-5 h-5 text-cyan-400" />
+                <ScrollReveal key={achievement.label} delay={i * 100}>
+                  <div 
+                    className={`relative flex-shrink-0 w-72 md:w-80 snap-center group cursor-pointer`}
+                  >
+                    {/* Trophy card */}
+                    <div className={`relative rounded-3xl bg-gradient-to-b ${colors.bg} border ${colors.border} p-8 transition-all duration-500 hover:scale-105 hover:shadow-2xl ${colors.glow}`}>
+                      {/* Ribbon */}
+                      <div className={`absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full ${colors.border} bg-[#0a0c10] border`}>
+                        <Trophy className={`w-4 h-4 ${colors.text}`} />
+                      </div>
+                      
+                      {/* Icon */}
+                      <div className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${colors.bg} border ${colors.border} flex items-center justify-center mb-6`}>
+                        <Icon className={`w-8 h-8 ${colors.text}`} />
+                      </div>
+                      
+                      {/* Value */}
+                      <div className={`text-5xl font-black ${colors.text} text-center mb-2`}>
+                        {achievement.value}
+                      </div>
+                      
+                      {/* Label */}
+                      <div className="text-xl font-bold text-white text-center mb-3">
+                        {achievement.label}
+                      </div>
+                      
+                      {/* Description */}
+                      <p className="text-sm text-zinc-400 text-center">
+                        {achievement.description}
+                      </p>
+                      
+                      {/* Hover story reveal */}
+                      <div className="absolute inset-0 rounded-3xl bg-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6">
+                        <div className="text-center">
+                          <div className={`text-3xl font-bold ${colors.text} mb-2`}>{achievement.value}</div>
+                          <p className="text-sm text-zinc-300">{achievement.description}</p>
+                          <button className={`mt-4 px-4 py-2 rounded-full border ${colors.border} ${colors.text} text-sm hover:bg-white/5 transition-colors`}>
+                            Read the story →
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <span className="text-2xl font-black text-green-400">
-                      {metric.improvement.includes('-') ? '' : '+'}{count}%
-                    </span>
                   </div>
-
-                  {/* Label */}
-                  <h4 className="text-lg font-semibold text-white mb-4">{metric.label}</h4>
-
-                  {/* Before/After comparison */}
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-zinc-500">Before</span>
-                      <span className="text-sm text-zinc-400 line-through">{metric.before}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-cyan-400">After</span>
-                      <span className="text-lg font-bold text-cyan-400">{metric.after}</span>
-                    </div>
-                  </div>
-
-                  {/* Visual bar */}
-                  <div className="mt-4 h-1.5 bg-white/[0.05] rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all duration-1000 ease-out group-hover:shadow-lg group-hover:shadow-cyan-500/30"
-                      style={{ width: `${Math.min(parseInt(metric.improvement.replace(/[^0-9]/g, '')), 100)}%` }}
-                    />
-                  </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );
 };
 
 // =====================================================
-// TESTIMONIALS - Voice of Success
+// CUSTOMER JOURNEYS - Visual transformation stories
 // =====================================================
 
-const TestimonialCarousel = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  
-  const testimonials = [
+const CustomerJourneys = () => {
+  const journeys = [
     {
-      quote: "AskLena transformed our customer service. We went from 8-minute wait times to instant responses, and our CSAT scores jumped by 32%. It's like having a team of 100 agents working 24/7.",
-      author: "Sarah Chen",
-      role: "VP of Operations",
-      company: "TechFlow Inc",
-      rating: 5,
-      metric: "32%",
-      metricLabel: "CSAT increase",
+      company: "Regional Healthcare Network",
+      industry: "Healthcare",
+      icon: Stethoscope,
+      challenge: "Missed 40% of patient calls, leading to appointment gaps and frustrated patients",
+      steps: [
+        "Deployed Lena for appointment scheduling",
+        "Integrated with existing EMR system",
+        "Trained on medical terminology",
+        "Launched bilingual support"
+      ],
+      result: "98% call answer rate, 35% increase in appointments",
+      quote: "Lena transformed our patient experience overnight.",
+      color: "cyan"
     },
     {
-      quote: "We deployed AskLena in two weeks and saw immediate ROI. Our team can now focus on complex issues while AI handles 80% of routine inquiries flawlessly.",
-      author: "Michael Torres",
-      role: "Customer Success Director",
-      company: "RetailPlus",
-      rating: 5,
-      metric: "80%",
-      metricLabel: "automation rate",
+      company: "E-commerce Retailer",
+      industry: "Retail",
+      icon: ShoppingCart,
+      challenge: "Support team overwhelmed during peak seasons, 15-minute average wait times",
+      steps: [
+        "Implemented AI-first support",
+        "Connected to inventory & shipping APIs",
+        "Automated order status inquiries",
+        "Enabled instant returns processing"
+      ],
+      result: "Wait time reduced to 0, 60% cost savings",
+      quote: "We scaled 10x without hiring a single new agent.",
+      color: "purple"
     },
     {
-      quote: "The natural language understanding is incredible. Customers often don't realize they're speaking with AI until we tell them. It's truly the future of customer service.",
-      author: "Emily Watson",
-      role: "Head of CX",
-      company: "HealthFirst",
-      rating: 5,
-      metric: "$2.4M",
-      metricLabel: "annual savings",
+      company: "B2B SaaS Company",
+      industry: "Technology",
+      icon: Building2,
+      challenge: "Losing leads due to slow follow-up times, especially after hours",
+      steps: [
+        "Deployed Lena for lead qualification",
+        "Integrated with Salesforce CRM",
+        "Set up instant prospect engagement",
+        "Enabled smart routing to sales reps"
+      ],
+      result: "3x qualified leads, 50% faster deal cycles",
+      quote: "Our pipeline has never been healthier.",
+      color: "pink"
     },
   ];
 
-  const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  const prevSlide = () => setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  const colorMap = {
+    cyan: { border: 'border-cyan-500/30', bg: 'bg-cyan-500/10', text: 'text-cyan-400', line: 'from-cyan-500' },
+    purple: { border: 'border-purple-500/30', bg: 'bg-purple-500/10', text: 'text-purple-400', line: 'from-purple-500' },
+    pink: { border: 'border-pink-500/30', bg: 'bg-pink-500/10', text: 'text-pink-400', line: 'from-pink-500' },
+  };
 
   return (
-    <section className="py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.08)_0%,transparent_50%)]" />
-      
-      <div className="max-w-5xl mx-auto px-6">
+    <section className="py-32 relative overflow-hidden bg-[#050608]">
+      <div className="absolute inset-0">
+        <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
         <ScrollReveal className="text-center mb-16">
           <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
-            Testimonials
+            Customer Journeys
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Voice of Success
+            Real Transformations
           </h2>
+          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+            Follow the journey from challenge to success
+          </p>
         </ScrollReveal>
 
-        <ScrollReveal delay={200}>
-          <div className="relative">
-            {/* Main testimonial card */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c0f15] to-[#08090c] border border-white/[0.06] p-8 md:p-12">
-              {/* Giant quote mark */}
-              <div className="absolute top-8 left-8 text-[120px] font-serif text-white/[0.03] leading-none pointer-events-none">
-                "
-              </div>
-
-              {/* Content */}
-              <div 
-                className="relative flex transition-transform duration-500 ease-out"
-                style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-              >
-                {testimonials.map((testimonial, i) => (
-                  <div key={i} className="w-full flex-shrink-0 px-4">
-                    <div className="max-w-3xl mx-auto">
-                      {/* Stars */}
-                      <div className="flex gap-1 mb-6">
-                        {[...Array(5)].map((_, j) => (
-                          <Star
-                            key={j}
-                            className={`w-5 h-5 transition-all duration-300 ${
-                              j < testimonial.rating
-                                ? 'text-amber-400 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]'
-                                : 'text-zinc-700'
-                            }`}
-                            style={{ animationDelay: `${j * 0.1}s` }}
-                          />
-                        ))}
-                      </div>
-
-                      {/* Quote */}
-                      <blockquote className="text-xl md:text-2xl text-zinc-300 leading-relaxed mb-8 font-light">
-                        "{testimonial.quote}"
-                      </blockquote>
-
-                      {/* Author */}
+        <div className="space-y-16">
+          {journeys.map((journey, i) => {
+            const Icon = journey.icon;
+            const colors = colorMap[journey.color as keyof typeof colorMap];
+            
+            return (
+              <ScrollReveal key={journey.company} delay={i * 100}>
+                <div className="relative">
+                  {/* Journey path visualization */}
+                  <div className={`rounded-3xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border border-white/[0.06] p-8 md:p-10`}>
+                    {/* Header */}
+                    <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
                       <div className="flex items-center gap-4">
-                        {/* Avatar with ring effect */}
-                        <div className="relative">
-                          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 animate-spin-slow blur-sm" />
-                          <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 border-2 border-white/10 flex items-center justify-center">
-                            <span className="text-lg font-semibold text-cyan-400">
-                              {testimonial.author.split(' ').map(n => n[0]).join('')}
-                            </span>
-                          </div>
+                        <div className={`w-14 h-14 rounded-2xl ${colors.bg} border ${colors.border} flex items-center justify-center`}>
+                          <Icon className={`w-7 h-7 ${colors.text}`} />
                         </div>
                         <div>
-                          <div className="font-semibold text-white">{testimonial.author}</div>
-                          <div className="text-sm text-zinc-500">{testimonial.role} at {testimonial.company}</div>
+                          <h3 className="text-xl font-bold text-white">{journey.company}</h3>
+                          <span className={`text-sm ${colors.text}`}>{journey.industry}</span>
                         </div>
                       </div>
-
-                      {/* Metric badge */}
-                      <div className="mt-6 pt-6 border-t border-white/[0.06] flex items-center gap-4">
-                        <div className="text-3xl font-black bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                          {testimonial.metric}
-                        </div>
-                        <div className="text-sm text-zinc-500">{testimonial.metricLabel}</div>
+                      <div className={`px-4 py-2 rounded-full ${colors.bg} border ${colors.border}`}>
+                        <span className={`text-sm font-semibold ${colors.text}`}>{journey.result}</span>
                       </div>
                     </div>
+
+                    {/* Journey visualization */}
+                    <div className="grid md:grid-cols-3 gap-8 items-center">
+                      {/* Challenge */}
+                      <div className="text-center md:text-left">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-medium mb-3">
+                          <Target className="w-3 h-3" /> Challenge
+                        </div>
+                        <p className="text-zinc-400">{journey.challenge}</p>
+                      </div>
+
+                      {/* Steps arrow */}
+                      <div className="hidden md:block">
+                        <div className="relative">
+                          {/* Arrow line */}
+                          <div className={`h-1 w-full bg-gradient-to-r ${colors.line} to-transparent rounded-full`} />
+                          
+                          {/* Steps on the line */}
+                          <div className="absolute -top-8 left-0 right-0 flex justify-between">
+                            {journey.steps.map((step, si) => (
+                              <div key={si} className="group relative">
+                                <div className={`w-4 h-4 rounded-full ${colors.bg} border-2 ${colors.border} cursor-pointer transition-transform hover:scale-125`} />
+                                {/* Tooltip */}
+                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-32 p-2 rounded-lg bg-black/90 border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                                  <p className="text-xs text-zinc-300 text-center">{step}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Result */}
+                      <div className="text-center md:text-right">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-medium mb-3">
+                          <Award className="w-3 h-3" /> Result
+                        </div>
+                        <p className="text-white font-semibold text-lg">{journey.result}</p>
+                      </div>
+                    </div>
+
+                    {/* Quote */}
+                    <div className="mt-8 pt-6 border-t border-white/[0.06]">
+                      <blockquote className="flex items-start gap-3">
+                        <Star className={`w-5 h-5 ${colors.text} flex-shrink-0 mt-1`} />
+                        <p className="text-zinc-300 italic">"{journey.quote}"</p>
+                      </blockquote>
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Navigation */}
-            <div className="flex justify-center items-center gap-6 mt-8">
-              <button
-                onClick={prevSlide}
-                className="w-12 h-12 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center hover:bg-white/[0.08] hover:border-cyan-500/30 transition-all duration-300"
-                aria-label="Previous testimonial"
-              >
-                <ChevronLeft className="w-5 h-5 text-zinc-400" />
-              </button>
-
-              {/* Timeline dots with connecting line */}
-              <div className="flex items-center gap-0">
-                {testimonials.map((_, i) => (
-                  <div key={i} className="flex items-center">
-                    <button
-                      onClick={() => setCurrentIndex(i)}
-                      className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                        currentIndex === i
-                          ? 'bg-cyan-400 shadow-lg shadow-cyan-400/50 scale-125'
-                          : 'bg-white/20 hover:bg-white/40'
-                      }`}
-                      aria-label={`Go to testimonial ${i + 1}`}
-                    />
-                    {i < testimonials.length - 1 && (
-                      <div className={`w-8 h-0.5 transition-colors duration-300 ${
-                        i < currentIndex ? 'bg-cyan-400/50' : 'bg-white/10'
-                      }`} />
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              <button
-                onClick={nextSlide}
-                className="w-12 h-12 rounded-full bg-white/[0.03] border border-white/[0.08] flex items-center justify-center hover:bg-white/[0.08] hover:border-cyan-500/30 transition-all duration-300"
-                aria-label="Next testimonial"
-              >
-                <ChevronRight className="w-5 h-5 text-zinc-400" />
-              </button>
-            </div>
-          </div>
-        </ScrollReveal>
+                </div>
+              </ScrollReveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 };
 
 // =====================================================
-// LAUNCH SEQUENCE CTA
+// BUILD YOUR SOLUTION CTA
 // =====================================================
 
-const LaunchSequenceCTA = () => {
+const BuildYourSolutionCTA = () => {
+  const [industry, setIndustry] = useState('');
+  const [useCase, setUseCase] = useState('');
+  const [scale, setScale] = useState('');
+
+  const industries = [
+    { value: 'healthcare', label: 'Healthcare', icon: Stethoscope },
+    { value: 'ecommerce', label: 'E-commerce', icon: ShoppingCart },
+    { value: 'finance', label: 'Financial Services', icon: CreditCard },
+    { value: 'logistics', label: 'Logistics', icon: Truck },
+    { value: 'education', label: 'Education', icon: GraduationCap },
+    { value: 'other', label: 'Other', icon: Building2 },
+  ];
+
+  const useCases = [
+    { value: 'support', label: 'Customer Support' },
+    { value: 'appointments', label: 'Appointment Scheduling' },
+    { value: 'leads', label: 'Lead Qualification' },
+    { value: 'orders', label: 'Order Management' },
+    { value: 'technical', label: 'Technical Support' },
+    { value: 'afterhours', label: 'After-Hours Coverage' },
+  ];
+
+  const scales = [
+    { value: '1k', label: 'Up to 1,000 calls/month' },
+    { value: '10k', label: '1,000 - 10,000 calls/month' },
+    { value: '50k', label: '10,000 - 50,000 calls/month' },
+    { value: '100k', label: '50,000+ calls/month' },
+  ];
+
+  const isComplete = industry && useCase && scale;
+
+  const getSolution = () => {
+    if (!isComplete) return null;
+    
+    const features = [];
+    if (useCase === 'support') features.push('Smart ticket routing', 'Sentiment analysis', 'Multi-language support');
+    if (useCase === 'appointments') features.push('Calendar integration', 'Automated reminders', 'Conflict resolution');
+    if (useCase === 'leads') features.push('CRM integration', 'Lead scoring', 'Instant follow-up');
+    if (useCase === 'orders') features.push('Real-time tracking', 'Return processing', 'Inventory sync');
+    if (useCase === 'technical') features.push('Diagnostic workflows', 'Knowledge base', 'Escalation rules');
+    if (useCase === 'afterhours') features.push('24/7 availability', 'Emergency routing', 'Call recording');
+
+    return features;
+  };
+
   return (
     <section className="py-32 relative overflow-hidden">
-      {/* Radial burst background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.15)_0%,rgba(139,92,246,0.08)_30%,transparent_60%)]" />
-      
-      {/* Energy lines converging */}
+      {/* Animated gradient background */}
+      <div className="absolute inset-0 bg-[#06080a]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(6,182,212,0.1)_0%,transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(139,92,246,0.08)_0%,transparent_50%)]" />
+      </div>
+
+      {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(12)].map((_, i) => (
+        {[...Array(20)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-px h-40 bg-gradient-to-b from-transparent via-cyan-500/30 to-transparent animate-converge"
+            className="absolute w-1 h-1 rounded-full bg-cyan-400/30 animate-float-slow"
             style={{
-              left: `${(i / 12) * 100}%`,
-              top: '0',
-              transformOrigin: 'bottom center',
-              transform: `rotate(${(i - 6) * 8}deg)`,
-              animationDelay: `${i * 0.1}s`,
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 10}s`,
+              animationDuration: `${15 + Math.random() * 10}s`,
             }}
           />
         ))}
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
-        <ScrollReveal>
-          <div className="text-center">
-            {/* Countdown-style elements */}
-            <div className="flex justify-center gap-4 mb-8">
-              {['Ready', 'Set', 'Launch'].map((word, i) => (
-                <div
-                  key={word}
-                  className="px-4 py-2 rounded-lg bg-white/[0.03] border border-white/[0.08] text-sm font-mono text-cyan-400"
-                  style={{ animationDelay: `${i * 0.2}s` }}
-                >
-                  {word}
+      <div className="relative z-10 max-w-4xl mx-auto px-6">
+        <ScrollReveal className="text-center mb-12">
+          <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
+            Build Your Solution
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Let's Design Your Perfect Setup
+          </h2>
+          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+            Tell us about your needs and we'll show you exactly how Lena can help
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal delay={100}>
+          <div className="rounded-3xl bg-gradient-to-br from-[#0a0d12] to-[#06080a] border border-white/[0.06] p-8 md:p-10">
+            <div className="space-y-8">
+              {/* Industry selection */}
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-4">
+                  1. What's your industry?
+                </label>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {industries.map((ind) => {
+                    const Icon = ind.icon;
+                    return (
+                      <button
+                        key={ind.value}
+                        onClick={() => setIndustry(ind.value)}
+                        className={`flex items-center gap-3 p-4 rounded-xl transition-all duration-300 ${
+                          industry === ind.value
+                            ? 'bg-cyan-500/20 border-2 border-cyan-500/50 text-white'
+                            : 'bg-white/[0.02] border border-white/[0.06] text-zinc-400 hover:border-white/[0.12]'
+                        }`}
+                      >
+                        <Icon className={`w-5 h-5 ${industry === ind.value ? 'text-cyan-400' : ''}`} />
+                        <span className="text-sm font-medium">{ind.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
-
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Ready to
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent"> Transform?</span>
-            </h2>
-
-            <p className="text-zinc-400 text-lg mb-12 max-w-2xl mx-auto">
-              Join hundreds of businesses already using Lena to deliver exceptional customer experiences at scale.
-            </p>
-
-            {/* Elevated platform for CTAs */}
-            <div className="relative inline-block">
-              {/* Platform glow */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-pink-500/20 rounded-3xl blur-xl" />
-              
-              <div className="relative flex flex-col sm:flex-row items-center gap-4 p-6 rounded-2xl bg-[#0a0c10]/80 border border-white/[0.08]">
-                <button className="group relative px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/30 hover:scale-105">
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Rocket className="w-5 h-5" />
-                    Start Free Trial
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                </button>
-
-                <button className="px-8 py-4 rounded-xl border border-white/10 text-white font-semibold flex items-center gap-2 hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300">
-                  <MessageSquare className="w-5 h-5" />
-                  Talk to Sales
-                </button>
               </div>
-            </div>
 
-            {/* Trust indicators */}
-            <div className="flex flex-wrap justify-center gap-6 mt-12 text-sm text-zinc-500">
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-green-400" />
-                No credit card required
+              {/* Use case selection */}
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-4">
+                  2. What's your primary use case?
+                </label>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {useCases.map((uc) => (
+                    <button
+                      key={uc.value}
+                      onClick={() => setUseCase(uc.value)}
+                      className={`p-4 rounded-xl transition-all duration-300 text-left ${
+                        useCase === uc.value
+                          ? 'bg-purple-500/20 border-2 border-purple-500/50 text-white'
+                          : 'bg-white/[0.02] border border-white/[0.06] text-zinc-400 hover:border-white/[0.12]'
+                      }`}
+                    >
+                      <span className="text-sm font-medium">{uc.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-green-400" />
-                14-day free trial
+
+              {/* Scale selection */}
+              <div>
+                <label className="block text-sm font-medium text-zinc-400 mb-4">
+                  3. What's your expected call volume?
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  {scales.map((s) => (
+                    <button
+                      key={s.value}
+                      onClick={() => setScale(s.value)}
+                      className={`p-4 rounded-xl transition-all duration-300 text-left ${
+                        scale === s.value
+                          ? 'bg-pink-500/20 border-2 border-pink-500/50 text-white'
+                          : 'bg-white/[0.02] border border-white/[0.06] text-zinc-400 hover:border-white/[0.12]'
+                      }`}
+                    >
+                      <span className="text-sm font-medium">{s.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-green-400" />
-                Cancel anytime
-              </div>
+
+              {/* Solution preview */}
+              {isComplete && (
+                <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-pink-500/10 border border-white/10 animate-fade-in">
+                  <h3 className="text-lg font-semibold text-white mb-4">
+                    ✨ Your custom solution includes:
+                  </h3>
+                  <div className="grid md:grid-cols-3 gap-4 mb-6">
+                    {getSolution()?.map((feature) => (
+                      <div key={feature} className="flex items-center gap-2">
+                        <Check className="w-4 h-4 text-green-400" />
+                        <span className="text-sm text-zinc-300">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <button className="flex-1 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                      Get Your Custom Demo
+                      <ArrowRight className="w-5 h-5" />
+                    </button>
+                    <button className="px-8 py-4 rounded-xl border border-white/10 text-white font-semibold hover:bg-white/5 transition-colors">
+                      Talk to Sales
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {!isComplete && (
+                <div className="text-center py-8 text-zinc-500">
+                  <Sparkles className="w-8 h-8 mx-auto mb-3 opacity-40" />
+                  <p>Complete all selections to see your personalized solution</p>
+                </div>
+              )}
             </div>
           </div>
         </ScrollReveal>
@@ -1114,113 +1365,27 @@ const LaunchSequenceCTA = () => {
 // =====================================================
 
 export default function UseCases() {
-  const useCases = [
-    {
-      icon: Headphones,
-      title: "Customer Support",
-      description: "Transform your customer support with AI that handles inquiries 24/7, resolves issues instantly, and seamlessly escalates complex cases to human agents when needed.",
-      benefits: ["24/7 Availability", "Instant Resolution", "Smart Escalation"],
-      metric: "2M+",
-      metricLabel: "calls handled monthly",
-      color: "cyan" as const,
-      visualType: "support" as const,
-    },
-    {
-      icon: Calendar,
-      title: "Appointment Scheduling",
-      description: "Let AI handle all your booking, rescheduling, and reminder calls. Integrates with any calendar system and handles complex scheduling logic effortlessly.",
-      benefits: ["Calendar Sync", "Auto Reminders", "Conflict Resolution"],
-      metric: "95%",
-      metricLabel: "booking completion rate",
-      color: "purple" as const,
-      visualType: "calendar" as const,
-    },
-    {
-      icon: ShoppingCart,
-      title: "Order Management",
-      description: "Handle order status inquiries, process modifications, and manage returns through natural conversation. Real-time inventory and tracking integration.",
-      benefits: ["Live Tracking", "Easy Modifications", "Streamlined Returns"],
-      metric: "60%",
-      metricLabel: "reduction in support tickets",
-      color: "pink" as const,
-      visualType: "package" as const,
-    },
-    {
-      icon: UserCheck,
-      title: "Lead Qualification",
-      description: "Qualify leads automatically with intelligent conversations that feel personal. Score, prioritize, and route leads directly to your CRM.",
-      benefits: ["Smart Scoring", "CRM Integration", "Priority Routing"],
-      metric: "3x",
-      metricLabel: "more qualified leads",
-      color: "cyan" as const,
-      visualType: "funnel" as const,
-    },
-    {
-      icon: Headphones,
-      title: "Technical Support",
-      description: "Guide users through troubleshooting with intelligent diagnostics. Solve technical issues through natural conversation and step-by-step guidance.",
-      benefits: ["Guided Diagnostics", "Step-by-Step Help", "Smart Routing"],
-      metric: "45%",
-      metricLabel: "first-call resolution increase",
-      color: "blue" as const,
-      visualType: "diagnostic" as const,
-    },
-    {
-      icon: Moon,
-      title: "After-Hours Support",
-      description: "Never miss a customer call again. Our AI handles all after-hours inquiries with the same quality as your best human agents.",
-      benefits: ["Always Available", "Consistent Quality", "Emergency Routing"],
-      metric: "100%",
-      metricLabel: "call coverage",
-      color: "blue" as const,
-      visualType: "clock" as const,
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-[#06080a]">
       <Navigation />
 
-      {/* Hero - Transformation Portal */}
-      <TransformationPortalHero />
+      {/* Hero - Imagine The Possibilities */}
+      <PossibilitiesHero />
 
-      {/* Solution Modules */}
-      <section className="py-32 relative">
-        <div className="max-w-6xl mx-auto px-6">
-          <ScrollReveal className="text-center mb-20">
-            <span className="inline-block text-sm font-semibold text-cyan-400 tracking-wider uppercase mb-4">
-              Solutions
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Built for Every Need
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-purple-500 mx-auto rounded-full" />
-          </ScrollReveal>
+      {/* Scenario Explorer */}
+      <ScenarioExplorer />
 
-          <div className="space-y-40">
-            {useCases.map((useCase, index) => (
-              <ScrollReveal key={useCase.title} delay={100}>
-                <SolutionModule
-                  {...useCase}
-                  reverse={index % 2 === 1}
-                />
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Conversation Theater */}
+      <ConversationTheater />
 
-      {/* Process Pipeline */}
-      <ProcessPipeline />
+      {/* Results Gallery */}
+      <ResultsGallery />
 
-      {/* Impact Dashboard */}
-      <ImpactDashboard />
+      {/* Customer Journeys */}
+      <CustomerJourneys />
 
-      {/* Testimonials */}
-      <TestimonialCarousel />
-
-      {/* Launch Sequence CTA */}
-      <LaunchSequenceCTA />
+      {/* Build Your Solution CTA */}
+      <BuildYourSolutionCTA />
 
       <Footer />
     </div>
