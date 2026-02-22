@@ -1,48 +1,39 @@
 import { Navigation } from "../components/Navigation";
-import { Footer } from "../components/Footer";
+import { Footer } from "../components/sections/footer";
+import { VoiceAIVisualizer } from "../components/VoiceAIVisualizer";
+import { LiveDemo } from "../components/sections/live-demo";
+import { ConversationWeaver } from "../components/sections/conversation-weaver";
+import { VoiceStreamVisualizer } from "../components/sections/voice-stream-visualizer";
+import { IntegrationShowcase } from "../components/sections/integration-showcase";
+import { SecurityTrust } from "../components/sections/security-trust";
+import { EmotionalIntelligence } from "../components/sections/emotional-intelligence";
+import { IntelligenceLayers } from "../components/sections/intelligence-layers";
+import { AgentEvolution } from "../components/sections/agent-evolution";
+import { MilestoneTimeline } from "../components/sections/milestone-timeline";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight,
-  Play,
   Clock,
-  Users,
   TrendingUp,
-  Headphones,
   Calendar,
   ShoppingCart,
   MessageCircle,
   Globe,
   Zap,
   Shield,
-  Heart,
   Phone,
   Check,
   ChevronDown,
-  Building2,
-  Briefcase,
-  GraduationCap,
   Truck,
   CreditCard,
   Stethoscope,
-  ChevronLeft,
-  ChevronRight,
-  Lock,
-  FileCheck,
-  Eye,
-  Server,
-  Sparkles,
   PhoneIncoming,
   PhoneOutgoing,
   Bot,
   Activity,
-  Languages,
   Mic,
-  Radio,
-  Settings,
-  Layers,
   ArrowDownRight,
   ArrowUpRight,
-  Star,
   CheckCircle2,
   Plug,
   Cog,
@@ -115,9 +106,8 @@ const ScrollReveal = ({
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${className} ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      }`}
+      className={`transition-all duration-700 ease-out ${className} ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -152,7 +142,7 @@ const CinematicHero = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(6,182,212,0.03)_0%,transparent_60%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_30%_40%,rgba(249,115,22,0.02)_0%,transparent_50%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_30%_at_70%_60%,rgba(6,182,212,0.02)_0%,transparent_50%)]" />
-        
+
         {/* Floating conversation fragments */}
         {[
           { text: "How can I help?", x: 15, y: 25, delay: 0 },
@@ -173,7 +163,7 @@ const CinematicHero = () => {
             {fragment.text}
           </div>
         ))}
-        
+
         {/* Soft particles */}
         <div className="absolute inset-0">
           {[...Array(40)].map((_, i) => (
@@ -192,137 +182,35 @@ const CinematicHero = () => {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-12">
-        {/* Central Visualization - Two streams intertwining */}
-        <ScrollReveal className="flex justify-center mb-8">
-          <div 
-            className="relative w-[500px] h-[300px] md:w-[600px] md:h-[350px]"
-            style={{
-              transform: `translate(${mousePos.x * 0.3}px, ${mousePos.y * 0.3}px)`,
-              transition: 'transform 0.3s ease-out',
-            }}
-          >
-            <svg className="w-full h-full" viewBox="0 0 600 350" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                {/* Human gradient - warm colors */}
-                <linearGradient id="humanStream" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#f97316" stopOpacity="0.8" />
-                  <stop offset="50%" stopColor="#fb923c" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.3" />
-                </linearGradient>
-                
-                {/* AI gradient - cool colors */}
-                <linearGradient id="aiStream" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.3" />
-                  <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.8" />
-                </linearGradient>
-
-                {/* Blend gradient where they meet */}
-                <linearGradient id="blendGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#f97316" stopOpacity="0.5" />
-                  <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.5" />
-                </linearGradient>
-
-                {/* Glow filters */}
-                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-                  <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-              </defs>
-
-              {/* Human voice stream - flowing from left */}
-              <g className="animate-stream-human" filter="url(#glow)">
-                <path
-                  d="M50,175 Q150,120 250,175 Q350,230 450,175"
-                  fill="none"
-                  stroke="url(#humanStream)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  className="animate-wave-flow-1"
-                />
-                <path
-                  d="M70,175 Q170,100 270,175 Q370,250 470,175"
-                  fill="none"
-                  stroke="url(#humanStream)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  opacity="0.5"
-                  className="animate-wave-flow-2"
-                />
-              </g>
-
-              {/* AI voice stream - flowing from right */}
-              <g className="animate-stream-ai" filter="url(#glow)">
-                <path
-                  d="M550,175 Q450,230 350,175 Q250,120 150,175"
-                  fill="none"
-                  stroke="url(#aiStream)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  className="animate-wave-flow-3"
-                />
-                <path
-                  d="M530,175 Q430,250 330,175 Q230,100 130,175"
-                  fill="none"
-                  stroke="url(#aiStream)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  opacity="0.5"
-                  className="animate-wave-flow-4"
-                />
-              </g>
-
-              {/* Central infinity/harmony point */}
-              <g transform="translate(300, 175)">
-                {/* Outer glow rings */}
-                <circle cx="0" cy="0" r="50" fill="none" stroke="url(#blendGradient)" strokeWidth="1" opacity="0.2" className="animate-pulse-ring" />
-                <circle cx="0" cy="0" r="35" fill="none" stroke="url(#blendGradient)" strokeWidth="1" opacity="0.3" className="animate-pulse-ring-delay" />
-                
-                {/* Core blend point */}
-                <circle cx="0" cy="0" r="20" fill="rgba(139,92,246,0.1)" className="animate-pulse-core" />
-                <circle cx="0" cy="0" r="10" fill="rgba(139,92,246,0.2)" />
-                <circle cx="0" cy="0" r="4" fill="rgba(255,255,255,0.6)" />
-              </g>
-
-              {/* Labels */}
-              <text x="80" y="280" fill="rgba(249,115,22,0.5)" fontSize="11" fontFamily="monospace" className="uppercase tracking-widest">Human</text>
-              <text x="480" y="280" fill="rgba(6,182,212,0.5)" fontSize="11" fontFamily="monospace" className="uppercase tracking-widest">AI</text>
-            </svg>
-          </div>
-        </ScrollReveal>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-12 grid lg:grid-cols-2 items-center gap-12">
+        {/* Right Visualization - Voice AI Orb */}
+        <div className="lg:order-2 order-1 flex justify-center lg:justify-end">
+          <ScrollReveal>
+            <div
+              className="relative w-full max-w-xl"
+              style={{
+                transform: `translate(${mousePos.x * 0.3}px, ${mousePos.y * 0.3}px)`,
+                transition: 'transform 0.3s ease-out',
+              }}
+            >
+              <VoiceAIVisualizer />
+            </div>
+          </ScrollReveal>
+        </div>
 
         {/* Hero Text Content */}
-        <div className="text-center">
+        <div className="text-center lg:text-left lg:order-1 order-2">
           <ScrollReveal delay={200}>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight tracking-tight text-white mb-4">
               Conversations That Feel
-              <span className="block mt-2 bg-gradient-to-r from-amber-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">Human</span>
+              <span className="mt-2 ml-2 text-cyan-400">Human</span>
             </h1>
           </ScrollReveal>
-          
+
           <ScrollReveal delay={300}>
-            <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-2xl lg:mx-0 mx-auto leading-relaxed">
               AI voice agents that listen, understand, and act—24/7 in 40+ languages
             </p>
-          </ScrollReveal>
-
-          {/* CTAs */}
-          <ScrollReveal delay={400}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button className="group px-8 py-4 bg-gradient-to-r from-cyan-500 to-cyan-400 text-[#030305] font-semibold rounded-full flex items-center gap-3 hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-300 hover:-translate-y-0.5">
-                Experience Live Demo
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="px-8 py-4 border border-white/10 text-white/80 font-medium rounded-full flex items-center gap-3 hover:bg-white/5 hover:border-white/20 transition-all duration-300">
-                <Play className="w-4 h-4" />
-                See How It Works
-              </button>
-            </div>
           </ScrollReveal>
         </div>
 
@@ -380,7 +268,7 @@ const AgentShowcase = () => {
   return (
     <section className="py-24 relative bg-[#030305]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.03)_0%,transparent_60%)]" />
-      
+
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <ScrollReveal className="text-center mb-12">
           <span className="text-xs uppercase tracking-[0.3em] text-cyan-400/60 mb-4 block">AI Agents</span>
@@ -397,22 +285,20 @@ const AgentShowcase = () => {
           <div className="inline-flex p-1.5 rounded-full bg-white/[0.03] border border-white/[0.06]">
             <button
               onClick={() => setActiveAgent('inbound')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
-                activeAgent === 'inbound'
-                  ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 text-green-400 border border-green-500/30'
-                  : 'text-zinc-500 hover:text-white'
-              }`}
+              className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${activeAgent === 'inbound'
+                ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 text-green-400 border border-green-500/30'
+                : 'text-zinc-500 hover:text-white'
+                }`}
             >
               <PhoneIncoming className="w-4 h-4" />
               Inbound Agent
             </button>
             <button
               onClick={() => setActiveAgent('outbound')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
-                activeAgent === 'outbound'
-                  ? 'bg-gradient-to-r from-purple-500/20 to-violet-500/20 text-purple-400 border border-purple-500/30'
-                  : 'text-zinc-500 hover:text-white'
-              }`}
+              className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${activeAgent === 'outbound'
+                ? 'bg-gradient-to-r from-purple-500/20 to-violet-500/20 text-purple-400 border border-purple-500/30'
+                : 'text-zinc-500 hover:text-white'
+                }`}
             >
               <PhoneOutgoing className="w-4 h-4" />
               Outbound Agent
@@ -476,7 +362,7 @@ const AgentShowcase = () => {
               <ScrollReveal delay={300}>
                 <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06]">
                   <h4 className="text-sm uppercase tracking-wider text-zinc-500 mb-4">Live Demo Interface</h4>
-                  
+
                   {/* Industry Selector */}
                   <div className="mb-6">
                     <label className="text-xs text-zinc-500 mb-2 block">Select Industry</label>
@@ -485,11 +371,10 @@ const AgentShowcase = () => {
                         <button
                           key={industry.id}
                           onClick={() => setSelectedIndustry(industry.id)}
-                          className={`p-3 rounded-xl border transition-all duration-300 ${
-                            selectedIndustry === industry.id
-                              ? 'bg-green-500/10 border-green-500/30 text-green-400'
-                              : 'bg-white/[0.02] border-white/[0.04] text-zinc-400 hover:border-white/[0.1]'
-                          }`}
+                          className={`p-3 rounded-xl border transition-all duration-300 ${selectedIndustry === industry.id
+                            ? 'bg-green-500/10 border-green-500/30 text-green-400'
+                            : 'bg-white/[0.02] border-white/[0.04] text-zinc-400 hover:border-white/[0.1]'
+                            }`}
                         >
                           <industry.icon className="w-5 h-5 mx-auto mb-1" />
                           <div className="text-[10px] truncate">{industry.name}</div>
@@ -514,12 +399,11 @@ const AgentShowcase = () => {
                       {[...Array(32)].map((_, i) => (
                         <div
                           key={i}
-                          className={`w-1 rounded-full transition-all duration-150 ${
-                            isCallActive ? 'bg-green-400' : 'bg-zinc-700'
-                          }`}
+                          className={`w-1 rounded-full transition-all duration-150 ${isCallActive ? 'bg-green-400' : 'bg-zinc-700'
+                            }`}
                           style={{
-                            height: isCallActive 
-                              ? `${15 + Math.sin((i / 32) * Math.PI + callStep * 2) * 35}px` 
+                            height: isCallActive
+                              ? `${15 + Math.sin((i / 32) * Math.PI + callStep * 2) * 35}px`
                               : '8px',
                           }}
                         />
@@ -547,11 +431,10 @@ const AgentShowcase = () => {
                   <button
                     onClick={simulateCall}
                     disabled={isCallActive}
-                    className={`w-full py-3 rounded-xl font-medium transition-all duration-300 ${
-                      isCallActive
-                        ? 'bg-green-500/20 text-green-400 cursor-not-allowed'
-                        : 'bg-green-500 text-white hover:bg-green-400'
-                    }`}
+                    className={`w-full py-3 rounded-xl font-medium transition-all duration-300 ${isCallActive
+                      ? 'bg-green-500/20 text-green-400 cursor-not-allowed'
+                      : 'bg-green-500 text-white hover:bg-green-400'
+                      }`}
                   >
                     {isCallActive ? 'Simulating Call...' : 'Simulate Inbound Call'}
                   </button>
@@ -627,7 +510,7 @@ const AgentShowcase = () => {
               <ScrollReveal delay={300}>
                 <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/[0.06]">
                   <h4 className="text-sm uppercase tracking-wider text-zinc-500 mb-4">Campaign Interface</h4>
-                  
+
                   {/* Campaign Selector */}
                   <div className="mb-6">
                     <label className="text-xs text-zinc-500 mb-2 block">Campaign Type</label>
@@ -636,11 +519,10 @@ const AgentShowcase = () => {
                         <button
                           key={campaign.id}
                           onClick={() => setSelectedCampaign(campaign.id)}
-                          className={`p-3 rounded-xl border transition-all duration-300 flex items-center gap-2 ${
-                            selectedCampaign === campaign.id
-                              ? 'bg-purple-500/10 border-purple-500/30 text-purple-400'
-                              : 'bg-white/[0.02] border-white/[0.04] text-zinc-400 hover:border-white/[0.1]'
-                          }`}
+                          className={`p-3 rounded-xl border transition-all duration-300 flex items-center gap-2 ${selectedCampaign === campaign.id
+                            ? 'bg-purple-500/10 border-purple-500/30 text-purple-400'
+                            : 'bg-white/[0.02] border-white/[0.04] text-zinc-400 hover:border-white/[0.1]'
+                            }`}
                         >
                           <campaign.icon className="w-4 h-4" />
                           <span className="text-xs">{campaign.name}</span>
@@ -669,7 +551,7 @@ const AgentShowcase = () => {
                             <span className="text-white">{stat.value}/{stat.max}</span>
                           </div>
                           <div className="h-1.5 rounded-full bg-white/[0.04]">
-                            <div 
+                            <div
                               className={`h-full rounded-full bg-${stat.color}-500`}
                               style={{ width: `${(stat.value / stat.max) * 100}%` }}
                             />
@@ -733,17 +615,17 @@ const TransformationSection = () => {
   }, []);
 
   const transformations = [
-    { 
+    {
       before: { value: '15+ min', label: 'Wait Time' },
       after: { value: '<1 sec', label: 'Wait Time' },
       improvement: '99%',
     },
-    { 
+    {
       before: { value: '8 hrs', label: 'Availability' },
       after: { value: '24/7', label: 'Availability' },
       improvement: '3x',
     },
-    { 
+    {
       before: { value: '$25+', label: 'Cost/Interaction' },
       after: { value: '$0.50', label: 'Per Minute' },
       improvement: '60%',
@@ -773,15 +655,14 @@ const TransformationSection = () => {
         <ScrollReveal delay={200}>
           <div className="grid md:grid-cols-2 gap-8 mb-16">
             {/* Before */}
-            <div className={`relative p-8 rounded-3xl border transition-all duration-1000 ${
-              isScrolled 
-                ? 'bg-red-500/[0.02] border-red-500/20 opacity-60 scale-95' 
-                : 'bg-red-500/[0.05] border-red-500/30'
-            }`}>
+            <div className={`relative p-8 rounded-3xl border transition-all duration-1000 ${isScrolled
+              ? 'bg-red-500/[0.02] border-red-500/20 opacity-60 scale-95'
+              : 'bg-red-500/[0.05] border-red-500/30'
+              }`}>
               <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30">
                 <span className="text-xs text-red-400 uppercase tracking-wider">Before</span>
               </div>
-              
+
               <div className="mt-8 space-y-6">
                 {/* Frustrated customer illustration */}
                 <div className="flex items-center justify-center">
@@ -811,15 +692,14 @@ const TransformationSection = () => {
             </div>
 
             {/* After */}
-            <div className={`relative p-8 rounded-3xl border transition-all duration-1000 ${
-              isScrolled 
-                ? 'bg-cyan-500/[0.05] border-cyan-500/30 scale-105' 
-                : 'bg-cyan-500/[0.02] border-cyan-500/10'
-            }`}>
+            <div className={`relative p-8 rounded-3xl border transition-all duration-1000 ${isScrolled
+              ? 'bg-cyan-500/[0.05] border-cyan-500/30 scale-105'
+              : 'bg-cyan-500/[0.02] border-cyan-500/10'
+              }`}>
               <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30">
                 <span className="text-xs text-cyan-400 uppercase tracking-wider">After</span>
               </div>
-              
+
               <div className="mt-8 space-y-6">
                 {/* Happy connection illustration */}
                 <div className="flex items-center justify-center">
@@ -921,7 +801,7 @@ const LivingEcosystem = () => {
   return (
     <section className="py-24 relative bg-[#030305] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.03)_0%,transparent_60%)]" />
-      
+
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <ScrollReveal className="text-center mb-16">
           <span className="text-xs uppercase tracking-[0.3em] text-purple-400/60 mb-4 block">Ecosystem</span>
@@ -937,7 +817,7 @@ const LivingEcosystem = () => {
         <ScrollReveal delay={200}>
           <div className="relative h-[500px] flex items-center justify-center">
             {/* Central Hub */}
-            <div 
+            <div
               className="absolute z-30"
               onMouseEnter={() => setActiveRing('core')}
               onMouseLeave={() => setActiveRing(null)}
@@ -961,7 +841,7 @@ const LivingEcosystem = () => {
                   <div
                     key={cap.id}
                     className="absolute animate-counter-spin"
-                    style={{ 
+                    style={{
                       transform: `translate(${x}px, ${y}px) translate(-50%, -50%)`,
                       left: '50%',
                       top: '50%',
@@ -970,11 +850,10 @@ const LivingEcosystem = () => {
                     onMouseEnter={() => setActiveRing(cap.id)}
                     onMouseLeave={() => setActiveRing(null)}
                   >
-                    <div className={`w-14 h-14 rounded-xl border flex flex-col items-center justify-center transition-all duration-300 ${
-                      activeRing === cap.id 
-                        ? 'bg-cyan-500/20 border-cyan-500/50 scale-110' 
-                        : 'bg-[#0a0a0f] border-white/10'
-                    }`}>
+                    <div className={`w-14 h-14 rounded-xl border flex flex-col items-center justify-center transition-all duration-300 ${activeRing === cap.id
+                      ? 'bg-cyan-500/20 border-cyan-500/50 scale-110'
+                      : 'bg-[#0a0a0f] border-white/10'
+                      }`}>
                       <cap.icon className="w-5 h-5 text-cyan-400 mb-0.5" />
                       <span className="text-[8px] text-zinc-400">{cap.name}</span>
                     </div>
@@ -993,7 +872,7 @@ const LivingEcosystem = () => {
                   <div
                     key={int.id}
                     className="absolute animate-spin-slow"
-                    style={{ 
+                    style={{
                       transform: `translate(${x}px, ${y}px) translate(-50%, -50%)`,
                       left: '50%',
                       top: '50%',
@@ -1002,11 +881,10 @@ const LivingEcosystem = () => {
                     onMouseEnter={() => setActiveRing(int.id)}
                     onMouseLeave={() => setActiveRing(null)}
                   >
-                    <div className={`px-3 py-2 rounded-lg border transition-all duration-300 ${
-                      activeRing === int.id 
-                        ? 'bg-purple-500/20 border-purple-500/50 scale-110' 
-                        : 'bg-[#0a0a0f] border-white/10'
-                    }`}>
+                    <div className={`px-3 py-2 rounded-lg border transition-all duration-300 ${activeRing === int.id
+                      ? 'bg-purple-500/20 border-purple-500/50 scale-110'
+                      : 'bg-[#0a0a0f] border-white/10'
+                      }`}>
                       <div className="text-xs text-white">{int.name}</div>
                       <div className="text-[8px] text-zinc-500">{int.category}</div>
                     </div>
@@ -1025,7 +903,7 @@ const LivingEcosystem = () => {
                   <div
                     key={channel.id}
                     className="absolute"
-                    style={{ 
+                    style={{
                       transform: `translate(${x}px, ${y}px) translate(-50%, -50%)`,
                       left: '50%',
                       top: '50%',
@@ -1033,11 +911,10 @@ const LivingEcosystem = () => {
                     onMouseEnter={() => setActiveRing(channel.id)}
                     onMouseLeave={() => setActiveRing(null)}
                   >
-                    <div className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
-                      activeRing === channel.id 
-                        ? 'bg-white/10 border-white/30 scale-110' 
-                        : 'bg-[#0a0a0f] border-white/10'
-                    }`}>
+                    <div className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${activeRing === channel.id
+                      ? 'bg-white/10 border-white/30 scale-110'
+                      : 'bg-[#0a0a0f] border-white/10'
+                      }`}>
                       <channel.icon className="w-5 h-5 text-zinc-400" />
                     </div>
                     <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[9px] text-zinc-500 whitespace-nowrap">
@@ -1080,33 +957,33 @@ const LivingEcosystem = () => {
 
 const ProofPoints = () => {
   const stats = [
-    { 
-      value: 10, 
-      suffix: 'M+', 
+    {
+      value: 10,
+      suffix: 'M+',
       label: 'Conversations',
       description: 'Successfully handled',
       visual: 'bubbles',
       color: 'cyan',
     },
-    { 
-      value: 40, 
-      suffix: '+', 
+    {
+      value: 40,
+      suffix: '+',
       label: 'Languages',
       description: 'Global reach',
       visual: 'globe',
       color: 'purple',
     },
-    { 
-      value: 99.9, 
-      suffix: '%', 
+    {
+      value: 99.9,
+      suffix: '%',
       label: 'Uptime',
       description: 'Always reliable',
       visual: 'pulse',
       color: 'green',
     },
-    { 
-      value: 200, 
-      suffix: 'ms', 
+    {
+      value: 200,
+      suffix: 'ms',
       label: 'Latency',
       description: 'Lightning fast',
       visual: 'bolt',
@@ -1235,7 +1112,7 @@ const TrustSecurity = () => {
                       top: `${-(i * 25)}px`,
                     }}
                   >
-                    <span 
+                    <span
                       className="absolute text-[8px] text-green-400/40 uppercase tracking-wider whitespace-nowrap"
                       style={{
                         transform: `rotate(${-30 + i * 20}deg)`,
@@ -1265,7 +1142,7 @@ const TrustSecurity = () => {
               <h3 className="text-xl font-medium text-white mb-6">Certifications</h3>
               <div className="grid grid-cols-3 gap-3 mb-8">
                 {certifications.map((cert) => (
-                  <div 
+                  <div
                     key={cert.name}
                     className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-green-500/30 transition-all duration-300 group"
                   >
@@ -1279,7 +1156,7 @@ const TrustSecurity = () => {
             <ScrollReveal delay={400}>
               <h3 className="text-xl font-medium text-white mb-6">Security Features</h3>
               <div className="space-y-3">
-                {securityLayers.map((layer, i) => (
+                {securityLayers.map((layer) => (
                   <div key={layer.name} className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.04]">
                     <div className="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center">
                       <Check className="w-4 h-4 text-green-400" />
@@ -1486,31 +1363,17 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-[#030305]">
       <Navigation />
-      
-      {/* 1. Cinematic Hero - Two energy streams */}
       <CinematicHero />
-      
-      {/* 2. Agent Showcase - Inbound vs Outbound */}
-      <AgentShowcase />
-      
-      {/* 3. The Transformation - Before & After */}
-      <TransformationSection />
-      
-      {/* 4. Living Ecosystem - Integration vis */}
-      <LivingEcosystem />
-      
-      {/* 5. Proof Points - Stats */}
-      <ProofPoints />
-      
-      {/* 6. Trust & Security */}
-      <TrustSecurity />
-      
-      {/* 7. Getting Started - 3 Steps */}
-      <GettingStarted />
-      
-      {/* 8. Final CTA */}
+      <LiveDemo />
+      <ConversationWeaver />
+      <VoiceStreamVisualizer />
+      <IntegrationShowcase />
+      <SecurityTrust />
+      <EmotionalIntelligence />
+      <IntelligenceLayers />
+      <AgentEvolution />
+      <MilestoneTimeline />
       <FinalCTA />
-      
       <Footer />
     </div>
   );
